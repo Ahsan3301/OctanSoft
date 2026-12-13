@@ -115,13 +115,6 @@ export default function HomePage() {
                 </Link>
               </Magnetic>
             </div>
-            <ul className="rise rise-5 mt-12 grid max-w-xl grid-cols-2 gap-x-8 gap-y-0">
-              {site.guarantees.map((g) => (
-                <li key={g} className="data-mono border-t-2 border-gold py-3 text-slate">
-                  {g.toUpperCase()}
-                </li>
-              ))}
-            </ul>
           </div>
           <div className="relative lg:col-span-5">
             <div className="pointer-events-none absolute -right-10 top-6 h-[520px] w-[520px] rounded-full bg-lavender/40 blur-3xl" aria-hidden="true" />
@@ -129,8 +122,6 @@ export default function HomePage() {
             <div className="clip-reveal relative mx-auto w-[min(82vw,360px)] lg:ml-auto lg:mr-0" style={{ animationDelay: "0.35s" }}>
               <FilmFacade story={featured} size="feature" />
             </div>
-            <p className="data-mono relative mx-auto mt-4 w-[min(82vw,360px)] text-slate lg:ml-auto lg:mr-0">
-              FEATURED STORY — {featured.name.toUpperCase()}{featured.company ? `, ${featured.company.toUpperCase()}` : ""} · CLIENT FILM, TAP TO WATCH</p>
           </div>
         </div>
         <div className="relative mt-14 bg-ink">
@@ -214,6 +205,7 @@ export default function HomePage() {
           <SectionHead
             index="Why sites fail"
             title="Three ways your current site is costing you work."
+            lead="Each symptom below is one we diagnose on audit calls every month — and each one has a fix that ships inside the build, not as an upsell."
           />
           <PainsList pains={pains} />
         </div>

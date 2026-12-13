@@ -99,15 +99,19 @@ body {
 
 /* Highlighted label chips wear the logo's own background navy
    (#00174D, sampled flat across the logo file), always with cream
-   text. Eyebrows and index words wear these instead of plain blue
-   text. The inset highlight is lighting, not a second color. */
+   text. A hairline lavender ring, a soft top sheen and a deep shadow
+   keep them defined and elegant on dark bands without changing the
+   color itself. */
 .chip-signal,
 .chip-ink {
-  background: #00174d;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 48%),
+    #00174d;
   color: var(--color-cream);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 8px 20px -12px rgba(0, 23, 77, 0.55);
+    inset 0 0 0 1px rgba(194, 190, 253, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 26px -12px rgba(0, 0, 0, 0.55);
 }
 /* Gold chip: reserved for value marks (featured plan, film badges). */
 .chip-gold {

@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { AnimatePresence, m } from "motion/react";
 import { Reveal, RevealItem } from "./motion/primitives";
 
 export type Pain = {
@@ -14,69 +12,56 @@ export type Pain = {
   fixLabel: string;
 };
 
-/** Numbered problem rows; each expands to show the fix. One open at a time. */
+/**
+ * Diagnosis cards: each symptom gets an elegant card — navy chip,
+ * ghost numeral, the cost in plain words, then the fix under a gold
+ * rule. Hover lifts the card and sweeps the rule across.
+ */
 export function PainsList({ pains }: { pains: Pain[] }) {
-  const [open, setOpen] = useState(0);
-
   return (
     <Reveal className="mt-14">
-      {pains.map((p, i) => {
-        const isOpen = open === i;
-        return (
-          <RevealItem key={p.n}>
-            <div className={`border-t border-line ${i === pains.length - 1 ? "border-b" : ""}`}>
-              <button
-                type="button"
-                onClick={() => setOpen(isOpen ? -1 : i)}
-                aria-expanded={isOpen}
-                className="grid w-full gap-3 py-7 text-left sm:grid-cols-12 sm:gap-6"
+      <div className="grid gap-5 lg:grid-cols-3">
+        {pains.map((p) => (
+          <RevealItem key={p.n} className="h-full">
+            <article className="group relative flex h-full flex-col overflow-hidden bg-white p-7 ring-1 ring-lavender-mid transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_60px_-32px_rgba(0,23,77,0.45)] sm:p-8">
+              <span
+                className="font-display pointer-events-none absolute -right-2 -top-5 select-none text-[7rem] font-bold leading-none text-lavender-pale transition-colors duration-500 group-hover:text-lavender"
+                aria-hidden="true"
               >
-                <span className="font-display text-4xl font-bold text-signal-deep sm:col-span-2">{p.n}</span>
-                <span className="sm:col-span-5">
-                  <span className="font-condensed block text-2xl font-bold uppercase leading-tight text-coal">
-                    {p.title}
-                  </span>
+                {p.n}
+              </span>
+              <span className="oct-cut-sm relative block h-[3px] w-full overflow-hidden bg-lavender-pale" aria-hidden="true">
+                <span className="block h-full w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-x-100" />
+              </span>
+              <p className="relative mt-6">
+                <span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">
+                  Symptom {p.n}
                 </span>
-                <span className="text-[17px] leading-relaxed text-slate sm:col-span-4">{p.body}</span>
-                <span className="flex items-start justify-end sm:col-span-1" aria-hidden="true">
-                  <span
-                    className={`flex h-9 w-9 items-center justify-center border border-line text-ink transition-colors duration-300 ${isOpen ? "bg-ink text-cream" : ""}`}
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>
-                      <path d="M12 4v16M4 12h16" />
-                    </svg>
-                  </span>
-                </span>
-              </button>
-              <AnimatePresence initial={false}>
-                {isOpen ? (
-                  <m.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid gap-3 pb-8 sm:grid-cols-12 sm:gap-6">
-                      <div className="sm:col-span-2" />
-                      <div className="sm:col-span-9">
-                        <p className="data-mono text-signal-deep">HOW WE FIX IT</p>
-                        <p className="mt-2 max-w-2xl text-[17px] leading-relaxed text-coal">{p.fix}</p>
-                        <Link
-                          href={p.fixHref}
-                          className="mt-3 inline-block font-condensed text-base font-bold uppercase tracking-wide text-ink-2 underline-offset-4 hover:underline"
-                        >
-                          {p.fixLabel} →
-                        </Link>
-                      </div>
-                    </div>
-                  </m.div>
-                ) : null}
-              </AnimatePresence>
-            </div>
+              </p>
+              <h3 className="font-display relative mt-5 text-[1.55rem] font-bold leading-[1.15] text-coal">
+                {p.title}
+              </h3>
+              <p className="relative mt-3 leading-relaxed text-slate">{p.body}</p>
+              <div className="relative mt-6 border-t border-lavender-mid pt-5">
+                <p className="data-mono flex items-center gap-2 text-gold-deep">
+                  <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
+                  THE FIX
+                </p>
+                <p className="mt-2.5 leading-relaxed text-coal">{p.fix}</p>
+              </div>
+              <p className="relative mt-auto pt-6">
+                <Link
+                  href={p.fixHref}
+                  className="group/link inline-flex items-center gap-2 py-1 font-condensed text-base font-bold uppercase tracking-wide text-ink-2 underline decoration-gold decoration-2 underline-offset-4 hover:text-ink"
+                >
+                  {p.fixLabel}
+                  <span className="transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true">→</span>
+                </Link>
+              </p>
+            </article>
           </RevealItem>
-        );
-      })}
+        ))}
+      </div>
     </Reveal>
   );
 }
