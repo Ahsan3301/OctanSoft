@@ -15,7 +15,8 @@ export type Project = {
   sector: string;
   category: string;
   service: string;
-  liveUrl: string;
+  /** Absent when the client site is no longer live (e.g. Forkis — domain parked). */
+  liveUrl?: string;
   image: string;
   /** Full-page capture used by the scrolling live preview, when available. */
   imageFull?: string;
@@ -152,7 +153,8 @@ export const projects: Project[] = [
     sector: "ERP talent staffing",
     category: "Business website",
     service: "website-development",
-    liveUrl: "https://forkis.com/",
+    // forkis.com is parked for sale (checked 2026-12-13); keep the project
+    // in the portfolio without a live link.
     image: "/images/work/forkis.webp",
     summary: "Staffing site for ERP talent, built for fast candidate and client intake.",
   },

@@ -142,7 +142,7 @@ export default function HomePage() {
           <ProofTicker
             items={[
               "6 five-star Google reviews",
-              "12 live client sites",
+              "11 live client sites",
               "4 case studies, no invented numbers",
               "Fixed price in writing",
               "Reply within one working day",
@@ -190,7 +190,7 @@ export default function HomePage() {
             <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
               {[
                 { value: 6, suffix: "", label: "Five-star Google reviews", note: "Named clients, verbatim, linked to source" },
-                { value: 12, suffix: "", label: "Live client sites", note: "Every one clickable from the work page" },
+                { value: 11, suffix: "", label: "Live client sites", note: "Every one clickable from the work page" },
                 { value: 4, suffix: "", label: "Case studies", note: "Real builds, zero invented metrics" },
                 { value: 24, suffix: "h", label: "Reply window", note: "One working day, usually much faster" },
               ].map((s) => (
@@ -274,7 +274,7 @@ export default function HomePage() {
                           <ScrollingShot
                             src={project.imageFull}
                             alt={`${project.name} website — full-page scrolling preview`}
-                            domain={new URL(project.liveUrl).hostname.replace(/^www\./, "")}
+                            domain={project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : ""}
                             aspect="aspect-[16/10]"
                           />
                         ) : (
@@ -294,9 +294,11 @@ export default function HomePage() {
                       </Link>
                       <p className="data-mono mt-3 flex flex-wrap gap-x-5 gap-y-1 text-slate">
                         <span>{study.sector.toUpperCase()}</span>
-                        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-block py-1.5 text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
-                          LIVE SITE ↗
-                        </a>
+                        {project.liveUrl && (
+                          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-block py-1.5 text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                            LIVE SITE ↗
+                          </a>
+                        )}
                       </p>
                     </RevealItem>
                   </Reveal>

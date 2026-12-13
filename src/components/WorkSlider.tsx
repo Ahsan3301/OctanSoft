@@ -12,6 +12,17 @@ const caseSlugs = new Set(caseStudies.map((c) => c.slug));
  * Horizontal work rail: scroll-snap cards with arrow controls and a
  * progress track. Native scrolling keeps it fast and accessible.
  */
+function SliderCardLink({ p, children }: { p: Project; children: React.ReactNode }) {
+  const hasCase = caseSlugs.has(p.slug);
+  const href = hasCase ? `/work/${p.slug}/` : p.liveUrl;
+  if (!href) return <div>{children}</div>;
+  return (
+    <Link href={href} {...(hasCase ? {} : { target: "_blank", rel: "noreferrer" })} className="block">
+      {children}
+    </Link>
+  );
+}
+
 export function WorkSlider({ projects }: { projects: Project[] }) {
   const railRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -79,12 +90,12 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
       >
         {projects.map((p) => (
           <article key={p.slug} className="group w-[min(78vw,380px)] shrink-0 snap-start">
-            <Link href={caseSlugs.has(p.slug) ? `/work/${p.slug}/` : p.liveUrl} {...(caseSlugs.has(p.slug) ? {} : { target: "_blank", rel: "noreferrer" })} className="block">
+            <SliderCardLink p={p}>
               {p.imageFull ? (
                 <ScrollingShot
                   src={p.imageFull}
                   alt={`${p.name} website — full-page scrolling preview`}
-                  domain={new URL(p.liveUrl).hostname.replace(/^www\./, "")}
+                  domain={p.liveUrl ? new URL(p.liveUrl).hostname.replace(/^www\./, "") : ""}
                   aspect="aspect-[16/10]"
                 />
               ) : (
@@ -104,9 +115,9 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
               </span>
               <span className="mt-1.5 block text-[15px] leading-relaxed text-slate">{p.summary}</span>
               <span className="data-mono mt-3 block text-ink-2">
-                {caseSlugs.has(p.slug) ? "READ THE CASE STUDY →" : "VISIT LIVE SITE ↗"}
+                {caseSlugs.has(p.slug) ? "READ THE CASE STUDY →" : p.liveUrl ? "VISIT LIVE SITE ↗" : "ARCHIVED PROJECT"}
               </span>
-            </Link>
+            </SliderCardLink>
           </article>
         ))}
       </div>

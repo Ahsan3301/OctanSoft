@@ -116,7 +116,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <ScrollingShot
                 src={project.imageFull}
                 alt={`${project.name} website — full-page scrolling preview`}
-                domain={new URL(project.liveUrl).hostname.replace(/^www\./, "")}
+                domain={project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : ""}
                 aspect="aspect-[16/10]"
                 priority
               />
@@ -135,14 +135,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             )}
             <figcaption className="mt-3 font-mono text-xs text-white/50">
               {project.name} — {project.imageFull ? "live site, scrolling preview" : "live homepage"}.{" "}
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block py-2 text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
-              >
-                Open the live site
-              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-2 text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
+                >
+                  Open the live site
+                </a>
+              )}
             </figcaption>
           </figure>
         </div>
@@ -185,14 +187,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 try to book, buy or enquire, and count the taps it takes.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="oct-cut-sm bg-ink px-6 py-3.5 font-semibold text-white transition-transform hover:-translate-y-px"
-                >
-                  Visit {project.name}
-                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="oct-cut-sm bg-ink px-6 py-3.5 font-semibold text-white transition-transform hover:-translate-y-px"
+                  >
+                    Visit {project.name}
+                  </a>
+                )}
                 {service && (
                   <Link
                     href={`/services/${service.slug}/`}
@@ -230,14 +234,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   <div>
                     <dt className="font-mono text-xs text-slate">live at</dt>
                     <dd className="mt-1">
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block break-all py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
-                      >
-                        {project.liveUrl.replace("https://", "").replace(/\/$/, "")}
-                      </a>
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block break-all py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+                        >
+                          {project.liveUrl.replace("https://", "").replace(/\/$/, "")}
+                        </a>
+                      ) : (
+                        <span className="inline-block py-2 text-slate">archived</span>
+                      )}
                     </dd>
                   </div>
                 </dl>
@@ -283,7 +291,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <ScrollingShot
                   src={nextProject.imageFull}
                   alt={`${nextProject.name} website — full-page scrolling preview`}
-                  domain={new URL(nextProject.liveUrl).hostname.replace(/^www\./, "")}
+                  domain={nextProject.liveUrl ? new URL(nextProject.liveUrl).hostname.replace(/^www\./, "") : ""}
                   aspect="aspect-[16/10]"
                 />
               </span>

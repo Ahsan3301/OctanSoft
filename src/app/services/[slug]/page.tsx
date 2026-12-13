@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const caseProject = caseStudy
     ? projects.find((p) => p.slug === caseStudy.project)
     : undefined;
-  const liveWork = projects.filter((p) => p.service === service.slug);
+  const liveWork = projects.filter((p) => p.service === service.slug && p.liveUrl);
   const serviceFaqs = (faqPicks[service.slug] ?? [0, 1, 2]).map((i) => faqs[i]);
   const others = services.filter((s) => s.slug !== service.slug);
 
@@ -186,7 +186,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <ScrollingShot
                       src={caseProject.imageFull}
                       alt={`${caseProject.name} website — full-page scrolling preview`}
-                      domain={new URL(caseProject.liveUrl).hostname.replace(/^www\./, "")}
+                      domain={caseProject.liveUrl ? new URL(caseProject.liveUrl).hostname.replace(/^www\./, "") : ""}
                       aspect="aspect-[16/10]"
                     />
                   ) : (

@@ -172,18 +172,14 @@ export function PageHero({
 
 export function WorkCard({ project, priority = false }: { project: Project; priority?: boolean }) {
   const hasCase = caseSlugs.has(project.slug);
-  return (
-    <article className="group">
-      <Link
-        href={hasCase ? `/work/${project.slug}/` : project.liveUrl}
-        {...(hasCase ? {} : { target: "_blank", rel: "noreferrer" })}
-        className="block"
-      >
+  const href = hasCase ? `/work/${project.slug}/` : project.liveUrl;
+  const body = (
+    <>
         {project.imageFull ? (
           <ScrollingShot
             src={project.imageFull}
             alt={`${project.name} website — full-page scrolling preview`}
-            domain={new URL(project.liveUrl).hostname.replace(/^www\./, "")}
+            domain={project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : ""}
             aspect="aspect-[16/10]"
             priority={priority}
           />
@@ -207,7 +203,20 @@ export function WorkCard({ project, priority = false }: { project: Project; prio
           <span className="data-mono min-w-0 text-slate">{project.sector.toUpperCase()}</span>
         </span>
         <span className="mt-1.5 block max-w-xl text-[15px] leading-relaxed text-slate">{project.summary}</span>
-      </Link>
+        {!href && (
+          <span className="data-mono mt-2 block text-slate/70">ARCHIVED PROJECT</span>
+        )}
+    </>
+  );
+  return (
+    <article className="group">
+      {href ? (
+        <Link href={href} {...(hasCase ? {} : { target: "_blank", rel: "noreferrer" })} className="block">
+          {body}
+        </Link>
+      ) : (
+        <div>{body}</div>
+      )}
     </article>
   );
 }

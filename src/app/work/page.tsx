@@ -98,14 +98,16 @@ export default function WorkPage() {
                     <Link href={`/work/${c.slug}/`} className="inline-block py-2 font-semibold text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
                       Read the case study
                     </Link>
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block py-2 font-mono text-sm text-slate underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
-                    >
-                      {project.name} — live site
-                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block py-2 font-mono text-sm text-slate underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+                      >
+                        {project.name} — live site
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
