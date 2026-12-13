@@ -45,7 +45,8 @@ export function SectionHead({
           </p>
         </RevealItem>
         <RevealItem>
-          <h2 className={`font-display mt-5 text-h2 ${light ? "text-cream" : "text-coal"}`}>{title}</h2>
+          <span className="mt-6 block h-[3px] w-12 bg-gold" aria-hidden="true" />
+          <h2 className={`font-display mt-4 text-h2 ${light ? "text-cream" : "text-coal"}`}>{title}</h2>
         </RevealItem>
         {lead && (
           <RevealItem>
@@ -67,7 +68,8 @@ export function SectionHead({
         </RevealItem>
         <div className="min-w-0">
           <RevealItem>
-            <h2 className={`font-display max-w-2xl text-h2 ${light ? "text-cream" : "text-coal"}`}>
+            <span className="block h-[3px] w-12 bg-gold" aria-hidden="true" />
+            <h2 className={`font-display mt-4 max-w-2xl text-h2 ${light ? "text-cream" : "text-coal"}`}>
               {title}
             </h2>
           </RevealItem>
@@ -111,7 +113,7 @@ export function CtaBand({
               <Magnetic>
                 <Link
                   href="/contact/"
-                  className="btn-sheen oct-cut-sm block bg-cream px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-ink"
+                  className="btn-sheen btn-gold oct-cut-sm block px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide"
                 >
                   Book a free call
                 </Link>
@@ -121,7 +123,7 @@ export function CtaBand({
                   href={site.whatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="oct-cut-sm block border border-ink-line px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-cream transition-colors hover:bg-ink-2"
+                  className="oct-cut-sm block border border-gold/60 px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-gold-pale transition-colors hover:bg-gold/10"
                 >
                   WhatsApp us instead
                 </a>
@@ -131,7 +133,7 @@ export function CtaBand({
           <RevealItem>
             <ul className="data-mono mt-10 flex flex-wrap gap-x-7 gap-y-2 text-cream/65">
               {site.guarantees.map((g) => (
-                <li key={g}>— {g.toUpperCase()}</li>
+                <li key={g}><span className="text-gold">—</span> {g.toUpperCase()}</li>
               ))}
             </ul>
           </RevealItem>
@@ -158,7 +160,8 @@ export function PageHero({
       <div className="contour-field absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
         <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">{index}</span></p>
-        <h1 className="mt-5 max-w-5xl text-h1">
+        <span className="rise mt-7 block h-[3px] w-14 bg-gold" aria-hidden="true" />
+        <h1 className="mt-4 max-w-5xl text-h1">
           <MaskedLines lines={[title]} lineClassName="font-display" />
         </h1>
         {lead && (
@@ -265,7 +268,7 @@ export function ProofTicker({ items }: { items: readonly string[] }) {
         {row.map((t, i) => (
           <span key={i} className="data-mono flex items-center gap-10 whitespace-nowrap text-cream/75" aria-hidden={i >= items.length}>
             {t.toUpperCase()}
-            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-signal" aria-hidden="true" />
+            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
           </span>
         ))}
       </div>

@@ -101,7 +101,7 @@ export function Header() {
           <Magnetic>
             <Link
               href="/contact/"
-              className="btn-sheen oct-cut-sm block bg-cream px-5 py-2.5 font-condensed text-[15px] font-bold uppercase tracking-[0.08em] text-ink"
+              className="btn-sheen btn-gold oct-cut-sm block px-5 py-2.5 font-condensed text-[15px] font-bold uppercase tracking-[0.08em]"
             >
               Book a free call
             </Link>

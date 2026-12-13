@@ -31,7 +31,7 @@ export function PainsList({ pains }: { pains: Pain[] }) {
                 aria-expanded={isOpen}
                 className="grid w-full gap-3 py-7 text-left sm:grid-cols-12 sm:gap-6"
               >
-                <span className="font-display text-4xl font-bold text-ink-2 sm:col-span-2">{p.n}</span>
+                <span className="font-display text-4xl font-bold text-gold-deep sm:col-span-2">{p.n}</span>
                 <span className="sm:col-span-5">
                   <span className="font-condensed block text-2xl font-bold uppercase leading-tight text-coal">
                     {p.title}
@@ -60,7 +60,7 @@ export function PainsList({ pains }: { pains: Pain[] }) {
                     <div className="grid gap-3 pb-8 sm:grid-cols-12 sm:gap-6">
                       <div className="sm:col-span-2" />
                       <div className="sm:col-span-9">
-                        <p className="data-mono text-ink-2">HOW WE FIX IT</p>
+                        <p className="data-mono text-gold-deep">HOW WE FIX IT</p>
                         <p className="mt-2 max-w-2xl text-[17px] leading-relaxed text-coal">{p.fix}</p>
                         <Link
                           href={p.fixHref}

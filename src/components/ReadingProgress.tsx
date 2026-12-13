@@ -10,7 +10,7 @@ export function ReadingProgress() {
   return (
     <m.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-signal"
+      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-gold"
       style={{ scaleX }}
     />
   );

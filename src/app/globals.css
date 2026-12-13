@@ -1,24 +1,32 @@
 @import "tailwindcss";
 
 /* OctanSoft v2 — "the engineering theatre".
-   Palette derived from the logo itself (sampled 2026-12-12): deep royal
-   navy #00174D with a white faceted mark. The stage ladder is that navy
-   at four depths; paper is its cool off-white counterpart; the signal
-   azure is the same hue lifted for play/CTA/proof. Octagon geometry is
-   the single motif: contour fields, cursor ring, transitions. */
+   Palette system (researched 2026-12-13): logo navy #00174D is the
+   primary (60%); warm ivory paper is the field (30%); two accents with
+   separate jobs share the last 10% — cobalt signal for interaction
+   (links, focus, selection states) and gold, navy's wheel complement,
+   for value (stars, proof numerals, primary action, featured marks).
+   Gold on navy measures 8.8:1; gold-deep #7A520C is the only gold
+   allowed as text on light fields (6.2:1). Octagon geometry is the
+   single motif: contour fields, cursor ring, transitions. */
 
 @theme {
   --color-ink: #000f33;
   --color-ink-2: #00174d;
   --color-ink-3: #0a2560;
   --color-ink-line: #24427e;
-  --color-paper: #f2f4f8;
-  --color-paper-2: #e3e9f3;
+  --color-paper: #f5f2ea;
+  --color-paper-2: #eae4d6;
   --color-coal: #050d24;
   --color-slate: #3a4763;
-  --color-line: #b7c5de;
+  --color-line: #d9d2bf;
   --color-signal: #3d7bff;
   --color-signal-deep: #0b4bd6;
+  --color-signal-soft: #dbe7ff;
+  --color-gold: #e3b341;
+  --color-gold-pale: #f4d392;
+  --color-gold-deep: #7a520c;
+  --color-gold-soft: #f7ecd2;
   --color-cream: #f2f5fb;
 
   --font-sans: var(--font-archivo), system-ui, sans-serif;
@@ -48,7 +56,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-signal);
+  background: var(--color-gold);
   color: var(--color-ink);
 }
 
@@ -102,6 +110,39 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 8px 20px -12px rgba(0, 23, 77, 0.55);
 }
+/* Gold chip: reserved for value marks (featured plan, film badges). */
+.chip-gold {
+  background: linear-gradient(120deg, #f4d392 0%, #e3b341 55%, #c98f2d 100%);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 20px -10px rgba(201, 143, 45, 0.65);
+}
+
+/* Primary action: gold carries the one conversion action per screen. */
+.btn-gold {
+  background: linear-gradient(120deg, #f0c35c 0%, #e3b341 55%, #d29a2e 100%);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 30px -14px rgba(227, 179, 65, 0.55);
+}
+.btn-gold:hover {
+  background: linear-gradient(120deg, #f4d392 0%, #eec25e 55%, #dda83a 100%);
+}
+
+/* Gold gradient text for proof numerals on dark fields. */
+.gold-text {
+  background: linear-gradient(115deg, #f4d392 0%, #e3b341 60%, #c98f2d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline gold rule that fades at both ends. */
+.gold-rule {
+  background: linear-gradient(to right, transparent, rgba(227, 179, 65, 0.65), transparent);
+}
 
 html {
   -webkit-tap-highlight-color: transparent;
@@ -150,6 +191,7 @@ html {
    grid, precise contour geometry. No photographic backgrounds. */
 .hero-field {
   background:
+    radial-gradient(55% 45% at 88% 0%, rgba(227, 179, 65, 0.12) 0%, transparent 55%),
     radial-gradient(90% 70% at 82% 8%, rgba(61, 123, 255, 0.13) 0%, transparent 55%),
     radial-gradient(70% 60% at 12% 95%, rgba(0, 23, 77, 0.9) 0%, transparent 60%),
     linear-gradient(160deg, #001233 0%, #000f33 55%, #000b28 100%);
@@ -228,6 +270,7 @@ html {
 /* ---- Film stage ---- */
 .film-stage {
   background:
+    radial-gradient(70% 50% at 92% -8%, rgba(227, 179, 65, 0.14) 0%, transparent 55%),
     radial-gradient(110% 85% at 88% -10%, #0a2560 0%, transparent 55%),
     linear-gradient(165deg, #00174d 0%, #000f33 72%);
 }
@@ -236,7 +279,7 @@ html {
   position: absolute;
   inset: -10px;
   border-radius: 9999px;
-  border: 1px solid rgba(61, 123, 255, 0.55);
+  border: 1px solid rgba(227, 179, 65, 0.6);
   animation: play-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 @keyframes play-pulse {

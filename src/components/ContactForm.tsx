@@ -134,7 +134,7 @@ export function ContactForm() {
                 role="radio"
                 aria-checked={projectType === s.slug}
                 onClick={() => setProjectType(s.slug)}
-                className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${projectType === s.slug ? "bg-ink text-cream" : "border border-line bg-white text-ink hover:border-ink-2"}`}
+                className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${projectType === s.slug ? "btn-gold" : "border border-line bg-white text-ink hover:border-gold-deep"}`}
               >
                 {s.name}
               </button>
@@ -144,7 +144,7 @@ export function ContactForm() {
               role="radio"
               aria-checked={projectType === "other"}
               onClick={() => setProjectType("other")}
-              className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${projectType === "other" ? "bg-ink text-cream" : "border border-line bg-white text-ink hover:border-ink-2"}`}
+              className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${projectType === "other" ? "btn-gold" : "border border-line bg-white text-ink hover:border-gold-deep"}`}
             >
               Something else
             </button>
@@ -160,7 +160,7 @@ export function ContactForm() {
                 role="radio"
                 aria-checked={budget === b}
                 onClick={() => setBudget(b)}
-                className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${budget === b ? "bg-ink text-cream" : "border border-line bg-white text-ink hover:border-ink-2"}`}
+                className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${budget === b ? "btn-gold" : "border border-line bg-white text-ink hover:border-gold-deep"}`}
               >
                 {b}
               </button>
@@ -201,7 +201,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className="oct-cut-sm mt-6 w-full bg-cream px-6 py-4 font-semibold text-ink transition-transform hover:-translate-y-px disabled:opacity-60 sm:w-auto"
+        className="btn-gold oct-cut-sm mt-6 w-full px-6 py-4 font-semibold transition-transform hover:-translate-y-px disabled:opacity-60 sm:w-auto"
       >
         {status.kind === "sending" ? "Sending…" : "Send and get next steps"}
       </button>

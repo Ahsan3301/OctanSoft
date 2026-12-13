@@ -73,7 +73,7 @@ export function MobileTabBar() {
   const iconWrap = (active: boolean, icon: string) => (
     <span
       className={`oct-cut-sm flex h-8 w-12 items-center justify-center transition-colors ${
-        active ? "chip-signal" : ""
+        active ? "chip-gold" : ""
       }`}
     >
       {icons[icon]}
@@ -106,7 +106,7 @@ export function MobileTabBar() {
           aria-current={isActive("/contact/") ? "page" : undefined}
           className="flex min-h-[56px] flex-col items-center justify-start pt-1 transition-transform active:scale-95"
         >
-          <span className="chip-signal oct-cut-sm -mt-6 flex h-14 w-14 items-center justify-center text-cream ring-4 ring-ink">
+          <span className="chip-gold oct-cut-sm -mt-6 flex h-14 w-14 items-center justify-center ring-4 ring-ink">
             {icons.phone}
           </span>
           <span className={`${labelClass} mt-1 ${isActive("/contact/") ? "text-cream" : "text-cream/55"}`}>

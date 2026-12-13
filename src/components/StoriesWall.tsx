@@ -21,7 +21,7 @@ export function StoriesWall({ stories }: { stories: ClientStory[] }) {
           onClick={() => setFilter("all")}
           aria-pressed={filter === "all"}
           className={`oct-cut-sm px-4 py-2 text-sm font-semibold ${
-            filter === "all" ? "bg-cream text-ink" : "border border-ink-line text-white hover:bg-ink-2"
+            filter === "all" ? "btn-gold" : "border border-ink-line text-white hover:bg-ink-2"
           }`}
         >
           All stories ({stories.length})
@@ -35,7 +35,7 @@ export function StoriesWall({ stories }: { stories: ClientStory[] }) {
               onClick={() => setFilter(s.slug)}
               aria-pressed={filter === s.slug}
               className={`oct-cut-sm px-4 py-2 text-sm font-semibold ${
-                filter === s.slug ? "bg-cream text-ink" : "border border-ink-line text-white hover:bg-ink-2"
+                filter === s.slug ? "btn-gold" : "border border-ink-line text-white hover:bg-ink-2"
               }`}
             >
               {s.name} ({count})

@@ -48,7 +48,7 @@ export function ServiceIndex() {
             rotate: previewVisible ? -2 : 0,
           }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="oct-cut relative -ml-[170px] -mt-[110px] aspect-[16/10] w-[340px] overflow-hidden bg-ink-2 shadow-[0_30px_60px_-20px_rgba(0,15,51,0.5)]"
+          className="oct-cut relative -ml-[170px] -mt-[110px] aspect-[16/10] w-[340px] overflow-hidden bg-ink-2 shadow-[0_30px_60px_-20px_rgba(0,15,51,0.5)] ring-1 ring-gold/60"
         >
           {services.map((s, i) => (
             <Image
@@ -83,7 +83,7 @@ export function ServiceIndex() {
                 onBlur={() => setHovered(null)}
                 className="service-row group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-5 gap-y-2 px-2 py-6 text-left sm:px-4 lg:grid-cols-[70px_1fr_auto_auto] lg:py-7"
               >
-                <span className="data-mono text-ink-2">{String(i + 1).padStart(2, "0")}</span>
+                <span className="data-mono font-bold text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
                 <span className="min-w-0">
                   <span className="service-name font-condensed block text-2xl uppercase leading-none tracking-wide text-coal sm:text-3xl lg:text-4xl">
                     {s.name}
@@ -117,11 +117,11 @@ export function ServiceIndex() {
                     <div className="grid gap-6 px-2 pb-8 sm:px-4 lg:grid-cols-[70px_1fr_auto] lg:gap-x-5">
                       <span className="hidden lg:block" />
                       <div>
-                        <p className="data-mono text-ink-2">WHAT IS INCLUDED</p>
+                        <p className="data-mono text-gold-deep">WHAT IS INCLUDED</p>
                         <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                           {s.includes.map((inc) => (
                             <li key={inc} className="flex gap-2.5 text-[15px] leading-relaxed text-slate">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" aria-hidden="true" />
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
                               {inc}
                             </li>
                           ))}

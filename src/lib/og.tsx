@@ -4,7 +4,7 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 /**
- * Shared social card: brand-navy stage, signal octagon marker, big claim,
+ * Shared social card: brand-navy stage, gold octagon marker, big claim,
  * proof line. Rendered at build time by the opengraph-image routes, so
  * sharing a link never waits on a runtime image service.
  */
@@ -37,7 +37,7 @@ export function ogCard({
             style={{
               width: "44px",
               height: "44px",
-              backgroundColor: "#3D7BFF",
+              backgroundColor: "#E3B341",
               transform: "rotate(45deg)",
               display: "flex",
             }}
@@ -49,7 +49,7 @@ export function ogCard({
             style={{
               marginLeft: "auto",
               fontSize: "22px",
-              color: "#3D7BFF",
+              color: "#E3B341",
               letterSpacing: "0.04em",
             }}
           >
@@ -78,7 +78,7 @@ export function ogCard({
             paddingTop: "28px",
           }}
         >
-          <div style={{ color: "#3D7BFF", fontSize: "26px" }}>★★★★★</div>
+          <div style={{ color: "#E3B341", fontSize: "26px" }}>★★★★★</div>
           <div>{proof}</div>
           <div style={{ marginLeft: "auto", color: "rgba(255,255,255,0.55)" }}>
             octansoft.com

@@ -6,7 +6,7 @@ import type { ClientStory } from "@/content/testimonials";
 
 export function Stars({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <span className="inline-flex shrink-0 gap-0.5 text-signal" role="img" aria-label="Rated 5 out of 5">
+    <span className="inline-flex shrink-0 gap-0.5 text-gold" role="img" aria-label="Rated 5 out of 5">
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} viewBox="0 0 20 20" fill="currentColor" className={className} aria-hidden="true">
           <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
@@ -168,7 +168,7 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
         >
           <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-cream/25" />
           <span
-            className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 bg-signal"
+            className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 bg-gold"
             style={{ width: `${progress}%` }}
           />
           <span
@@ -303,7 +303,7 @@ export function StoryDialog({
                 CAPTIONS ARE BURNED INTO THE FILM · {formatDuration(story.video.durationSeconds)}
               </p>
               <details className="mt-4">
-                <summary className="cursor-pointer text-sm font-medium text-cream underline decoration-signal decoration-2 underline-offset-4">
+                <summary className="cursor-pointer text-sm font-medium text-cream underline decoration-gold decoration-2 underline-offset-4">
                   Read the transcript
                 </summary>
                 <p className="mt-2 text-[15px] leading-relaxed text-cream/80">{story.video.transcript}</p>
@@ -380,7 +380,7 @@ export function FilmFacade({
               <span className="oct-cut-sm flex h-11 w-11 items-center justify-center bg-cream font-display text-sm text-ink">
                 {initials(story.name)}
               </span>
-              <span className="data-mono border border-cream/25 bg-ink/40 px-2.5 py-1 text-[10px] tracking-[0.14em] text-cream/90 backdrop-blur-sm">
+              <span className="data-mono border border-gold/50 bg-ink/40 px-2.5 py-1 text-[10px] tracking-[0.14em] text-gold-pale backdrop-blur-sm">
                 {hasFilm ? `CLIENT FILM · ${formatDuration(story.video!.durationSeconds)}` : "WRITTEN REVIEW"}
               </span>
             </span>
@@ -413,7 +413,7 @@ export function FilmFacade({
                   </span>
                 </span>
                 <span className="mt-4 block h-[3px] w-full bg-cream/15" aria-hidden="true">
-                  <span className="block h-full w-[16%] bg-signal" />
+                  <span className="block h-full w-[16%] bg-gold" />
                 </span>
               </span>
             </span>

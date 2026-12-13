@@ -151,7 +151,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                       </span>
                     </span>
                     <span className="mt-4 block h-[3px] w-full bg-cream/15" aria-hidden="true">
-                      <span className="block h-full w-[16%] bg-signal" />
+                      <span className="block h-full w-[16%] bg-gold" />
                     </span>
                   </span>
                 </span>
@@ -196,7 +196,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                 onClick={() => select(i)}
                 className="flex h-10 items-center px-0.5"
               >
-                <span className={`block h-1.5 transition-all duration-300 ${i === active ? "w-7 bg-signal" : "w-3 bg-cream/30"}`} />
+                <span className={`block h-1.5 transition-all duration-300 ${i === active ? "w-7 bg-gold" : "w-3 bg-cream/30"}`} />
               </button>
             ))}
           </div>

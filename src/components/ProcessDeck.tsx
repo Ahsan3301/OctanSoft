@@ -69,7 +69,7 @@ export function ProcessDeck({ steps }: { steps: readonly Step[] }) {
             <DeckDot key={step.title} index={i} total={steps.length} progress={scrollYProgress} />
           ))}
           <div className="relative mt-1 h-24 w-[3px] bg-ink-line">
-            <m.div className="absolute inset-x-0 top-0 h-full origin-top bg-signal" style={{ scaleY: barScale }} />
+            <m.div className="absolute inset-x-0 top-0 h-full origin-top bg-gold" style={{ scaleY: barScale }} />
           </div>
         </div>
       </div>

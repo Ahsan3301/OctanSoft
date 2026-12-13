@@ -90,7 +90,7 @@ export default function HomePage() {
                 lines={[
                   <>Most sites lose</>,
                   <>
-                    the <span className="client-voice font-normal">sale</span> before
+                    the <span className="client-voice font-normal text-gold">sale</span> before
                   </>,
                   <>the page loads.</>,
                 ]}
@@ -105,7 +105,7 @@ export default function HomePage() {
               <Magnetic>
                 <Link
                   href="/contact/"
-                  className="btn-sheen oct-cut-sm block bg-cream px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-ink"
+                  className="btn-sheen btn-gold oct-cut-sm block px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide"
                 >
                   Book a free call
                 </Link>
@@ -113,7 +113,7 @@ export default function HomePage() {
               <Magnetic>
                 <Link
                   href="/client-stories/"
-                  className="oct-cut-sm block border border-ink-line px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-cream transition-colors hover:bg-ink-2"
+                  className="oct-cut-sm block border border-gold/60 px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-gold-pale transition-colors hover:bg-gold/10"
                 >
                   Watch client films
                 </Link>
@@ -121,14 +121,14 @@ export default function HomePage() {
             </div>
             <ul className="rise rise-5 mt-12 grid max-w-xl grid-cols-2 gap-x-8 gap-y-0">
               {site.guarantees.map((g) => (
-                <li key={g} className="data-mono border-t border-ink-line py-3 text-cream/70">
+                <li key={g} className="data-mono border-t-2 border-gold/40 py-3 text-cream/70">
                   {g.toUpperCase()}
                 </li>
               ))}
             </ul>
           </div>
           <div className="relative lg:col-span-5">
-            <div className="pointer-events-none absolute -right-10 top-6 h-[520px] w-[520px] rounded-full bg-signal/10 blur-3xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-10 top-6 h-[520px] w-[520px] rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
             <div className="clip-reveal relative mx-auto w-[min(82vw,360px)] lg:ml-auto lg:mr-0" style={{ animationDelay: "0.35s" }}>
               <FilmFacade story={featured} size="feature" />
             </div>
@@ -172,7 +172,7 @@ export default function HomePage() {
             <RevealItem>
               <Link
                 href="/client-stories/"
-                className="font-condensed text-lg font-bold uppercase tracking-wide text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+                className="font-condensed text-lg font-bold uppercase tracking-wide text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale"
               >
                 All client stories →
               </Link>
@@ -193,7 +193,8 @@ export default function HomePage() {
                 { value: 24, suffix: "h", word: "", label: "Reply window", note: "One working day, usually much faster" },
               ].map((s) => (
                 <RevealItem key={s.label}>
-                  <p className="font-display text-6xl text-coal">
+                  <span className="mb-5 block h-[3px] w-12 bg-gold" aria-hidden="true" />
+                  <p className="font-display text-6xl text-gold-deep">
                     {s.word ? s.word : <Counter value={s.value} suffix={s.suffix} />}
                     <span className="text-ink-2">.</span>
                   </p>
@@ -207,7 +208,7 @@ export default function HomePage() {
       </section>
 
       {/* PROBLEM — numbered pains */}
-      <section className="bg-paper">
+      <section className="bg-paper-2">
         <div className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-10 sm:pb-24">
           <SectionHead
             index="Why sites fail"
@@ -234,7 +235,7 @@ export default function HomePage() {
       </section>
 
       {/* WORK — split sticky cases */}
-      <section className="bg-paper">
+      <section className="bg-paper-2">
         <div className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-10 sm:pb-24">
           <SectionHead
             index="Selected work"

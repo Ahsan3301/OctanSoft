@@ -9,7 +9,7 @@ export function Footer() {
       <div className="contour-field contour-field-center absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-20 sm:px-10">
         <p className="font-display text-display leading-[0.98]">
-          OctanSoft<span className="ml-2 inline-block h-3 w-3 rotate-45 bg-signal align-baseline" aria-hidden="true" />
+          OctanSoft<span className="ml-2 inline-block h-3 w-3 rotate-45 bg-gold align-baseline" aria-hidden="true" />
         </p>
         <div className="mt-14 grid gap-12 border-t border-ink-line pt-12 md:grid-cols-12">
           <div className="md:col-span-4">

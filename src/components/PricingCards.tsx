@@ -31,7 +31,7 @@ export function PricingCards() {
             onClick={() => setActive(f.id)}
             className={`oct-cut-sm px-4 py-2.5 font-condensed text-sm font-bold uppercase tracking-wide transition ${
               active === f.id
-                ? "bg-ink text-cream"
+                ? "btn-gold"
                 : "border border-line text-ink hover:bg-paper-2"
             }`}
           >
@@ -51,13 +51,13 @@ export function PricingCards() {
                 ("featured" in plan && plan.featured)
                   ? "grain bg-ink text-cream"
                   : "bg-paper-2 text-coal"
-              } ${selected ? "ring-2 ring-signal lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
+              } ${selected ? "ring-2 ring-gold lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
             >
               {("featured" in plan && plan.featured) ? (
                 <span className="contour-field pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
               ) : null}
               <p className="relative">
-                <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm ${("featured" in plan && plan.featured) ? "chip-signal" : "chip-ink"}`}>
+                <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm ${("featured" in plan && plan.featured) ? "chip-gold" : "chip-ink"}`}>
                   {plan.name}
                 </span>
               </p>
@@ -73,7 +73,7 @@ export function PricingCards() {
               <ul className="relative mt-6 flex-1 space-y-2.5">
                 {plan.includes.map((inc) => (
                   <li key={inc} className={`flex gap-2.5 text-[15px] leading-relaxed ${("featured" in plan && plan.featured) ? "text-cream/85" : "text-slate"}`}>
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" aria-hidden="true" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
                     {inc}
                   </li>
                 ))}
@@ -81,7 +81,7 @@ export function PricingCards() {
               <Link
                 href="/contact/"
                 className={`oct-cut-sm relative mt-8 block px-5 py-3.5 text-center font-condensed text-base font-bold uppercase tracking-wide transition-transform hover:-translate-y-px ${
-                  ("featured" in plan && plan.featured) ? "bg-cream text-ink" : "bg-ink text-cream"
+                  ("featured" in plan && plan.featured) ? "btn-gold" : "bg-ink text-cream"
                 }`}
               >
                 {plan.cta}
