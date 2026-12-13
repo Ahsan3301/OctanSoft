@@ -94,11 +94,12 @@ export function CtaBand({
   lead?: string;
 }) {
   return (
-    <section className="field-light relative overflow-hidden text-coal">
-      <div className="pixel-field absolute inset-0 opacity-70" aria-hidden="true" />
+    <section className="aurora-field relative overflow-hidden text-coal">
+      <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
+      <div className="contour-light absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
         <div className="oct-cut relative overflow-hidden bg-white px-6 py-12 shadow-[0_30px_60px_-30px_rgba(0,23,77,0.35)] ring-1 ring-lavender-mid sm:px-12">
-          <div className="pixel-field pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+          <div className="contour-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="relative">
         <Reveal>
           <RevealItem>
@@ -160,9 +161,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-paper-2 text-coal">
-      <div className="grid-light absolute inset-0" aria-hidden="true" />
-      <div className="pixel-field absolute inset-0" aria-hidden="true" />
+    <section className="aurora-field-deep relative overflow-hidden text-coal">
+      <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
+      <div className="grid-light grid-fade absolute inset-0" aria-hidden="true" />
+      <div className="contour-light absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
         <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">{index}</span></p>
         <span className="rise mt-7 block h-[3px] w-14 bg-gold" aria-hidden="true" />

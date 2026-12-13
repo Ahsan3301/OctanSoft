@@ -68,9 +68,11 @@ export default function HomePage() {
       />
 
       {/* HERO — lavender field, navy film stage */}
-      <section className="field-light relative overflow-hidden text-coal">
-        <div className="grid-light absolute inset-0" aria-hidden="true" />
-        <div className="pixel-field absolute inset-0" aria-hidden="true" />
+      <section className="aurora-field relative overflow-hidden text-coal">
+        <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
+        <div className="aurora-blob aurora-blob-b" aria-hidden="true" />
+        <div className="grid-light grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="contour-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 pt-36 sm:px-10 sm:pt-44 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">

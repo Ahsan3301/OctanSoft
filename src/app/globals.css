@@ -218,9 +218,62 @@ html {
     radial-gradient(50% 45% at 6% 100%, rgba(227, 179, 65, 0.08) 0%, transparent 55%),
     linear-gradient(180deg, #f7f6ff 0%, #f4f3fe 60%, #efedfd 100%);
 }
-.pixel-field {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='480' viewBox='0 0 720 480'%3E%3Cg fill='%23C2BEFD'%3E%3Cpolygon points='88,60 104,60 112,68 112,84 104,92 88,92 80,84 80,68' fill-opacity='0.5'/%3E%3Cpolygon points='610,40 622,40 628,46 628,58 622,64 610,64 604,58 604,46' fill-opacity='0.45'/%3E%3Cpolygon points='660,300 676,300 684,308 684,324 676,332 660,332 652,324 652,308' fill-opacity='0.4'/%3E%3Cpolygon points='140,380 152,380 158,386 158,398 152,404 140,404 134,398 134,404' fill-opacity='0.35'/%3E%3C/g%3E%3Cg fill='%23D7D6EF'%3E%3Cpolygon points='300,90 312,90 318,96 318,108 312,114 300,114 294,108 294,96' fill-opacity='0.6'/%3E%3Cpolygon points='520,180 532,180 538,186 538,198 532,204 520,204 514,198 514,186' fill-opacity='0.55'/%3E%3Cpolygon points='60,220 72,220 78,226 78,238 72,244 60,244 54,238 54,226' fill-opacity='0.5'/%3E%3Cpolygon points='420,400 436,400 444,408 444,424 436,432 420,432 412,424 412,416' fill-opacity='0.45'/%3E%3C/g%3E%3Cg fill='%23E8E7F8'%3E%3Cpolygon points='200,160 224,160 236,172 236,196 224,208 200,208 188,196 188,172' fill-opacity='0.7'/%3E%3Cpolygon points='560,380 584,380 596,392 596,416 584,428 560,428 548,416 548,392' fill-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 720px 480px;
+/* Aurora mesh field: layered brand-color light — violet and lavender
+   pools with a warm gold breath, over a fading grid and faint octagon
+   contours. Replaces the pixel-block background (user, 2026-12-13). */
+.aurora-field {
+  background:
+    radial-gradient(52% 42% at 86% -6%, rgba(108, 99, 245, 0.30) 0%, transparent 58%),
+    radial-gradient(46% 40% at 8% 12%, rgba(194, 190, 253, 0.55) 0%, transparent 60%),
+    radial-gradient(38% 34% at 62% 108%, rgba(227, 179, 65, 0.16) 0%, transparent 58%),
+    radial-gradient(60% 50% at 30% 70%, rgba(232, 231, 248, 0.7) 0%, transparent 65%),
+    linear-gradient(180deg, #f8f7ff 0%, #f3f1fe 55%, #edeafc 100%);
+}
+.aurora-field-deep {
+  background:
+    radial-gradient(52% 46% at 88% -8%, rgba(108, 99, 245, 0.34) 0%, transparent 58%),
+    radial-gradient(48% 42% at 6% 10%, rgba(194, 190, 253, 0.6) 0%, transparent 60%),
+    radial-gradient(40% 36% at 58% 110%, rgba(227, 179, 65, 0.14) 0%, transparent 58%),
+    linear-gradient(180deg, #efedfd 0%, #e7e5fa 100%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  will-change: transform;
+}
+.aurora-blob-a {
+  width: 520px; height: 520px; right: -120px; top: -180px;
+  background: radial-gradient(circle, rgba(108, 99, 245, 0.38) 0%, transparent 65%);
+  animation: aurora-drift-a 16s ease-in-out infinite alternate;
+}
+.aurora-blob-b {
+  width: 440px; height: 440px; left: -140px; bottom: -200px;
+  background: radial-gradient(circle, rgba(227, 179, 65, 0.22) 0%, transparent 65%);
+  animation: aurora-drift-b 20s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-60px, 50px) scale(1.12); }
+}
+@keyframes aurora-drift-b {
+  from { transform: translate(0, 0) scale(1.05); }
+  to { transform: translate(70px, -40px) scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob { animation: none; }
+}
+/* Octagon contours tinted for light fields. */
+.contour-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cpolygon points='455.4,423.0 423.0,455.4 377.0,455.4 344.6,423.0 344.6,377.0 377.0,344.6 423.0,344.6 455.4,377.0' fill='none' stroke='%236C63F5' stroke-opacity='0.16'/%3E%3Cpolygon points='506.2,444.0 444.0,506.2 356.0,506.2 293.8,444.0 293.8,356.0 356.0,293.8 444.0,293.8 506.2,356.0' fill='none' stroke='%236C63F5' stroke-opacity='0.13'/%3E%3Cpolygon points='557.0,465.0 465.0,557.0 335.0,557.0 243.0,465.0 243.0,335.0 335.0,243.0 465.0,243.0 557.0,335.0' fill='none' stroke='%236C63F5' stroke-opacity='0.11'/%3E%3Cpolygon points='607.8,486.1 486.1,607.8 313.9,607.8 192.2,486.1 192.2,313.9 313.9,192.2 486.1,192.2 607.8,313.9' fill='none' stroke='%236C63F5' stroke-opacity='0.09'/%3E%3Cpolygon points='658.7,507.1 507.1,658.7 292.9,658.7 141.3,507.1 141.3,292.9 292.9,141.3 507.1,141.3 658.7,292.9' fill='none' stroke='%236C63F5' stroke-opacity='0.07'/%3E%3Cpolygon points='709.5,528.2 528.2,709.5 271.8,709.5 90.5,528.2 90.5,271.8 271.8,90.5 528.2,90.5 709.5,271.8' fill='none' stroke='%236C63F5' stroke-opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 900px 900px;
+  background-position: 88% -160px;
+  background-repeat: no-repeat;
+}
+.grid-fade {
+  -webkit-mask-image: radial-gradient(85% 75% at 50% 30%, black 30%, transparent 78%);
+  mask-image: radial-gradient(85% 75% at 50% 30%, black 30%, transparent 78%);
 }
 .grid-light {
   background-image:
