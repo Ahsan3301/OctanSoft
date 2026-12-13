@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
-/** True on preview deploys (pages.dev / PR previews): keep them out of search. */
+/** True on preview deploys (pages.dev / PR previews): keep them out of search.
+ * Driven by NEXT_PUBLIC_SITE_ENV=preview (set in the Cloudflare Pages
+ * project env vars until launch) or a non-main CF_PAGES_BRANCH. */
 export const isPreview =
   process.env.NEXT_PUBLIC_SITE_ENV === "preview" ||
   (process.env.CF_PAGES_BRANCH !== undefined &&
