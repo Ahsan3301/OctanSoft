@@ -62,7 +62,7 @@ export const clientStories: ClientStory[] = [
     quote:
       "We used OctanSoft for developing our website and ensuring our SEO is in place. Huzaifah and his team are fantastic. I would definitely recommend them to any new business or existing business trying to implement a digital solution. Definitely the guys to work with.",
     pullQuote: "Huzaifah and his team are fantastic. Definitely the guys to work with.",
-    source: "Client film",
+    source: "Client story",
     video: {
       src: "/videos/mondar-chaudhary.mp4",
       kind: "file",
@@ -84,7 +84,7 @@ export const clientStories: ClientStory[] = [
       "I've been working with OctanSoft over the past few months on projects, and I've really appreciated their cooperativeness, their responsiveness, and their willingness to work through the details. Understanding our requirements and listening to feedback really matters to me. It's been a positive working relationship and I look forward to future projects together.",
     pullQuote:
       "Understanding our requirements and listening to feedback really matters to me.",
-    source: "Client film",
+    source: "Client story",
     video: {
       src: "/videos/juan-rodriguez.mp4",
       kind: "file",
@@ -106,7 +106,7 @@ export const clientStories: ClientStory[] = [
     quote:
       "I've been working with OctanSoft now for over a year and a half. They've built my website called the DJ Hub, the first ever DJ platform. The team is actually outstanding. They've built the website from scratch, all the way up to the top, built end to end, from the coding to the database. If you're thinking to get any work done, definitely go to OctanSoft, because they build amazing websites.",
     pullQuote: "Built end to end — from the coding to the database.",
-    source: "Client film",
+    source: "Client story",
     video: {
       src: "/videos/tyrell.mp4",
       kind: "file",
@@ -126,7 +126,7 @@ export const clientStories: ClientStory[] = [
     quote:
       "Thank you so much OctanSoft for building this website for me. I'm really satisfied with the service. The customer service has been amazing. Very responsive team, and they did an amazing job on my website. We're still in contact, and I recommend them. These guys are professionals, they know what they're doing, and they also have an excellent customer service.",
     pullQuote: "These guys are professionals. They know what they're doing.",
-    source: "Client film",
+    source: "Client story",
     video: {
       src: "/videos/verified-client.mp4",
       kind: "file",

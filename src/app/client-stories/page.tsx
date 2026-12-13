@@ -11,7 +11,7 @@ import { site } from "@/content/site";
 export const metadata = pageMetadata({
   title: "Client Stories & Video Testimonials | OctanSoft",
   description:
-    "Hear it from the people who paid us. Client films with named founders, plus named five-star Google reviews shown in full.",
+    "Hear it from the people who paid us. Client stories with named founders, plus named five-star Google reviews shown in full.",
   path: "/client-stories/",
 });
 
@@ -73,7 +73,7 @@ export default function ClientStoriesPage() {
       <PageHero
         index="client stories"
         title="Hear it from the people who paid us."
-        lead="Two kinds of proof, kept apart because they come from different places: films clients recorded for us, and written Google reviews. Each is labelled for what it is, and nothing is trimmed to flatter us."
+        lead="Two kinds of proof, kept apart because they come from different places: stories clients recorded for us, and written Google reviews. Each one is labelled for what it is."
       >
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -92,15 +92,15 @@ export default function ClientStoriesPage() {
                 <span className="font-display text-2xl font-bold">6 five-star reviews</span>
               </p>
               <p className="mt-3 leading-relaxed text-white/75">
-                The films on this page are real clients, recorded with their
-                consent and shown unedited. The written reviews are named
+                The stories on this page are real clients, recorded by the
+                clients themselves and shown in full. The written reviews are named
                 Google reviews, quoted exactly as written. We do not edit
                 quotes down to the flattering half.
               </p>
               <ul className="mt-5 space-y-2 font-mono text-sm text-white/65">
-                <li>— client films, recorded with consent</li>
+                <li>— client stories, recorded by the clients</li>
                 <li>— written reviews shown in full</li>
-                <li>— transcripts with every film</li>
+                <li>— a transcript with every story</li>
               </ul>
               <Link href="/contact/" className="mt-4 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                 Ask us for references
@@ -124,9 +124,9 @@ export default function ClientStoriesPage() {
         <div className="relative mx-auto max-w-[1440px] px-5 pb-20 sm:px-10">
           <SectionHead
             light
-            index="Client films"
+            index="Client stories"
             title="On camera, in their own words."
-            lead="Recorded by the clients themselves and published unedited, with captions and a full transcript on every film. Click any film to watch it."
+            lead="Recorded by the clients themselves, with captions and a full transcript on every story. Click any story to watch it."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {orderedFilms.map((s) => (
@@ -146,7 +146,7 @@ export default function ClientStoriesPage() {
         <SectionHead
           index="Google reviews"
           title="The words, exactly as written"
-          lead="A different source from the films above: written reviews left on Google, transcribed verbatim with their screenshots, including the short ones. Short and true beats long and polished."
+          lead="A different source from the stories above: written reviews left on Google, shown in full with their screenshots, including the short ones. Short and true beats long and polished."
         />
         <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
           {googleReviews.map((s) => (
@@ -196,12 +196,12 @@ export default function ClientStoriesPage() {
             </Link>
           </div>
           <div>
-            <h3 className="font-display text-h3 font-bold">How the films get made</h3>
+            <h3 className="font-display text-h3 font-bold">How the stories get recorded</h3>
             <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate">
               <li>After launch, we ask. No pressure, no script handed down.</li>
               <li>We send a one-page recording guide: phone camera, daylight, three questions.</li>
-              <li>The client records two minutes, approves the cut, and signs a simple release.</li>
-              <li>We publish with captions and a full transcript on this page.</li>
+              <li>The client records a couple of minutes and approves the final version before anything goes live.</li>
+              <li>We publish the story with captions and a full transcript on this page.</li>
             </ol>
             <p className="mt-3 leading-relaxed text-slate">
               Not every client wants to be on camera, and that is fine. Their

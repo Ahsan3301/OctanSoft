@@ -20,7 +20,7 @@ import { site } from "@/content/site";
 export const metadata = pageMetadata({
   title: "OctanSoft | Websites, Web Apps & SaaS That Actually Ship",
   description:
-    "OctanSoft builds fast, search-ready websites, web apps and SaaS products for clients in the US, UK, Europe and the Gulf. Fixed price in writing, client films up front, reply within one working day.",
+    "OctanSoft builds fast, search-ready websites, web apps and SaaS products for clients in the US, UK, Europe and the Gulf. Fixed price in writing, client stories up front, reply within one working day.",
   path: "/",
 });
 
@@ -94,8 +94,9 @@ export default function HomePage() {
             </h1>
             <p className="rise rise-3 mt-7 max-w-xl text-lead leading-relaxed text-slate">
               We build fast, search-ready websites and products for companies
-              in the US, UK, Europe and the Gulf — then we put our clients on
-              camera to prove it. Watch them first. Judge us after.
+              in the US, UK, Europe and the Gulf — and our clients are happy
+              to tell you how it went. Watch their stories and see for
+              yourself.
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-4">
               <Magnetic>
@@ -111,7 +112,7 @@ export default function HomePage() {
                   href="/client-stories/"
                   className="oct-cut-sm block bg-white px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-ink-2 ring-1 ring-lavender-mid transition-colors hover:bg-lavender-pale"
                 >
-                  Watch client films
+                  Watch client stories
                 </Link>
               </Magnetic>
             </div>
@@ -141,7 +142,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CLIENT FILMS — portal */}
+      {/* CLIENT STORIES — theatre */}
       <section className="grain aurora-dark relative overflow-hidden text-cream">
         <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
         <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
@@ -151,9 +152,9 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead
             light
-            index="Client films"
+            index="Client stories"
             title="Hear it from the people who paid us."
-            lead="Four clients, on camera, in their own words — recorded with consent and shown unedited. The stage cycles through them on its own; take over whenever you like. The written Google reviews live further down, kept separate because they come from a different place."
+            lead="Four clients telling their story on camera, in their own words. The stage cycles through them on its own; take over whenever you like. The written Google reviews live further down, kept separate because they come from a different place."
           />
           <Reveal className="mt-14">
             <RevealItem>
@@ -321,7 +322,7 @@ export default function HomePage() {
           <SectionHead
             index="Google reviews"
             title="Five stars, in their own words."
-            lead="These are not films and we do not dress them up as films. They are named Google reviews, quoted exactly as written — open any card to read the full text."
+            lead="A different kind of proof from the stories above: named Google reviews, quoted exactly as written. Open any card to read the full text."
           />
           <Reveal className="mt-12">
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

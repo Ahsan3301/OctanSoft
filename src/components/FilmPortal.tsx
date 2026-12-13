@@ -78,7 +78,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
     >
       {/* Film index */}
       <div className="order-3 lg:order-1 lg:col-span-4">
-        <p className="data-mono text-cream/55">THE FILMS — {stories.length} CLIENTS ON CAMERA</p>
+        <p className="data-mono text-cream/55">THE STORIES — {stories.length} CLIENTS ON CAMERA</p>
         <ul className="mt-4 divide-y divide-ink-line border-y border-ink-line">
           {stories.map((s, i) => {
             const isActive = i === active;
@@ -161,7 +161,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
             onClick={() => setOpen(true)}
             className="film-card group relative block text-left"
             aria-haspopup="dialog"
-            aria-label={`Play client film: ${story.name}`}
+            aria-label={`Watch client story: ${story.name}`}
           >
             <span className="film-stage oct-cut relative block aspect-[9/16] h-[min(68vh,600px)] overflow-hidden ring-1 ring-lavender/30 shadow-[0_50px_90px_-40px_rgba(0,0,0,0.85)]">
               <AnimatePresence mode="popLayout">
@@ -288,7 +288,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
           >
             <p>
               <span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">
-                Client film — {serviceName}
+                Client story — {serviceName}
               </span>
             </p>
             <blockquote className="client-voice mt-5 text-[1.7rem] leading-[1.25] text-cream sm:text-[2rem]">
@@ -334,13 +334,13 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M7 4.5v15l13-7.5-13-7.5z" />
                 </svg>
-                Watch the film
+                Watch the story
               </button>
               <Link
                 href={`/client-stories/#${story.slug}`}
                 className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-gold-pale"
               >
-                All client films
+                All client stories
               </Link>
             </div>
             <p className="data-mono mt-5 text-cream/50">CAPTIONS BURNED IN · FULL TRANSCRIPT IN THE PLAYER</p>

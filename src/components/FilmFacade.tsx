@@ -115,7 +115,7 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || video.durationSeconds)}
         onEnded={() => setPlaying(false)}
         onClick={toggle}
-        aria-label={`Client film: ${story.name}`}
+        aria-label={`Client story: ${story.name}`}
       >
         {video.captions && (
           <track kind="captions" src={video.captions} srcLang="en" label="English" default />
@@ -137,7 +137,7 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
         <button
           type="button"
           onClick={toggle}
-          aria-label={started ? "Resume film" : `Play client film: ${story.name}`}
+          aria-label={started ? "Resume story" : `Watch client story: ${story.name}`}
           className="absolute inset-0 flex items-center justify-center bg-ink/25"
         >
           <span className="play-ring relative flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-cream text-ink shadow-[0_18px_40px_-12px_rgba(0,15,51,0.7)] transition-transform duration-300 hover:scale-105">
@@ -285,7 +285,7 @@ export function StoryDialog({
               <FilmPlayer story={story} active={open} />
             ) : (
               <iframe
-                title={`Client film: ${story.name}`}
+                title={`Client story: ${story.name}`}
                 src={
                   story.video.kind === "youtube"
                     ? `https://www.youtube-nocookie.com/embed/${story.video.src}?autoplay=1&rel=0`
@@ -300,7 +300,7 @@ export function StoryDialog({
               <p className="client-voice text-[1.35rem] leading-snug text-cream">“{story.pullQuote}”</p>
               <p className="mt-4 text-[15px] leading-relaxed text-cream/80">{story.quote}</p>
               <p className="data-mono mt-5 text-cream/60">
-                CAPTIONS ARE BURNED INTO THE FILM · {formatDuration(story.video.durationSeconds)}
+                CAPTIONS ARE BURNED INTO THE RECORDING · {formatDuration(story.video.durationSeconds)}
               </p>
               <details className="mt-4">
                 <summary className="cursor-pointer text-sm font-medium text-cream underline decoration-gold decoration-2 underline-offset-4">
@@ -347,7 +347,7 @@ export function FilmFacade({
         aria-haspopup="dialog"
         aria-label={
           hasFilm
-            ? `Play client film: ${story.name}`
+            ? `Watch client story: ${story.name}`
             : `Read the full review from ${story.name}`
         }
       >
@@ -381,7 +381,7 @@ export function FilmFacade({
                 {initials(story.name)}
               </span>
               <span className="data-mono border border-gold/50 bg-ink/40 px-2.5 py-1 text-[10px] tracking-[0.14em] text-gold-pale backdrop-blur-sm">
-                {hasFilm ? `CLIENT FILM · ${formatDuration(story.video!.durationSeconds)}` : "WRITTEN REVIEW"}
+                {hasFilm ? `CLIENT STORY · ${formatDuration(story.video!.durationSeconds)}` : "WRITTEN REVIEW"}
               </span>
             </span>
             <span className="mt-auto">
