@@ -63,7 +63,7 @@ export function ScrollingShot({
   return (
     <span
       ref={frameRef}
-      className={`shot-frame oct-cut relative flex ${aspect} flex-col overflow-hidden bg-ink-2 ring-1 ring-ink-line transition-shadow duration-300 group-hover:ring-gold/70`}
+      className={`shot-frame oct-cut relative flex ${aspect} w-full max-w-full flex-col overflow-hidden bg-ink-2 ring-1 ring-ink-line transition-shadow duration-300 group-hover:ring-gold/70`}
     >
       <span className="flex h-9 shrink-0 items-center gap-3 border-b border-ink-line bg-ink px-3.5">
         <span className="flex gap-1.5" aria-hidden="true">

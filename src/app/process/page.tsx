@@ -59,7 +59,7 @@ export default function ProcessPage() {
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
         <div className="space-y-14">
           {process.map((p, i) => (
-            <article key={p.stage} className="reveal grid gap-6 border-t-2 border-ink pt-8 lg:grid-cols-12">
+            <article key={p.stage} className="reveal grid grid-cols-1 gap-6 border-t-2 border-ink pt-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="font-mono text-sm text-ink-2">
                   {String(i + 1).padStart(2, "0")} — {p.when}
@@ -106,7 +106,7 @@ export default function ProcessPage() {
                 schema, redirects and a walkthrough. Most delays come from
                 content arriving late, so the checklist goes out on day one.
               </p>
-              <Link href="/services/website-development/" className="mt-5 inline-block font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+              <Link href="/services/website-development/" className="mt-4 inline-block py-2 font-medium text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale">
                 Website development
               </Link>
             </article>
@@ -118,7 +118,7 @@ export default function ProcessPage() {
                 proceeds in weekly demo cycles: auth, billing, dashboard, admin.
                 You see working software every week, not a reveal at the end.
               </p>
-              <Link href="/services/saas-mvp-development/" className="mt-5 inline-block font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+              <Link href="/services/saas-mvp-development/" className="mt-4 inline-block py-2 font-medium text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale">
                 SaaS &amp; MVP development
               </Link>
             </article>
@@ -127,7 +127,7 @@ export default function ProcessPage() {
       </section>
 
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div className="reveal">
             <SectionHead
               index="communication"

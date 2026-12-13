@@ -89,7 +89,7 @@ export default function CareersPage() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-2">
+        <div className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div className="reveal">
             <SectionHead stack index="how we work" title="Small team, direct lines" />
             <ul className="mt-6 space-y-3">

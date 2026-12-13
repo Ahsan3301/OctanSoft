@@ -75,7 +75,7 @@ export default function ClientStoriesPage() {
         title="Hear it from the people who paid us."
         lead="Two kinds of proof, kept apart because they come from different places: stories clients recorded for us, and written Google reviews. Each one is labelled for what it is."
       >
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mx-auto w-[min(78vw,380px)]">
               <FilmFacade story={featured} size="feature" />
@@ -128,7 +128,7 @@ export default function ClientStoriesPage() {
             title="On camera, in their own words."
             lead="Recorded by the clients themselves, with captions and a full transcript on every story. Click any story to watch it."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {orderedFilms.map((s) => (
               <div key={s.slug} id={s.slug} className="reveal mx-auto w-full max-w-[340px]">
                 <FilmFacade story={s} />
@@ -182,7 +182,7 @@ export default function ClientStoriesPage() {
           ))}
         </div>
 
-        <div className="reveal mt-14 grid gap-8 border border-line bg-white/60 p-6 sm:p-8 lg:grid-cols-2">
+        <div className="reveal mt-14 grid grid-cols-1 gap-8 border border-line bg-white/60 p-6 sm:p-8 lg:grid-cols-2">
           <div>
             <h3 className="font-display text-h3 font-bold">Want to check these reviews yourself?</h3>
             <p className="mt-3 leading-relaxed text-slate">

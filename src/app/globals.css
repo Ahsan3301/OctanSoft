@@ -518,21 +518,22 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
    letterforms. Coal headings catch a violet glint; cream headings on
    dark bands catch a gold one. The sweep pauses long between passes
    so the text stays calm, not busy. */
-.heading-sheen {
-  background: linear-gradient(100deg, #141a33 0%, #141a33 42%, #4a3fd1 50%, #141a33 58%, #141a33 100%);
-  background-size: 240% 100%;
+/* Sheen lives on each word: background-clip:text on a parent breaks
+   when children are transformed (words would paint outside the clip
+   and vanish). Per-word gradients with staggered delays read as one
+   light travelling across the heading. */
+.word-sheen {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: heading-sheen 8s ease-in-out infinite;
+  background-size: 240% 100%;
+  animation: heading-sheen 7s ease-in-out infinite;
 }
-.heading-sheen-light {
-  background: linear-gradient(100deg, #f2f5fb 0%, #f2f5fb 42%, #f4d392 50%, #f2f5fb 58%, #f2f5fb 100%);
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: heading-sheen 8s ease-in-out infinite;
+.word-sheen-dark {
+  background-image: linear-gradient(100deg, #141a33 0%, #141a33 42%, #4a3fd1 50%, #141a33 58%, #141a33 100%);
+}
+.word-sheen-light {
+  background-image: linear-gradient(100deg, #f2f5fb 0%, #f2f5fb 42%, #f4d392 50%, #f2f5fb 58%, #f2f5fb 100%);
 }
 @keyframes heading-sheen {
   0%, 55% { background-position: 110% 0; }
@@ -548,7 +549,7 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
   animation: heading-sheen 6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .heading-sheen, .heading-sheen-light, .shimmer-gold, .footer-wordmark {
+  .word-sheen, .shimmer-gold, .footer-wordmark {
     animation: none;
   }
 }

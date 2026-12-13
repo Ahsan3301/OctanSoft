@@ -405,12 +405,25 @@ export function FilmFacade({
                 </span>
                 <span className="mt-3 flex items-center justify-between">
                   <Stars className="h-3 w-3" />
-                  <span className="data-mono text-cream/60">9:16</span>
-                  <span className="play-ring relative flex h-11 w-11 items-center justify-center rounded-full bg-cream text-ink transition-transform duration-300 group-hover:scale-110">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M7 4.5v15l13-7.5-13-7.5z" />
-                    </svg>
-                  </span>
+                  {hasFilm ? (
+                    <>
+                      <span className="data-mono text-cream/60">9:16</span>
+                      <span className="play-ring relative flex h-11 w-11 items-center justify-center rounded-full bg-cream text-ink transition-transform duration-300 group-hover:scale-110">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M7 4.5v15l13-7.5-13-7.5z" />
+                        </svg>
+                      </span>
+                    </>
+                  ) : (
+                    <span className="flex items-center gap-2 font-condensed text-sm font-bold uppercase tracking-wide text-gold-pale">
+                      Read it in full
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-ink transition-transform duration-300 group-hover:translate-x-1">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </span>
+                    </span>
+                  )}
                 </span>
                 <span className="mt-4 block h-[3px] w-full bg-cream/15" aria-hidden="true">
                   <span className="block h-full w-[16%] bg-gold" />

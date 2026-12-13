@@ -220,10 +220,13 @@ export function MaskedLines({
 export function AnimatedTitle({
   text,
   immediate = false,
+  sheen,
   className,
 }: {
   text: string;
   immediate?: boolean;
+  /** Living light sweep per word: dark = coal/violet, light = cream/gold. */
+  sheen?: "dark" | "light";
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -234,7 +237,8 @@ export function AnimatedTitle({
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
           <m.span
-            className="inline-block will-change-transform"
+            className={`inline-block will-change-transform ${sheen ? `word-sheen word-sheen-${sheen}` : ""}`}
+            style={sheen ? { animationDelay: `${i * 0.45}s` } : undefined}
             initial={{ y: "115%" }}
             {...(immediate
               ? { animate: { y: "0%" } }

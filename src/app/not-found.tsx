@@ -25,7 +25,7 @@ export default function NotFound() {
             result, one of these paths will land you in the right place.
           </p>
         </div>
-        <nav aria-label="Recovery links" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <nav aria-label="Recovery links" className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {links.map((l) => (
             <Link
               key={l.href}

@@ -35,7 +35,7 @@ export function WorkFilter() {
       <p className="data-mono mt-5 text-slate">
         {active === "All" ? "ALL PROJECTS" : active.toUpperCase()}
       </p>
-      <m.div layout className="work-grid mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+      <m.div layout className="work-grid grid-cols-1 mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <m.div

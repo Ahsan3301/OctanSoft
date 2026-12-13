@@ -37,7 +37,7 @@ function DeckCard({
         >
           {String(index + 1).padStart(2, "0")}
         </span>
-        <div className="relative grid gap-6 lg:grid-cols-12">
+        <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12">
           <p className="font-display text-5xl text-cream lg:col-span-2">
             {String(index + 1).padStart(2, "0")}
           </p>

@@ -76,7 +76,7 @@ export default function HomePage() {
         <div className="aurora-blob aurora-blob-c" aria-hidden="true" />
         <div className="aurora-beam" aria-hidden="true" />
         <div className="contour-light absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 pt-36 sm:px-10 sm:pt-44 lg:grid-cols-12 lg:gap-10">
+        <div className="relative mx-auto grid grid-cols-1 max-w-[1440px] gap-14 px-5 pt-36 sm:px-10 sm:pt-44 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">
               Websites · Web apps · SaaS — Lahore, shipping worldwide</span></p>
@@ -165,7 +165,7 @@ export default function HomePage() {
             <RevealItem>
               <Link
                 href="/client-stories/"
-                className="font-condensed text-lg font-bold uppercase tracking-wide text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale"
+                className="inline-block py-2.5 font-condensed text-lg font-bold uppercase tracking-wide text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale"
               >
                 All client stories →
               </Link>
@@ -178,7 +178,7 @@ export default function HomePage() {
       <section className="bg-paper">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <Reveal>
-            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
               {[
                 { value: 6, suffix: "", word: "", label: "Five-star Google reviews", note: "Named clients, verbatim, linked to source" },
                 { value: 0, suffix: "", word: "Live", label: "Client sites you can open", note: "Judge the work the way their customers do" },
@@ -238,8 +238,8 @@ export default function HomePage() {
           />
           <div className="mt-16 space-y-24">
             {caseProjects.slice(0, 2).map(({ study, project }, i) => (
-              <article key={study.slug} className="grid gap-8 lg:grid-cols-12 lg:gap-14">
-                <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+              <article key={study.slug} className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
+                <div className={`min-w-0 lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
                   <div className="lg:sticky lg:top-32">
                     <Reveal>
                       <RevealItem>
@@ -259,7 +259,7 @@ export default function HomePage() {
                     </Reveal>
                   </div>
                 </div>
-                <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <div className={`min-w-0 lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
                   <Reveal>
                     <RevealItem clip>
                       <Link href={`/work/${study.slug}/`} className="group block">
@@ -286,7 +286,7 @@ export default function HomePage() {
                       <p className="data-mono mt-3 flex flex-wrap gap-x-5 gap-y-1 text-slate">
                         <span>{study.sector.toUpperCase()}</span>
                         {project.liveUrl && (
-                          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-block py-1.5 text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-block py-2.5 text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
                             LIVE SITE ↗
                           </a>
                         )}
@@ -325,7 +325,7 @@ export default function HomePage() {
             lead="A different kind of proof from the stories above: named Google reviews, quoted exactly as written. Open any card to read the full text."
           />
           <Reveal className="mt-12">
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {googleReviews.map((s) => (
                 <RevealItem key={s.slug}>
                   <ReviewCard story={s} />
@@ -416,7 +416,7 @@ export default function HomePage() {
           </Reveal>
           <p className="mt-8 text-slate">
             Something else on your mind?{" "}
-            <a href={`mailto:${site.email}`} className="font-semibold text-ink-2 underline-offset-4 hover:underline">
+            <a href={`mailto:${site.email}`} className="inline-block py-2 font-semibold text-ink-2 underline-offset-4 hover:underline">
               {site.email}
             </a>{" "}
             — a person replies, within one working day.

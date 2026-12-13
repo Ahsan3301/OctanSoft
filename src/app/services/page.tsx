@@ -34,7 +34,7 @@ export default function ServicesPage() {
         title="Everything between the idea and the launch."
         lead="Design and build in one team, so nothing gets lost between a designer who left and a developer who never saw the brief. Every service below ends the same way: a fixed price agreed in week one and a staging link you can open any day."
       >
-        <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink-line pt-6 font-mono text-sm text-white/85">
+        <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-lavender-mid pt-6 font-mono text-sm text-slate">
           <span>6 services, one team</span>
           <span>client sites live right now</span>
           <span>fixed price before work starts</span>
@@ -66,7 +66,7 @@ export default function ServicesPage() {
             title="Sectors we have actually shipped in"
             lead="Not a list of everything. These are the ones where live client sites already prove the work, so we know the regulations, the integrations and the usual traps."
           />
-          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind) => (
               <article key={ind.name} className="reveal border-t-2 border-ink pt-5">
                 <h3 className="font-display text-h3 font-bold">{ind.name}</h3>

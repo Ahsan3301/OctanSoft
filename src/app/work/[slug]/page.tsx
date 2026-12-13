@@ -79,17 +79,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <span aria-hidden="true"> / </span>
             <span className="text-coal">{project.name}</span>
           </nav>
-          <div className="rise rise-1 mt-8 grid items-end gap-10 lg:grid-cols-12">
+          <div className="rise rise-1 mt-8 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <Kicker light>
                 case study — {study.sector} · {project.category}
               </Kicker>
-              <h1 className="font-display heading-sheen mt-4 text-h1 font-bold"><AnimatedTitle text={study.title} immediate /></h1>
+              <h1 className="font-display mt-4 max-w-3xl pr-4 text-h1 font-bold text-coal lg:pr-10"><AnimatedTitle text={study.title} immediate sheen="dark" /></h1>
               <p className="mt-5 max-w-2xl text-lead leading-relaxed text-slate">
                 {project.summary}
               </p>
             </div>
-            <dl className="grid gap-3 font-mono text-sm lg:col-span-4">
+            <dl className="grid grid-cols-1 gap-3 font-mono text-sm lg:col-span-4">
               <div className="flex justify-between gap-6 border-b border-lavender-mid pb-2.5">
                 <dt className="text-slate">client</dt>
                 <dd className="text-right">{project.name}</dd>
@@ -145,7 +145,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-2 text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
+                  className="inline-block py-2.5 text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
                 >
                   Open the live site
                 </a>
@@ -157,7 +157,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {/* ---------- Case body ---------- */}
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="reveal">
               <Kicker>the problem</Kicker>
@@ -216,7 +216,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="grid gap-8 lg:sticky lg:top-28">
+            <div className="grid grid-cols-1 gap-8 lg:sticky lg:top-28">
               <div className="reveal border border-line bg-white/60 p-6">
                 <Kicker>build facts</Kicker>
                 <dl className="mt-4 grid gap-3.5 text-[15px]">
@@ -290,7 +290,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <SectionHead index="keep reading" title="Next case study" />
           <Link
             href={`/work/${next.slug}/`}
-            className="group reveal mt-8 grid items-center gap-8 lg:grid-cols-12"
+            className="group reveal mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
           >
             {nextProject?.imageFull ? (
               <span className="lg:col-span-5">

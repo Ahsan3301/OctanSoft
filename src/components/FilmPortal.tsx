@@ -71,7 +71,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
 
   return (
     <div
-      className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12"
+      className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12"
       onKeyDown={onKeyDown}
       onMouseEnter={hold}
       onFocus={hold}
@@ -314,7 +314,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                 <dd className="text-right">
                   <Link
                     href={`/services/${story.service}/`}
-                    className="font-medium text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale"
+                    className="font-medium text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-pale inline-block py-2"
                   >
                     {serviceName}
                   </Link>

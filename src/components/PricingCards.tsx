@@ -40,7 +40,7 @@ export function PricingCards() {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-5 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {pricing.plans.map((plan) => {
           const selected = active === plan.tier;
           const dimmed = active !== "all" && !selected;

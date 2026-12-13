@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CtaBand, PageHero, SectionHead, WordmarkMarquee } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import { clientWordmarks, industries, projects } from "@/content/work";
+import { clientWordmarks, industries } from "@/content/work";
 import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
@@ -52,7 +52,7 @@ export default function AboutPage() {
         title="Built in Lahore. Shipping everywhere."
         lead="We are a software and design studio that builds websites, custom web apps and SaaS products for clients who cannot afford a silent developer or a site that loads after the sale is lost."
       >
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <figure className="reveal lg:col-span-7">
             <span className="oct-cut aurora-dark relative flex aspect-[16/10] flex-col justify-between overflow-hidden border border-ink-line p-7 sm:p-9">
               <span className="aurora-beam-dark" aria-hidden="true" />
@@ -88,12 +88,12 @@ export default function AboutPage() {
                 ))}
               </span>
             </span>
-            <figcaption className="mt-3 font-mono text-xs text-white/65">
+            <figcaption className="mt-3 font-mono text-xs text-slate">
               the mark is the method — eight sides, engineered, nothing decorative
             </figcaption>
           </figure>
           <div className="lg:col-span-5">
-            <div className="reveal space-y-5 leading-relaxed text-white/80">
+            <div className="reveal space-y-5 leading-relaxed text-slate">
               <p>
                 Pakistan time overlaps a full working day with Europe and the
                 Gulf, and the morning with the US east coast. That overlap is
@@ -115,24 +115,24 @@ export default function AboutPage() {
                 from our work page.
               </p>
             </div>
-            <div className="reveal mt-7 grid grid-cols-3 gap-4 border-t border-ink-line pt-6">
+            <div className="reveal mt-7 grid grid-cols-3 gap-4 border-t border-lavender-mid pt-6">
               <div>
-                <p className="font-display text-3xl font-bold text-cream">Live</p>
-                <p className="mt-1 text-sm text-white/75">client sites, open to inspection</p>
+                <p className="font-display text-3xl font-bold text-coal">Live</p>
+                <p className="mt-1 text-sm text-slate">client sites, open to inspection</p>
               </div>
               <div>
-                <p className="font-display text-3xl font-bold text-cream">6</p>
-                <p className="mt-1 text-sm text-white/75">five-star Google reviews</p>
+                <p className="font-display text-3xl font-bold text-coal">6</p>
+                <p className="mt-1 text-sm text-slate">five-star Google reviews</p>
               </div>
               <div>
-                <p className="font-display text-3xl font-bold text-cream">24h</p>
-                <p className="mt-1 text-sm text-white/75">reply promise</p>
+                <p className="font-display text-3xl font-bold text-coal">24h</p>
+                <p className="mt-1 text-sm text-slate">reply promise</p>
               </div>
             </div>
           </div>
         </div>
-        <div className="mt-14 border-t border-ink-line pt-8">
-          <p className="kicker text-white/50">live client work includes</p>
+        <div className="mt-14 border-t border-lavender-mid pt-8">
+          <p className="kicker text-slate">live client work includes</p>
           <div className="mt-5">
             <WordmarkMarquee items={clientWordmarks} />
           </div>
@@ -154,7 +154,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="reveal mt-16 grid gap-8 border border-line bg-white/60 p-6 sm:p-8 lg:grid-cols-12">
+        <div className="reveal mt-16 grid grid-cols-1 gap-8 border border-line bg-white/60 p-6 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h3 className="font-display text-h3 font-bold">Who you will actually talk to</h3>
             <p className="mt-3 leading-relaxed text-slate">
@@ -193,7 +193,7 @@ export default function AboutPage() {
             title="Industries we have actually shipped in"
             lead="Not a list of everything. These are the sectors with live OctanSoft builds behind them."
           />
-          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {industries.map((i) => (
               <article key={i.name} className="reveal border-t border-line pt-5">
                 <h3 className="font-display text-xl font-bold">{i.name}</h3>

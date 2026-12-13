@@ -80,14 +80,14 @@ export function MobileTabBar() {
     </span>
   );
 
-  const labelClass = "font-condensed text-[10px] font-bold uppercase tracking-[0.12em]";
+  const labelClass = "font-condensed text-[10px] font-bold uppercase tracking-[0.12em] max-[360px]:text-[9px] max-[360px]:tracking-[0.05em]";
 
   return (
     <nav
       aria-label="App navigation"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-ink-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-2">
+      <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-2 [&>*]:min-w-0">
         {tabs.slice(0, 2).map((t) => (
           <Link
             key={t.href}

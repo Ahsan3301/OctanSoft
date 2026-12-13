@@ -45,7 +45,7 @@ export default function WorkPage() {
         title="Live sites, real businesses."
         lead="Our client sites are live right now. Open any of them and judge the work the way their customers do. The case studies tell the full story: the problem, the build decisions, and what shipped. Archived work is labelled as such."
       >
-        <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink-line pt-6 font-mono text-sm text-white/85">
+        <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-lavender-mid pt-6 font-mono text-sm text-slate">
           <span>client sites live right now</span>
           <span>in-depth case studies</span>
           <span>6 five-star Google reviews</span>
@@ -67,7 +67,7 @@ export default function WorkPage() {
             return (
               <article
                 key={c.slug}
-                className="reveal grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+                className="reveal grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
               >
                 <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
                   <Link href={`/work/${c.slug}/`} className="group block">
@@ -99,7 +99,7 @@ export default function WorkPage() {
                     case study — {c.sector} · {serviceName(c.service)}
                   </Kicker>
                   <h3 className="font-display mt-3 text-h2 font-bold leading-tight">
-                    <Link href={`/work/${c.slug}/`} className="hover:text-ink">
+                    <Link href={`/work/${c.slug}/`} className="inline-block py-1.5 hover:text-ink">
                       {c.title}
                     </Link>
                   </h3>
@@ -138,7 +138,7 @@ export default function WorkPage() {
             Different businesses, different sectors, one pattern: the sites
             below are live and taking enquiries today, with archived work
             labelled as such.{" "}
-            <Link href="/client-stories/" className="font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+            <Link href="/client-stories/" className="font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white py-2.5 inline-block">
               Hear what the clients say
             </Link>
             .

@@ -17,11 +17,11 @@ export function ServiceIndex() {
   const featuredProject = projects.find((p) => p.slug === featured.caseStudy);
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {/* Flagship service */}
       <article className="grain aurora-dark group relative flex flex-col overflow-hidden text-cream ring-1 ring-ink-line transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_40px_70px_-36px_rgba(0,15,51,0.8)] md:col-span-2">
         <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
-        <div className="relative grid gap-6 p-7 sm:p-8 lg:grid-cols-2 lg:gap-8">
+        <div className="relative grid grid-cols-1 gap-6 p-7 sm:p-8 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col">
             <p className="flex items-center gap-3">
               <span className="index-word chip-gold oct-cut-sm inline-flex px-3 py-1.5 text-sm">Flagship</span>

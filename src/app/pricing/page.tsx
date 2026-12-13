@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CtaBand, FaqList, PageHero, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
@@ -70,7 +69,7 @@ export default function PricingPage() {
           price you pay for that scope.
         </p>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-12">
+        <div className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHead
               stack
@@ -135,7 +134,7 @@ export default function PricingPage() {
       </section>
 
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHead
               stack

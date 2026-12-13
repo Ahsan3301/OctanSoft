@@ -167,7 +167,7 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     className="flex min-h-[56px] items-center gap-4 border-b border-lavender-mid/70 py-3 transition-transform active:scale-[0.99]"
                   >
-                    <span className={`oct-cut-sm flex h-10 w-10 shrink-0 items-center justify-center ${active ? "chip-signal" : "bg-lavender-pale text-ink-2/60 ring-1 ring-lavender-mid"}`}>
+                    <span className={`oct-cut-sm flex h-10 w-10 shrink-0 items-center justify-center ${active ? "chip-signal" : "bg-lavender-pale text-ink-2/75 ring-1 ring-lavender-mid"}`}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>

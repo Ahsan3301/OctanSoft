@@ -93,8 +93,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* ---------- Body: scope + proof ---------- */}
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <div className="reveal">
               <Kicker>what this covers</Kicker>
               <p className="mt-4 text-lead leading-relaxed text-ink">{service.description}</p>
@@ -160,8 +160,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             )}
           </div>
 
-          <aside className="lg:col-span-5">
-            <div className="grid gap-8 lg:sticky lg:top-28">
+          <aside className="min-w-0 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-8 lg:sticky lg:top-28">
               {story && (
                 <div className="reveal">
                   <Kicker>a client on this service</Kicker>
@@ -241,7 +241,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* ---------- FAQ ---------- */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-          <div className="grid gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <SectionHead
                 stack

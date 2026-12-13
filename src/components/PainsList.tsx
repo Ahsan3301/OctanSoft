@@ -20,7 +20,7 @@ export type Pain = {
 export function PainsList({ pains }: { pains: Pain[] }) {
   return (
     <Reveal className="mt-14">
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {pains.map((p) => (
           <RevealItem key={p.n} className="h-full">
             <article className="group relative flex h-full flex-col overflow-hidden bg-white p-7 ring-1 ring-lavender-mid transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_60px_-32px_rgba(0,23,77,0.45)] sm:p-8">
@@ -52,7 +52,7 @@ export function PainsList({ pains }: { pains: Pain[] }) {
               <p className="relative mt-auto pt-6">
                 <Link
                   href={p.fixHref}
-                  className="group/link inline-flex items-center gap-2 py-1 font-condensed text-base font-bold uppercase tracking-wide text-ink-2 underline decoration-gold decoration-2 underline-offset-4 hover:text-ink"
+                  className="group/link inline-flex items-center gap-2 py-2.5 font-condensed text-base font-bold uppercase tracking-wide text-ink-2 underline decoration-gold decoration-2 underline-offset-4 hover:text-ink"
                 >
                   {p.fixLabel}
                   <span className="transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true">→</span>
