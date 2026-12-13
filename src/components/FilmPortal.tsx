@@ -3,7 +3,8 @@
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
 import { useRef, useState } from "react";
-import { Stars, StoryDialog, initials } from "./FilmFacade";
+import { Stars, StoryDialog, formatDuration, initials } from "./FilmFacade";
+import Image from "next/image";
 import type { ClientStory } from "@/content/testimonials";
 
 /**
@@ -67,15 +68,17 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                     i === active ? "text-cream/75 opacity-100" : "opacity-0"
                   }`}
                 >
-                  {[s.country, "Google review"].filter(Boolean).join(" · ")}
+                  {s.video
+                    ? `Film · ${formatDuration(s.video.durationSeconds)}`
+                    : [s.country, "Google review"].filter(Boolean).join(" · ")}
                 </span>
               </button>
             </li>
           ))}
         </ul>
         <p className="data-mono mt-4 text-cream/60">
-          <span className="fine-only">HOVER TO PREVIEW — CLICK TO READ THE FULL REVIEW</span>
-          <span className="coarse-only">TAP A NAME TO READ THE FULL REVIEW</span>
+          <span className="fine-only">HOVER TO PREVIEW — CLICK TO WATCH OR READ</span>
+          <span className="coarse-only">TAP A NAME TO WATCH OR READ</span>
         </p>
       </div>
 
@@ -85,16 +88,31 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
           onClick={() => setOpen(true)}
           className="film-card group block text-left"
           aria-haspopup="dialog"
-          aria-label={`Read the full review from ${story.name}`}
+          aria-label={story.video ? `Play client film: ${story.name}` : `Read the full review from ${story.name}`}
         >
           <span className="film-stage oct-cut relative block aspect-[9/16] h-[min(68vh,600px)] overflow-hidden">
-            <span className="contour-field absolute inset-0" aria-hidden="true" />
-            <span
-              className="font-display pointer-events-none absolute -right-3 bottom-24 select-none text-[8.5rem] leading-none text-cream/[0.055]"
-              aria-hidden="true"
-            >
-              {initials(story.name)}
-            </span>
+            {story.video ? (
+              <>
+                <Image
+                  src={story.video.poster}
+                  alt=""
+                  fill
+                  sizes="400px"
+                  className="object-cover object-center"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-ink/30" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span className="contour-field absolute inset-0" aria-hidden="true" />
+                <span
+                  className="font-display pointer-events-none absolute -right-3 bottom-24 select-none text-[8.5rem] leading-none text-cream/[0.055]"
+                  aria-hidden="true"
+                >
+                  {initials(story.name)}
+                </span>
+              </>
+            )}
             <AnimatePresence mode="wait">
               <m.span
                 key={story.slug}
@@ -109,19 +127,19 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                     {initials(story.name)}
                   </span>
                   <span className="data-mono border border-cream/25 px-2.5 py-1 text-[10px] tracking-[0.14em] text-cream/82">
-                    {story.video ? "CLIENT FILM" : "FILM IN PRODUCTION"}
+                    {story.video ? `CLIENT FILM · ${formatDuration(story.video.durationSeconds)}` : "WRITTEN REVIEW"}
                   </span>
                 </span>
-                <span className="mt-[24%]">
+                <span className="mt-auto">
                   <span className="client-voice block text-[1.4rem] leading-[1.2] text-cream sm:text-[1.65rem]">
                     “{story.pullQuote}”
                   </span>
-                  <span className="mt-auto block border-t border-cream/15 pt-4">
+                  <span className="mt-4 block border-t border-cream/15 pt-4">
                     <span className="font-condensed block text-lg uppercase leading-snug tracking-wide text-cream">
                       {story.name}
                     </span>
                     <span className="mt-0.5 block text-sm leading-snug text-cream/75">
-                      {[story.role, story.country].filter(Boolean).join(" · ") || "Google review"}
+                      {[story.role, story.company, story.country].filter(Boolean).join(" · ") || "Google review"}
                     </span>
                     <span className="mt-3.5 flex items-center justify-between">
                       <Stars className="h-3.5 w-3.5" />
@@ -142,7 +160,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
           </span>
         </button>
         <p className="data-mono mt-4 w-[min(78vw,340px)] text-cream/60">
-          {story.source.toUpperCase()} · VERIFIED REVIEW, SHOWN IN FULL
+          {story.video ? "CLIENT FILM — CLICK TO WATCH" : `${story.source.toUpperCase()} · VERIFIED REVIEW, SHOWN IN FULL`}
         </p>
         <div className="mt-4 flex w-[min(78vw,340px)] items-center justify-between">
           <div className="flex gap-2">

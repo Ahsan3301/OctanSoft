@@ -133,9 +133,7 @@ export default function HomePage() {
               <FilmFacade story={featured} size="feature" />
             </div>
             <p className="data-mono relative mx-auto mt-4 w-[min(82vw,360px)] text-cream/60 lg:ml-auto lg:mr-0">
-              FEATURED STORY — {featured.name.toUpperCase()}, GERMANY · 5-STAR
-              GOOGLE REVIEW, IN FULL ON TAP
-            </p>
+              FEATURED STORY — {featured.name.toUpperCase()}{featured.company ? `, ${featured.company.toUpperCase()}` : ""} · CLIENT FILM, TAP TO WATCH</p>
           </div>
         </div>
         <div className="relative mt-10">
@@ -163,7 +161,7 @@ export default function HomePage() {
             light
             index="Client films"
             title="Hear it from the people who paid us."
-            lead="Six named, five-star Google reviews — staged as films because a wall of anonymous stars proves nothing. Move across the names; click any story to read it in full."
+            lead="Real client films up front, named five-star Google reviews behind them — because a wall of anonymous stars proves nothing. Move across the names; click any story to watch or read it in full."
           />
           <Reveal className="mt-14">
             <RevealItem>

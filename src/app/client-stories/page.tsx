@@ -4,7 +4,7 @@ import { FilmFacade, Stars } from "@/components/FilmFacade";
 import { StoriesWall } from "@/components/StoriesWall";
 import { CtaBand, Kicker, PageHero, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, videoSchema } from "@/lib/seo";
 import { clientStories, featuredStorySlug } from "@/content/testimonials";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 export const metadata = pageMetadata({
   title: "Client Stories & Video Testimonials | OctanSoft",
   description:
-    "Hear it from the people who paid us. Six named five-star Google reviews, client films in production, and written reviews shown in full. No anonymous quotes.",
+    "Hear it from the people who paid us. Client films with named founders, plus named five-star Google reviews shown in full.",
   path: "/client-stories/",
 });
 
@@ -61,6 +61,9 @@ export default function ClientStoriesPage() {
             ]),
             itemList,
             ...reviews,
+            ...clientStories
+              .filter((s) => s.video)
+              .map((s) => videoSchema({ ...s, video: s.video! })),
           ],
         }}
       />
@@ -68,14 +71,15 @@ export default function ClientStoriesPage() {
       <PageHero
         index="client stories"
         title="Hear it from the people who paid us."
-        lead="Named reviewers, full quotes, nothing trimmed to flatter us. Client films are in production; until a recording is consented and published, the written Google review stands in full."
+        lead="Real clients, on camera and in writing. Films play exactly as recorded, and every written review is shown in full — nothing trimmed to flatter us."
       >
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mx-auto w-[min(78vw,380px)]">
               <FilmFacade story={featured} size="feature" />
               <p className="mt-3 text-center font-mono text-xs text-white/50">
-                featured story — {featured.name}, {featured.country}. {featured.role}.
+                featured story — {featured.name}
+                {featured.company ? `, ${featured.company}` : ""}. {featured.role}.
               </p>
             </div>
           </div>
@@ -86,15 +90,15 @@ export default function ClientStoriesPage() {
                 <span className="font-display text-2xl font-bold">6 five-star reviews</span>
               </p>
               <p className="mt-3 leading-relaxed text-white/75">
-                Every review on this page is a named Google review. Open any
-                tile to read the words exactly as written. We do not publish
-                anonymous praise, and we do not edit quotes down to the
-                flattering half.
+                The films on this page are real clients, recorded with their
+                consent and shown unedited. The written reviews are named
+                Google reviews, quoted exactly as written. We do not edit
+                quotes down to the flattering half.
               </p>
               <ul className="mt-5 space-y-2 font-mono text-sm text-white/65">
-                <li>— {clientStories.length} named reviewers</li>
-                <li>— {new Set(clientStories.map((s) => s.service)).size} services covered</li>
-                <li>— films added only with client consent</li>
+                <li>— client films, recorded with consent</li>
+                <li>— written reviews shown in full</li>
+                <li>— transcripts with every film</li>
               </ul>
               <Link href="/contact/" className="mt-4 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                 Ask us for references
