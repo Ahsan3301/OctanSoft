@@ -202,4 +202,4 @@ export const clientStories: ClientStory[] = [
   },
 ];
 
-export const featuredStorySlug = "juan-rodriguez";
+export const featuredStorySlug = "tyrell";
