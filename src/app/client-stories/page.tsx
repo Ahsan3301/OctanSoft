@@ -84,7 +84,7 @@ export default function ClientStoriesPage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="reveal oct-cut-sm hero-field p-6 ring-1 ring-ink-line">
+            <div className="reveal oct-cut-sm aurora-dark p-6 ring-1 ring-ink-line">
               <p className="flex items-center gap-3">
                 <Stars className="h-5 w-5" />
                 <span className="font-display text-2xl font-bold">6 five-star reviews</span>
@@ -115,8 +115,10 @@ export default function ClientStoriesPage() {
         </div>
       </PageHero>
 
-      <section className="bg-ink text-white">
-        <div className="mx-auto max-w-[1440px] px-5 pb-20 sm:px-10">
+      <section className="grain aurora-dark relative overflow-hidden text-white">
+        <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
+        <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1440px] px-5 pb-20 sm:px-10">
           <SectionHead
             light
             index="the wall"

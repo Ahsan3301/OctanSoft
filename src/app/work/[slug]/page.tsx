@@ -264,7 +264,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </div>
               )}
 
-              <div className="reveal oct-cut-sm bg-ink p-6 text-white">
+              <div className="reveal oct-cut-sm aurora-dark p-6 text-white ring-1 ring-ink-line">
                 <Kicker light>want this for your business?</Kicker>
                 <p className="mt-3 leading-relaxed text-white/80">
                   Same starting point as {project.name}: a written scope, a

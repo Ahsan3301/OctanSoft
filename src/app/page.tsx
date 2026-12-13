@@ -148,7 +148,10 @@ export default function HomePage() {
       </section>
 
       {/* CLIENT FILMS — portal */}
-      <section className="grain hero-field relative overflow-hidden text-cream">
+      <section className="grain aurora-dark relative overflow-hidden text-cream">
+        <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
+        <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
+        <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
         <div className="contour-field contour-field-center absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead
@@ -316,7 +319,9 @@ export default function HomePage() {
       </section>
 
       {/* PROCESS — stacking deck on ink */}
-      <section className="grain relative overflow-clip bg-ink text-cream">
+      <section className="grain aurora-dark relative overflow-clip text-cream">
+        <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
+        <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
         <div className="contour-field absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead

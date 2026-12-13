@@ -271,6 +271,32 @@ html {
   background-position: 88% -160px;
   background-repeat: no-repeat;
 }
+/* Dark aurora: the light mesh, inverted for navy bands — violet and
+   lavender light pools with a gold breath over the navy gradient,
+   drifting slowly. Gives dark sections definition without clutter. */
+.aurora-dark {
+  background:
+    radial-gradient(54% 44% at 88% -8%, rgba(108, 99, 245, 0.30) 0%, transparent 58%),
+    radial-gradient(48% 42% at 4% 16%, rgba(194, 190, 253, 0.16) 0%, transparent 60%),
+    radial-gradient(42% 36% at 64% 112%, rgba(227, 179, 65, 0.12) 0%, transparent 58%),
+    linear-gradient(100deg, #010e36 0%, #00174d 48%, #05286b 100%);
+}
+.aurora-blob-dark-a {
+  width: 560px; height: 560px; right: -160px; top: -220px;
+  background: radial-gradient(circle, rgba(108, 99, 245, 0.34) 0%, transparent 65%);
+  animation: aurora-drift-a 18s ease-in-out infinite alternate;
+}
+.aurora-blob-dark-b {
+  width: 460px; height: 460px; left: -160px; bottom: -240px;
+  background: radial-gradient(circle, rgba(227, 179, 65, 0.16) 0%, transparent 65%);
+  animation: aurora-drift-b 22s ease-in-out infinite alternate;
+}
+.grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(242, 245, 251, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 245, 251, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
 .grid-fade {
   -webkit-mask-image: radial-gradient(85% 75% at 50% 30%, black 30%, transparent 78%);
   mask-image: radial-gradient(85% 75% at 50% 30%, black 30%, transparent 78%);
@@ -355,8 +381,9 @@ html {
 /* ---- Film stage ---- */
 .film-stage {
   background:
-    radial-gradient(70% 50% at 92% -8%, rgba(227, 179, 65, 0.14) 0%, transparent 55%),
-    radial-gradient(110% 85% at 88% -10%, rgba(108, 99, 245, 0.22) 0%, transparent 55%),
+    radial-gradient(70% 50% at 92% -8%, rgba(227, 179, 65, 0.16) 0%, transparent 55%),
+    radial-gradient(110% 85% at 88% -10%, rgba(108, 99, 245, 0.30) 0%, transparent 55%),
+    radial-gradient(80% 60% at 0% 110%, rgba(194, 190, 253, 0.14) 0%, transparent 60%),
     linear-gradient(100deg, #010e36 0%, #00174d 48%, #05286b 100%);
 }
 .play-ring::before {

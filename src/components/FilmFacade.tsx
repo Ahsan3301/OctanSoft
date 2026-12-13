@@ -255,7 +255,7 @@ export function StoryDialog({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="oct-cut contour-field m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto bg-ink-2 p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
+      className="oct-cut contour-field aurora-dark m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
       aria-label={`Client story: ${story.name}`}
     >
       <div className="relative p-6 sm:p-9">

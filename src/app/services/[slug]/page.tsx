@@ -213,7 +213,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </Link>
               )}
 
-              <div className="reveal oct-cut-sm bg-ink p-6 text-white">
+              <div className="reveal oct-cut-sm aurora-dark p-6 text-white ring-1 ring-ink-line">
                 <Kicker light>pricing</Kicker>
                 <p className="mt-3 leading-relaxed text-white/80">
                   Starting prices are public, and your fixed quote comes in
