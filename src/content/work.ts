@@ -46,6 +46,7 @@ export const projects: Project[] = [
     service: "website-development",
     liveUrl: "https://ironcladcases.com/",
     image: "/images/work/ironclad-cases.webp",
+    imageFull: "/images/work-full/ironclad-cases.webp",
     summary:
       "Custom protective cases and precision foam inserts for medical, aerospace, industrial and defense equipment, with quote requests routed by use case.",
     featured: true,
