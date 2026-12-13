@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FilmFacade } from "@/components/FilmFacade";
+import { FilmFacade, ReviewCard } from "@/components/FilmFacade";
 import { FilmPortal } from "@/components/FilmPortal";
 import { ProcessDeck } from "@/components/ProcessDeck";
 import { ServiceIndex } from "@/components/ServiceIndex";
@@ -25,7 +25,9 @@ export const metadata = pageMetadata({
 });
 
 const featured = clientStories.find((s) => s.slug === featuredStorySlug) ?? clientStories[0];
-const portalStories = [featured, ...clientStories.filter((s) => s.slug !== featured.slug)];
+const filmStories = clientStories.filter((s) => s.video);
+const portalStories = [featured, ...filmStories.filter((s) => s.slug !== featured.slug)];
+const googleReviews = clientStories.filter((s) => !s.video);
 const caseProjects = caseStudies
   .map((c) => ({ study: c, project: projects.find((p) => p.slug === c.project)! }))
   .filter((x) => x.project);
@@ -160,7 +162,7 @@ export default function HomePage() {
             light
             index="Client films"
             title="Hear it from the people who paid us."
-            lead="Real client films up front, named five-star Google reviews behind them — because a wall of anonymous stars proves nothing. Move across the names; click any story to watch or read it in full."
+            lead="Four clients, on camera, in their own words — recorded with consent and shown unedited. Move across the names and click any film to watch it. The written Google reviews live further down, kept separate because they come from a different place."
           />
           <Reveal className="mt-14">
             <RevealItem>
@@ -314,6 +316,37 @@ export default function HomePage() {
                 className="inline-block py-2 font-condensed text-lg font-bold uppercase tracking-wide text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
               >
                 See all the work →
+              </Link>
+            </RevealItem>
+          </Reveal>
+        </div>
+      </section>
+
+
+      {/* GOOGLE REVIEWS — written proof, separate source */}
+      <section className="bg-paper-2">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
+          <SectionHead
+            index="Google reviews"
+            title="Five stars, in their own words."
+            lead="These are not films and we do not dress them up as films. They are named Google reviews, quoted exactly as written — open any card to read the full text."
+          />
+          <Reveal className="mt-12">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {googleReviews.map((s) => (
+                <RevealItem key={s.slug}>
+                  <ReviewCard story={s} />
+                </RevealItem>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal className="mt-10">
+            <RevealItem>
+              <Link
+                href="/client-stories/#google-reviews"
+                className="inline-block py-2 font-condensed text-lg font-bold uppercase tracking-wide text-ink-2 underline decoration-gold decoration-2 underline-offset-4 hover:text-ink"
+              >
+                Read them with the screenshots →
               </Link>
             </RevealItem>
           </Reveal>

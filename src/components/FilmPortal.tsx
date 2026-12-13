@@ -77,8 +77,8 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
           ))}
         </ul>
         <p className="data-mono mt-4 text-cream/60">
-          <span className="fine-only">HOVER TO PREVIEW — CLICK TO WATCH OR READ</span>
-          <span className="coarse-only">TAP A NAME TO WATCH OR READ</span>
+          <span className="fine-only">HOVER TO PREVIEW — CLICK TO WATCH</span>
+          <span className="coarse-only">TAP A NAME TO WATCH</span>
         </p>
       </div>
 
@@ -130,11 +130,12 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                     {story.video ? `CLIENT FILM · ${formatDuration(story.video.durationSeconds)}` : "WRITTEN REVIEW"}
                   </span>
                 </span>
-                <span className="mt-auto">
-                  <span className="client-voice block text-[1.4rem] leading-[1.2] text-cream sm:text-[1.65rem]">
+                <span className="relative mt-auto">
+                  <span className="pointer-events-none absolute -inset-x-7 -bottom-7 -top-16 bg-gradient-to-t from-ink/85 via-ink/55 to-transparent" aria-hidden="true" />
+                  <span className="client-voice relative block text-[1.4rem] leading-[1.2] text-cream sm:text-[1.65rem]">
                     “{story.pullQuote}”
                   </span>
-                  <span className="mt-4 block border-t border-cream/15 pt-4">
+                  <span className="relative mt-4 block border-t border-cream/15 pt-4">
                     <span className="font-condensed block text-lg uppercase leading-snug tracking-wide text-cream">
                       {story.name}
                     </span>

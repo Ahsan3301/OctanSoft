@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FilmFacade, Stars } from "@/components/FilmFacade";
-import { StoriesWall } from "@/components/StoriesWall";
 import { CtaBand, Kicker, PageHero, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata, videoSchema } from "@/lib/seo";
@@ -17,6 +16,9 @@ export const metadata = pageMetadata({
 });
 
 const featured = clientStories.find((s) => s.slug === featuredStorySlug) ?? clientStories[0];
+const filmStories = clientStories.filter((s) => s.video);
+const orderedFilms = [featured, ...filmStories.filter((s) => s.slug !== featured.slug)];
+const googleReviews = clientStories.filter((s) => !s.video);
 const serviceName = (slug: string) => services.find((s) => s.slug === slug)?.name ?? slug;
 
 const reviewImages: Record<string, string> = {
@@ -71,13 +73,13 @@ export default function ClientStoriesPage() {
       <PageHero
         index="client stories"
         title="Hear it from the people who paid us."
-        lead="Real clients, on camera and in writing. Films play exactly as recorded, and every written review is shown in full — nothing trimmed to flatter us."
+        lead="Two kinds of proof, kept apart because they come from different places: films clients recorded for us, and written Google reviews. Each is labelled for what it is, and nothing is trimmed to flatter us."
       >
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mx-auto w-[min(78vw,380px)]">
               <FilmFacade story={featured} size="feature" />
-              <p className="mt-3 text-center font-mono text-xs text-white/50">
+              <p className="mt-3 text-center font-mono text-xs text-slate">
                 featured story — {featured.name}
                 {featured.company ? `, ${featured.company}` : ""}. {featured.role}.
               </p>
@@ -104,10 +106,10 @@ export default function ClientStoriesPage() {
                 Ask us for references
               </Link>
             </div>
-            <div className="reveal mt-4 border border-ink-line p-6">
-              <Kicker light>featured verdict</Kicker>
-              <p className="client-voice mt-3 text-xl leading-relaxed">“{featured.pullQuote}”</p>
-              <p className="mt-3 text-sm text-white/75">
+            <div className="reveal oct-cut-sm mt-4 bg-white p-6 ring-1 ring-lavender-mid">
+              <Kicker>featured verdict</Kicker>
+              <p className="client-voice mt-3 text-xl leading-relaxed text-coal">“{featured.pullQuote}”</p>
+              <p className="mt-3 text-sm text-slate">
                 {featured.name} — {featured.source}
               </p>
             </div>
@@ -122,25 +124,33 @@ export default function ClientStoriesPage() {
         <div className="relative mx-auto max-w-[1440px] px-5 pb-20 sm:px-10">
           <SectionHead
             light
-            index="the wall"
-            title="Filter by the work you are buying"
-            lead="Looking for a website, a platform, a rebrand or a white-label partner? Start with the client who bought the same thing."
+            index="Client films"
+            title="On camera, in their own words."
+            lead="Recorded by the clients themselves and published unedited, with captions and a full transcript on every film. Click any film to watch it."
           />
-          <div className="mt-10">
-            <StoriesWall stories={clientStories} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {orderedFilms.map((s) => (
+              <div key={s.slug} id={s.slug} className="reveal mx-auto w-full max-w-[340px]">
+                <FilmFacade story={s} />
+                <p className="mt-3 text-center font-mono text-xs text-cream/60">
+                  {s.name}
+                  {s.company ? ` · ${s.company}` : ""} — {serviceName(s.service).toLowerCase()}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
+      <section id="google-reviews" className="mx-auto max-w-[1440px] scroll-mt-28 px-5 py-20 sm:px-10">
         <SectionHead
-          index="written reviews, in full"
+          index="Google reviews"
           title="The words, exactly as written"
-          lead="Screenshots sit in our media library from the original Google reviews. The text below is transcribed verbatim, including the short ones. Short and true beats long and polished."
+          lead="A different source from the films above: written reviews left on Google, transcribed verbatim with their screenshots, including the short ones. Short and true beats long and polished."
         />
         <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {clientStories.map((s) => (
-            <article key={s.slug} className="reveal border-t-2 border-ink pt-5">
+          {googleReviews.map((s) => (
+            <article key={s.slug} id={s.slug} className="reveal scroll-mt-28 border-t-2 border-ink pt-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <Stars />
@@ -194,9 +204,9 @@ export default function ClientStoriesPage() {
               <li>We publish with captions and a full transcript on this page.</li>
             </ol>
             <p className="mt-3 leading-relaxed text-slate">
-              Until that happens for a given client, their tile says film in
-              production and shows the written review instead. We would rather
-              show you a true sentence than a staged video.
+              Not every client wants to be on camera, and that is fine. Their
+              Google review stands on its own in the section above. We would
+              rather show you a true sentence than a staged video.
             </p>
           </div>
         </div>

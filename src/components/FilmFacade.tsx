@@ -425,3 +425,39 @@ export function FilmFacade({
     </>
   );
 }
+
+/**
+ * Google review card — written proof, kept visually distinct from the
+ * client films: white card, source labelled, full text one click away.
+ */
+export function ReviewCard({ story }: { story: ClientStory }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="oct-cut group flex h-full w-full flex-col bg-white p-6 text-left ring-1 ring-lavender-mid transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-26px_rgba(0,23,77,0.45)]"
+        aria-haspopup="dialog"
+      >
+        <span className="flex items-center justify-between gap-3">
+          <Stars />
+          <span className="index-word chip-ink oct-cut-sm inline-flex px-2.5 py-1 text-[11px]">Google review</span>
+        </span>
+        <span className="client-voice mt-4 line-clamp-4 text-lg leading-relaxed text-coal">
+          “{story.quote}”
+        </span>
+        <span className="mt-auto pt-5">
+          <span className="font-display block text-lg font-bold text-coal">{story.name}</span>
+          <span className="data-mono mt-1 block text-slate">
+            {[story.role, story.country].filter(Boolean).join(" · ").toUpperCase()}
+          </span>
+          <span className="mt-3 inline-block font-condensed text-base font-bold uppercase tracking-wide text-signal-deep underline decoration-gold decoration-2 underline-offset-4 group-hover:text-ink-2">
+            Read the full review →
+          </span>
+        </span>
+      </button>
+      <StoryDialog story={story} open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}
