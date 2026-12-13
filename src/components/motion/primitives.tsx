@@ -211,3 +211,57 @@ export function MaskedLines({
     </span>
   );
 }
+
+/**
+ * Heading animation: words rise out of a mask one after another.
+ * `immediate` runs on mount (page heroes); otherwise it plays when the
+ * heading scrolls into view. Reduced-motion users get plain text.
+ */
+export function AnimatedTitle({
+  text,
+  immediate = false,
+  className,
+}: {
+  text: string;
+  immediate?: boolean;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) return <span className={className}>{text}</span>;
+  const words = text.split(" ");
+  return (
+    <span className={className} aria-label={text} role="text">
+      {words.map((word, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
+          <m.span
+            className="inline-block will-change-transform"
+            initial={{ y: "115%" }}
+            {...(immediate
+              ? { animate: { y: "0%" } }
+              : { whileInView: { y: "0%" }, viewport: { once: true, margin: "-60px" } })}
+            transition={{ duration: 0.75, ease: EASE, delay: 0.06 + i * 0.055 }}
+          >
+            {word}
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </m.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Gold tick that grows from the left when it enters view. */
+export function GrowTick({ className = "h-[3px] w-12 bg-gold" }: { className?: string }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <span className={`block ${className}`} aria-hidden="true" />;
+  return (
+    <m.span
+      className={`block origin-left ${className}`}
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, ease: EASE }}
+    />
+  );
+}

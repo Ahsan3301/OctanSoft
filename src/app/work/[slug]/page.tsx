@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatedTitle } from "@/components/motion/primitives";
 import { notFound } from "next/navigation";
 import { CtaBand, Kicker, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -83,7 +84,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <Kicker light>
                 case study — {study.sector} · {project.category}
               </Kicker>
-              <h1 className="font-display mt-4 text-h1 font-bold">{study.title}</h1>
+              <h1 className="font-display heading-sheen mt-4 text-h1 font-bold"><AnimatedTitle text={study.title} immediate /></h1>
               <p className="mt-5 max-w-2xl text-lead leading-relaxed text-slate">
                 {project.summary}
               </p>

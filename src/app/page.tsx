@@ -86,7 +86,7 @@ export default function HomePage() {
                 lines={[
                   <>Most sites lose</>,
                   <>
-                    the <span className="client-voice font-normal text-gold-deep">sale</span> before
+                    the <span className="client-voice shimmer-gold font-normal">sale</span> before
                   </>,
                   <>the page loads.</>,
                 ]}
@@ -187,7 +187,7 @@ export default function HomePage() {
               ].map((s) => (
                 <RevealItem key={s.label} className="oct-cut bg-white p-7 ring-1 ring-lavender-mid">
                   <span className="mb-5 block h-[3px] w-12 bg-gold" aria-hidden="true" />
-                  <p className="font-display text-6xl text-gold-deep">
+                  <p className="font-display shimmer-gold text-6xl">
                     {s.word ? s.word : <Counter value={s.value} suffix={s.suffix} />}
                     <span className="text-ink-2">.</span>
                   </p>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Magnetic, MaskedLines, Reveal, RevealItem } from "./motion/primitives";
+import { AnimatedTitle, GrowTick, Magnetic, MaskedLines, Reveal, RevealItem } from "./motion/primitives";
 import { ScrollingShot } from "./ScrollingShot";
 import { site } from "@/content/site";
 import { caseStudies, type Project } from "@/content/work";
@@ -45,8 +45,10 @@ export function SectionHead({
           </p>
         </RevealItem>
         <RevealItem>
-          <span className="mt-6 block h-[3px] w-12 bg-gold" aria-hidden="true" />
-          <h2 className={`font-display mt-4 text-h2 ${light ? "text-cream" : "text-coal"}`}>{title}</h2>
+          <GrowTick className="mt-6 h-[3px] w-12 bg-gold" />
+          <h2 className={`font-display mt-4 text-h2 ${light ? "heading-sheen-light" : "heading-sheen"}`}>
+            {typeof title === "string" ? <AnimatedTitle text={title} /> : title}
+          </h2>
         </RevealItem>
         {lead && (
           <RevealItem>
@@ -68,9 +70,9 @@ export function SectionHead({
         </RevealItem>
         <div className="min-w-0">
           <RevealItem>
-            <span className="block h-[3px] w-12 bg-gold" aria-hidden="true" />
-            <h2 className={`font-display mt-4 max-w-2xl text-h2 ${light ? "text-cream" : "text-coal"}`}>
-              {title}
+            <GrowTick />
+            <h2 className={`font-display mt-4 max-w-2xl text-h2 ${light ? "heading-sheen-light" : "heading-sheen"}`}>
+              {typeof title === "string" ? <AnimatedTitle text={title} /> : title}
             </h2>
           </RevealItem>
           {lead && (
@@ -107,7 +109,7 @@ export function CtaBand({
           </RevealItem>
           <RevealItem>
             <span className="mt-6 block h-[3px] w-12 bg-gold" aria-hidden="true" />
-            <h2 className="font-display mt-4 max-w-4xl text-display">{title}</h2>
+            <h2 className="font-display mt-4 max-w-4xl text-display heading-sheen">{typeof title === "string" ? <AnimatedTitle text={title} /> : title}</h2>
           </RevealItem>
           <RevealItem>
             <p className="mt-5 max-w-2xl text-lead leading-relaxed text-slate">{lead}</p>
@@ -169,8 +171,12 @@ export function PageHero({
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
         <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">{index}</span></p>
         <span className="rise mt-7 block h-[3px] w-14 bg-gold" aria-hidden="true" />
-        <h1 className="mt-4 max-w-5xl text-h1">
-          <MaskedLines lines={[title]} lineClassName="font-display" />
+        <h1 className="font-display heading-sheen mt-4 max-w-5xl text-h1">
+          {typeof title === "string" ? (
+            <AnimatedTitle text={title} immediate />
+          ) : (
+            <MaskedLines lines={[title]} lineClassName="font-display" />
+          )}
         </h1>
         {lead && (
           <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-slate">{lead}</p>

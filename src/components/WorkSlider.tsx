@@ -54,7 +54,7 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
     <div>
       <div className="mb-6 flex items-center justify-between gap-4">
         <p className="data-mono text-slate">
-          {projects.length} LIVE PROJECTS — SCROLL OR USE THE ARROWS
+          LIVE PROJECTS — SCROLL OR USE THE ARROWS
         </p>
         <div className="flex gap-2">
           <button
