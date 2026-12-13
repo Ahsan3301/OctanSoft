@@ -253,6 +253,23 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Website development", "Quote funnel", "Local SEO structure"],
     service: "website-development",
   },
+  {
+    slug: "forkis",
+    project: "forkis",
+    sector: "ERP talent staffing",
+    title: "Two doors into an ERP staffing firm",
+    problem:
+      "Fokis staffs ERP talent: companies hiring specialists, and specialists looking for their next contract. A staffing site has to serve both audiences without making either queue behind the other — candidates want to apply in minutes, clients want proof the firm understands their stack.",
+    approach: [
+      "Two entry paths from the first screen: Apply Now for candidates, Get Started for hiring companies. Neither audience wades through the other's content.",
+      "Services presented by staffing need, so a client scanning for a specific ERP skill lands on the relevant offer instead of a generic list.",
+      "A calm, green identity that reads trustworthy in a market where staffing firms usually look interchangeable.",
+    ],
+    outcome:
+      "A focused intake site for both sides of the staffing market. The engagement has since ended and the domain has lapsed, so this project is archived here as delivered work rather than a live site.",
+    stack: ["Business website", "Candidate intake", "Client enquiry funnel"],
+    service: "website-development",
+  },
 ];
 
 export const clientWordmarks = [
@@ -263,7 +280,6 @@ export const clientWordmarks = [
   "Gobi Overland",
   "Callvix",
   "Camille Comfort Care",
-  "Forkis",
   "Allexir 365 Health",
   "Summerland Pools",
   "Arlington Auto Care",

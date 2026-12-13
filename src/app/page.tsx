@@ -142,8 +142,8 @@ export default function HomePage() {
           <ProofTicker
             items={[
               "6 five-star Google reviews",
-              "11 live client sites",
-              "4 case studies, no invented numbers",
+              "Live client sites, open to inspection",
+              "Case studies with no invented numbers",
               "Fixed price in writing",
               "Reply within one working day",
               "You own the code",
@@ -189,14 +189,14 @@ export default function HomePage() {
           <Reveal>
             <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
               {[
-                { value: 6, suffix: "", label: "Five-star Google reviews", note: "Named clients, verbatim, linked to source" },
-                { value: 11, suffix: "", label: "Live client sites", note: "Every one clickable from the work page" },
-                { value: 4, suffix: "", label: "Case studies", note: "Real builds, zero invented metrics" },
-                { value: 24, suffix: "h", label: "Reply window", note: "One working day, usually much faster" },
+                { value: 6, suffix: "", word: "", label: "Five-star Google reviews", note: "Named clients, verbatim, linked to source" },
+                { value: 0, suffix: "", word: "Live", label: "Client sites you can open", note: "Judge the work the way their customers do" },
+                { value: 0, suffix: "", word: "Real", label: "Case studies, no invented numbers", note: "The problem, the build decisions, what shipped" },
+                { value: 24, suffix: "h", word: "", label: "Reply window", note: "One working day, usually much faster" },
               ].map((s) => (
                 <RevealItem key={s.label}>
                   <p className="font-display text-6xl text-coal">
-                    <Counter value={s.value} suffix={s.suffix} />
+                    {s.word ? s.word : <Counter value={s.value} suffix={s.suffix} />}
                     <span className="text-ink-2">.</span>
                   </p>
                   <p className="font-condensed mt-3 text-xl uppercase tracking-wide text-coal">{s.label}</p>
@@ -308,7 +308,7 @@ export default function HomePage() {
           </div>
           <Reveal className="mt-20">
             <RevealItem>
-              <WorkSlider projects={projects} />
+              <WorkSlider projects={projects.filter((p) => p.liveUrl)} />
             </RevealItem>
           </Reveal>
           <Reveal className="mt-12">

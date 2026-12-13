@@ -107,7 +107,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
               <div className="flex justify-between gap-6">
                 <dt className="text-white/50">status</dt>
-                <dd className="text-right">live</dd>
+                <dd className="text-right">{project.liveUrl ? "live" : "archived"}</dd>
               </div>
             </dl>
           </div>
@@ -134,7 +134,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </span>
             )}
             <figcaption className="mt-3 font-mono text-xs text-white/50">
-              {project.name} — {project.imageFull ? "live site, scrolling preview" : "live homepage"}.{" "}
+              {project.name} — {project.imageFull ? "live site, scrolling preview" : project.liveUrl ? "live homepage" : "archived homepage, as delivered"}.{" "}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -183,8 +183,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <h2 className="font-display mt-3 text-h2 font-bold">Where it landed</h2>
               <p className="mt-4 max-w-3xl text-lead leading-relaxed text-ink">{study.outcome}</p>
               <p className="mt-4 max-w-3xl leading-relaxed text-slate">
-                The site is live today. Judge it the way customers do: open it,
-                try to book, buy or enquire, and count the taps it takes.
+                {project.liveUrl
+                  ? "The site is live today. Judge it the way customers do: open it, try to book, buy or enquire, and count the taps it takes."
+                  : "This project is archived: the engagement ended and the domain has since lapsed. The build is shown here as delivered."}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 {project.liveUrl && (

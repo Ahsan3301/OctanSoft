@@ -33,7 +33,7 @@ export function WorkFilter() {
         ))}
       </div>
       <p className="data-mono mt-5 text-slate">
-        SHOWING {shown.length} OF {projects.length} PROJECTS
+        {active === "All" ? "ALL PROJECTS" : active.toUpperCase()}
       </p>
       <m.div layout className="work-grid mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">

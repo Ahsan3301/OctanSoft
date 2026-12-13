@@ -111,14 +111,14 @@ export default function AboutPage() {
                 Our clients include a Texas repair shop, a Florida pool
                 builder, an industrial case manufacturer, an expedition
                 platform and a German digital agency that hires us as its
-                build team. The work is live, and you can open every site
+                build team. The work is live, and you can open the sites
                 from our work page.
               </p>
             </div>
             <div className="reveal mt-7 grid grid-cols-3 gap-4 border-t border-ink-line pt-6">
               <div>
-                <p className="font-display text-3xl font-bold text-cream">{projects.length}</p>
-                <p className="mt-1 text-sm text-white/75">client sites live</p>
+                <p className="font-display text-3xl font-bold text-cream">Live</p>
+                <p className="mt-1 text-sm text-white/75">client sites, open to inspection</p>
               </div>
               <div>
                 <p className="font-display text-3xl font-bold text-cream">6</p>

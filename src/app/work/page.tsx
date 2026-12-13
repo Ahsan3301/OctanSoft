@@ -10,7 +10,7 @@ import { services } from "@/content/services";
 export const metadata = pageMetadata({
   title: "Work | OctanSoft",
   description:
-    "12 live client sites from OctanSoft: a Texas repair shop, industrial e-commerce, an expedition platform, pool builders and more. Open any of them. Four full case studies inside.",
+    "Live client sites from OctanSoft: a Texas repair shop, industrial e-commerce, an expedition platform, pool builders and more. Open any of them. Full case studies inside.",
   path: "/work/",
 });
 
@@ -42,11 +42,11 @@ export default function WorkPage() {
       <PageHero
         index="work"
         title="Live sites, real businesses."
-        lead="Twelve client sites are live right now. Open any of them and judge the work the way their customers do. Four carry full case studies: the problem, the build decisions, and what shipped."
+        lead="Our client sites are live right now. Open any of them and judge the work the way their customers do. The case studies tell the full story: the problem, the build decisions, and what shipped. Archived work is labelled as such."
       >
         <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink-line pt-6 font-mono text-sm text-white/85">
           <span>12 client sites live</span>
-          <span>4 case studies</span>
+          <span>in-depth case studies</span>
           <span>6 five-star Google reviews</span>
         </div>
       </PageHero>
@@ -124,7 +124,7 @@ export default function WorkPage() {
             <WordmarkMarquee items={clientWordmarks} />
           </div>
           <p className="mt-8 max-w-2xl leading-relaxed text-white/85">
-            Twelve businesses, six sectors, one pattern: every site below is
+            Different businesses, different sectors, one pattern: every site below is
             live and taking enquiries today.{" "}
             <Link href="/client-stories/" className="font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               Hear what the clients say
