@@ -8,6 +8,57 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+
+/**
+ * True once the element has entered the viewport (or already sits above
+ * it, e.g. the user scrolled past before hydration). Plain IO with an
+ * already-passed check, so an entrance can never stay stuck hidden.
+ */
+function useShowOnce<T extends HTMLElement>(ref: React.RefObject<T | null>) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const cleanup = () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || (r.top < window.innerHeight && r.bottom > 0)) {
+        setShow(true);
+        cleanup();
+        return true;
+      }
+      return false;
+    };
+    // IO alone can miss an element that crosses the viewport between
+    // sampling frames during a fast glide; the scroll listener is the
+    // safety net so an entrance can never stay stuck hidden.
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(check);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShow(true);
+          cleanup();
+        } else {
+          check();
+        }
+      },
+      { rootMargin: "-60px" },
+    );
+    if (check()) return;
+    io.observe(el);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return cleanup;
+  }, [ref]);
+  return show;
+}
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -35,19 +86,20 @@ export const revealClip = {
 export function Reveal({
   children,
   className,
-  amount = 0.25,
 }: {
   children: ReactNode;
   className?: string;
   amount?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const show = useShowOnce(ref);
   return (
     <m.div
+      ref={ref}
       className={className}
       variants={revealParent}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount, margin: "-60px" }}
+      animate={show ? "show" : "hidden"}
     >
       {children}
     </m.div>
@@ -230,19 +282,23 @@ export function AnimatedTitle({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  // Observe the wrapper, not the words: a word translated below its
+  // overflow-hidden mask has an empty intersection rect, so whileInView
+  // on the word itself never fires and the title stays hidden.
+  const inView = useShowOnce(ref);
   if (reduce) return <span className={className}>{text}</span>;
   const words = text.split(" ");
+  const show = immediate || inView;
   return (
-    <span className={className} aria-label={text} role="text">
+    <span ref={ref} className={className} aria-label={text} role="text">
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
           <m.span
             className={`inline-block will-change-transform ${sheen ? `word-sheen word-sheen-${sheen}` : ""}`}
             style={sheen ? { animationDelay: `${i * 0.45}s` } : undefined}
             initial={{ y: "115%" }}
-            {...(immediate
-              ? { animate: { y: "0%" } }
-              : { whileInView: { y: "0%" }, viewport: { once: true, margin: "-60px" } })}
+            animate={{ y: show ? "0%" : "115%" }}
             transition={{ duration: 0.75, ease: EASE, delay: 0.06 + i * 0.055 }}
           >
             {word}
@@ -257,14 +313,16 @@ export function AnimatedTitle({
 /** Gold tick that grows from the left when it enters view. */
 export function GrowTick({ className = "h-[3px] w-12 bg-gold" }: { className?: string }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const show = useShowOnce(ref);
   if (reduce) return <span className={`block ${className}`} aria-hidden="true" />;
   return (
     <m.span
+      ref={ref}
       className={`block origin-left ${className}`}
       aria-hidden="true"
       initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
+      animate={{ scaleX: show ? 1 : 0 }}
       transition={{ duration: 0.7, ease: EASE }}
     />
   );
