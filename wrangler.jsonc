@@ -4,7 +4,8 @@
   // Build command (set in Pages project settings):
   //   npm run build && mkdir -p out/assets-v2 && cp -r out/_next out/assets-v2/_next
   // Build output directory: out
-  // Environment variables (Pages project settings, applied at build time):
+  // Build environment variables (read from "vars" below — with a wrangler
+  // file present, Cloudflare ignores dashboard env vars at build time):
   //   NODE_VERSION=22
   //   NEXT_PUBLIC_SITE_ENV=preview   (remove at domain launch to allow indexing)
   // Secrets for functions/api/contact.ts (Pages secrets, never committed):
@@ -14,6 +15,10 @@
   "name": "octansoft-site",
   "pages_build_output_dir": "out",
   "compatibility_date": "2026-12-01",
+  "vars": {
+    "NEXT_PUBLIC_SITE_ENV": "preview",
+    "NODE_VERSION": "22"
+  },
   "kv_namespaces": [
     { "binding": "CONTACT_KV", "id": "a615276a4b2546c6b09fb457875f5c2a" }
   ]
