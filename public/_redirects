@@ -1,0 +1,23 @@
+# WordPress -> Next.js redirect map (301). Slugs verified 2026-12-12
+# against Rank Math sitemaps + WP admin View links.
+
+/team/                         /about/                              301
+/portfolio/                    /work/                               301
+/website-development/          /services/website-development/       301
+/branding/                     /services/branding-identity/         301
+/custom-webapps/               /services/custom-web-apps/           301
+/saas-mvp/                     /services/saas-mvp-development/      301
+/white-label-servicing-partner/ /services/white-label-development/  301
+/get-a-quote/                  /contact/                            301
+/blogs/                        /insights/                           301
+/custom-website-vs-template-website/ /insights/custom-website-vs-template-website/ 301
+/testimonials/                 /client-stories/                     301
+
+/portfolio/gobi-overland/      /work/gobi-overland/                 301
+/portfolio/eaglesightfoundations/ /work/                            301
+/portfolio/arlingtonautocaretx/ /work/arlington-auto-care/          301
+/portfolio/oneclickbookkeping/ /work/                               301
+/portfolio/osobniasistent/     /work/                               301
+/portfolio/camillecares/       /work/                               301
+/portfolio/summerlandpools/    /work/summerland-pools/              301
+/portfolio/test-1/             /work/ironclad-cases/                301

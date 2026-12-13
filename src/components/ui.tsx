@@ -1,0 +1,267 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Magnetic, MaskedLines, Parallax, Reveal, RevealItem } from "./motion/primitives";
+import { ScrollingShot } from "./ScrollingShot";
+import { site } from "@/content/site";
+import { caseStudies, type Project } from "@/content/work";
+
+const caseSlugs = new Set(caseStudies.map((c) => c.slug));
+
+/** Small condensed index label (successor to the v1 mono kicker). */
+export function Kicker({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return (
+    <p>
+      <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm ${light ? "chip-signal" : "chip-ink"}`}>
+        {children}
+      </span>
+    </p>
+  );
+}
+
+/** Editorial section header: condensed index word on a rail, display headline right. */
+export function SectionHead({
+  index,
+  title,
+  lead,
+  light = false,
+  stack = false,
+}: {
+  index: string;
+  title: ReactNode;
+  lead?: string;
+  light?: boolean;
+  /** Chip above the title instead of the side rail. Use inside narrow columns. */
+  stack?: boolean;
+}) {
+  if (stack) {
+    return (
+      <Reveal>
+        <RevealItem>
+          <p>
+            <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm leading-snug ${light ? "chip-signal" : "chip-ink"}`}>
+              {index}
+            </span>
+          </p>
+        </RevealItem>
+        <RevealItem>
+          <h2 className={`font-display mt-5 text-h2 ${light ? "text-cream" : "text-coal"}`}>{title}</h2>
+        </RevealItem>
+        {lead && (
+          <RevealItem>
+            <p className={`mt-4 text-lead leading-relaxed ${light ? "text-cream/65" : "text-slate"}`}>{lead}</p>
+          </RevealItem>
+        )}
+      </Reveal>
+    );
+  }
+  return (
+    <Reveal>
+      <div className="grid gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
+        <RevealItem className="min-w-0">
+          <p>
+            <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm leading-snug ${light ? "chip-signal" : "chip-ink"}`}>
+              {index}
+            </span>
+          </p>
+        </RevealItem>
+        <div className="min-w-0">
+          <RevealItem>
+            <h2 className={`font-display max-w-2xl text-h2 ${light ? "text-cream" : "text-coal"}`}>
+              {title}
+            </h2>
+          </RevealItem>
+          {lead && (
+            <RevealItem>
+              <p className={`mt-4 max-w-2xl text-lead leading-relaxed ${light ? "text-cream/65" : "text-slate"}`}>
+                {lead}
+              </p>
+            </RevealItem>
+          )}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+export function CtaBand({
+  title = "Tell us what you are building.",
+  lead = "A few lines is enough. We reply within one working day with next steps, or an honest no if we are not the right fit.",
+}: {
+  title?: string;
+  lead?: string;
+}) {
+  return (
+    <section className="grain hero-field relative overflow-hidden bg-ink text-cream">
+      <div className="col-grid absolute inset-0" aria-hidden="true" />
+      <div className="contour-field absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
+        <Reveal>
+          <RevealItem>
+            <p><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">Free scoping call</span></p>
+          </RevealItem>
+          <RevealItem>
+            <h2 className="font-display mt-5 max-w-4xl text-display">{title}</h2>
+          </RevealItem>
+          <RevealItem>
+            <p className="mt-5 max-w-2xl text-lead leading-relaxed text-cream/65">{lead}</p>
+          </RevealItem>
+          <RevealItem>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Magnetic>
+                <Link
+                  href="/contact/"
+                  className="btn-sheen oct-cut-sm block bg-cream px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-ink"
+                >
+                  Book a free call
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={site.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="oct-cut-sm block border border-ink-line px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-cream transition-colors hover:bg-ink-2"
+                >
+                  WhatsApp us instead
+                </a>
+              </Magnetic>
+            </div>
+          </RevealItem>
+          <RevealItem>
+            <ul className="data-mono mt-10 flex flex-wrap gap-x-7 gap-y-2 text-cream/65">
+              {site.guarantees.map((g) => (
+                <li key={g}>— {g.toUpperCase()}</li>
+              ))}
+            </ul>
+          </RevealItem>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function PageHero({
+  index,
+  title,
+  lead,
+  children,
+}: {
+  index: string;
+  title: ReactNode;
+  lead?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="grain hero-field relative overflow-hidden bg-ink text-cream">
+      <div className="col-grid absolute inset-0" aria-hidden="true" />
+      <div className="contour-field absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
+        <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">{index}</span></p>
+        <h1 className="mt-5 max-w-5xl text-h1">
+          <MaskedLines lines={[title]} lineClassName="font-display" />
+        </h1>
+        {lead && (
+          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-cream/65">{lead}</p>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function WorkCard({ project, priority = false }: { project: Project; priority?: boolean }) {
+  const hasCase = caseSlugs.has(project.slug);
+  return (
+    <article className="group">
+      <Link
+        href={hasCase ? `/work/${project.slug}/` : project.liveUrl}
+        {...(hasCase ? {} : { target: "_blank", rel: "noreferrer" })}
+        className="block"
+      >
+        {project.imageFull ? (
+          <ScrollingShot
+            src={project.imageFull}
+            alt={`${project.name} website — full-page scrolling preview`}
+            domain={new URL(project.liveUrl).hostname.replace(/^www\./, "")}
+            aspect="aspect-[16/10]"
+            priority={priority}
+          />
+        ) : (
+          <span className="work-dim oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
+            <Parallax distance={16} className="absolute inset-0">
+              <Image
+                src={project.image}
+                alt={`${project.name} website homepage`}
+                width={1280}
+                height={610}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 760px"
+                className="work-img h-auto w-full"
+                priority={priority}
+              />
+            </Parallax>
+          </span>
+        )}
+        <span className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className="font-display text-xl text-coal">{project.name}</span>
+          <span className="data-mono min-w-0 text-slate">{project.sector.toUpperCase()}</span>
+        </span>
+        <span className="mt-1.5 block max-w-xl text-[15px] leading-relaxed text-slate">{project.summary}</span>
+      </Link>
+    </article>
+  );
+}
+
+export function FaqList({ faqs }: { faqs: readonly { q: string; a: string }[] }) {
+  return (
+    <div className="divide-y divide-line border-y border-line">
+      {faqs.map((f) => (
+        <details key={f.q} className="faq group">
+          <summary className="flex items-center justify-between gap-6 py-5">
+            <span className="font-wide text-lg font-semibold text-coal">{f.q}</span>
+            <span className="faq-plus shrink-0 text-2xl font-light text-ink-2" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <p className="max-w-3xl pb-6 leading-relaxed text-slate">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function WordmarkMarquee({ items }: { items: readonly string[] }) {
+  const row = [...items, ...items];
+  return (
+    <div className="marquee overflow-hidden" aria-label="Clients we have shipped for">
+      <div className="marquee-track flex w-max items-center gap-16 pr-16">
+        {row.map((name, i) => (
+          <span
+            key={`${name}-${i}`}
+            className="font-condensed whitespace-nowrap text-xl uppercase tracking-wide text-cream/40"
+            aria-hidden={i >= items.length}
+          >
+            {name}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Credited results ticker for the hero base. */
+export function ProofTicker({ items }: { items: readonly string[] }) {
+  const row = [...items, ...items, ...items, ...items];
+  return (
+    <div className="overflow-hidden border-t border-ink-line" aria-label="Proof points">
+      <div className="ticker-track flex w-max items-center gap-10 py-3 pr-10">
+        {row.map((t, i) => (
+          <span key={i} className="data-mono flex items-center gap-10 whitespace-nowrap text-cream/75" aria-hidden={i >= items.length}>
+            {t.toUpperCase()}
+            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-signal" aria-hidden="true" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
