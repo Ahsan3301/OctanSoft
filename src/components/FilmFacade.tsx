@@ -291,7 +291,7 @@ export function StoryDialog({
                     ? `https://www.youtube-nocookie.com/embed/${story.video.src}?autoplay=1&rel=0`
                     : `https://player.vimeo.com/video/${story.video.src}?autoplay=1`
                 }
-                className="oct-cut-sm mx-auto aspect-[9/16] h-[min(68vh,560px)] w-auto bg-black"
+                className="oct-cut-sm mx-auto aspect-[9/16] h-[min(68vh,560px)] w-auto max-w-full bg-black"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
               />

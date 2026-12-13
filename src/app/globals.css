@@ -144,7 +144,9 @@ body {
 
 /* Footer wordmark: full-bleed gradient type, lavender into cream. */
 .footer-wordmark {
-  font-size: clamp(3.4rem, 12.6vw, 12.5rem);
+  /* Sized so the 9-glyph wordmark always fits its container:
+     text width ≈ 7.18 × font-size; 11.8vw keeps it inside at every width. */
+  font-size: clamp(1.8rem, 11.8vw, 11.5rem);
   font-stretch: 112%;
   letter-spacing: -0.02em;
   background: linear-gradient(100deg, #c2befd 0%, #f2f5fb 55%, #e8e7f8 100%);

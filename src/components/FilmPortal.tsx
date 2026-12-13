@@ -148,7 +148,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
 
       {/* Stage */}
       <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-4">
-        <div className="relative">
+        <div className="relative w-full max-w-[340px]">
           <m.span
             aria-hidden="true"
             className="pointer-events-none absolute -inset-10 rounded-full opacity-70 blur-3xl"
@@ -159,11 +159,11 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="film-card group relative block text-left"
+            className="film-card group relative block w-full text-left"
             aria-haspopup="dialog"
             aria-label={`Watch client story: ${story.name}`}
           >
-            <span className="film-stage oct-cut relative block aspect-[9/16] h-[min(68vh,600px)] overflow-hidden ring-1 ring-lavender/30 shadow-[0_50px_90px_-40px_rgba(0,0,0,0.85)]">
+            <span className="film-stage oct-cut relative block aspect-[9/16] w-full max-h-[min(68vh,600px)] overflow-hidden ring-1 ring-lavender/30 shadow-[0_50px_90px_-40px_rgba(0,0,0,0.85)]">
               <AnimatePresence mode="popLayout">
                 <m.span
                   key={story.slug}

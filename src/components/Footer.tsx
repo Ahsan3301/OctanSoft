@@ -122,7 +122,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pb-28 pt-6 text-sm text-cream/60 lg:pb-8 lg:pr-20">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pb-28 pr-16 pt-6 text-sm text-cream/60 lg:pb-8 lg:pr-20">
           <p>© {new Date().getFullYear()} OctanSoft. All rights reserved.</p>
           <p className="flex gap-6">
             <Link href="/privacy/" className="inline-block py-2 hover:text-cream">Privacy</Link>

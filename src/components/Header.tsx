@@ -165,7 +165,7 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className="flex min-h-[56px] items-center gap-4 border-b border-lavender-mid/70 py-3 transition-transform active:scale-[0.99]"
+                    className="flex min-h-[56px] items-center gap-4 border-b border-lavender-mid/70 py-3 transition-transform active:scale-[0.99] [@media(max-height:920px)]:min-h-[46px] [@media(max-height:920px)]:py-1.5"
                   >
                     <span className={`oct-cut-sm flex h-10 w-10 shrink-0 items-center justify-center ${active ? "chip-signal" : "bg-lavender-pale text-ink-2/75 ring-1 ring-lavender-mid"}`}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -177,21 +177,6 @@ export function Header() {
                   </Link>
                 );
               })}
-
-              <p className="mt-7">
-                <span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">Services</span>
-              </p>
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                {services.map((svc) => (
-                  <Link
-                    key={svc.slug}
-                    href={`/services/${svc.slug}/`}
-                    className="oct-cut-sm flex min-h-[52px] items-center bg-white px-4 py-3 font-condensed text-[15px] font-bold uppercase tracking-wide text-ink-2 ring-1 ring-lavender-mid transition-transform active:scale-[0.98]"
-                  >
-                    {svc.name}
-                  </Link>
-                ))}
-              </div>
 
               <div className="mt-7 grid grid-cols-2 gap-2.5">
                 <a href={site.phones[0].href} className="oct-cut-sm flex min-h-[52px] items-center justify-center bg-ink-2 px-4 py-3 text-center font-condensed text-base font-bold uppercase tracking-wide text-cream transition-transform active:scale-[0.98]">
@@ -207,6 +192,22 @@ export function Header() {
               >
                 Book a free call
               </Link>
+              
+              <p className="mt-7">
+                <span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">Services</span>
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                {services.map((svc) => (
+                  <Link
+                    key={svc.slug}
+                    href={`/services/${svc.slug}/`}
+                    className="oct-cut-sm flex min-h-[52px] items-center bg-white px-4 py-3 font-condensed text-[15px] font-bold uppercase tracking-wide text-ink-2 ring-1 ring-lavender-mid transition-transform active:scale-[0.98] [@media(max-height:920px)]:min-h-[44px] [@media(max-height:920px)]:py-2"
+                  >
+                    {svc.name}
+                  </Link>
+                ))}
+              </div>
+
               <p className="mt-5 text-center text-sm text-slate">
                 {site.phones[0].label} · {site.email}
               </p>
