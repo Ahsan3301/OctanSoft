@@ -87,7 +87,8 @@ export default function ProcessPage() {
 
       <section className="grain aurora-dark relative overflow-hidden text-white">
         <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
-        <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="aurora-beam-dark" aria-hidden="true" />
+        <div className="aurora-edge" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
           <SectionHead
             light

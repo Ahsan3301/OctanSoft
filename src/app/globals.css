@@ -271,6 +271,36 @@ html {
   background-position: 88% -160px;
   background-repeat: no-repeat;
 }
+/* Diagonal light beam + section edge glow: definition without grid. */
+.aurora-beam {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+}
+.aurora-beam-dark {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(194, 190, 253, 0.10) 50%, transparent 60%);
+}
+.aurora-edge {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(194, 190, 253, 0.55) 35%, rgba(227, 179, 65, 0.4) 65%, transparent);
+}
+.contour-light-left {
+  background-position: -180px 60%;
+}
+.aurora-blob-c {
+  width: 380px; height: 380px; left: 34%; top: -160px;
+  background: radial-gradient(circle, rgba(194, 190, 253, 0.5) 0%, transparent 65%);
+  animation: aurora-drift-b 24s ease-in-out infinite alternate;
+}
+
 /* Dark aurora: the light mesh, inverted for navy bands — violet and
    lavender light pools with a gold breath over the navy gradient,
    drifting slowly. Gives dark sections definition without clutter. */
@@ -291,29 +321,9 @@ html {
   background: radial-gradient(circle, rgba(227, 179, 65, 0.16) 0%, transparent 65%);
   animation: aurora-drift-b 22s ease-in-out infinite alternate;
 }
-.grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(242, 245, 251, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 245, 251, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-.grid-fade {
-  -webkit-mask-image: radial-gradient(85% 75% at 50% 30%, black 30%, transparent 78%);
-  mask-image: radial-gradient(85% 75% at 50% 30%, black 30%, transparent 78%);
-}
-.grid-light {
-  background-image:
-    linear-gradient(to right, rgba(0, 23, 77, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 23, 77, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
 .work-rail { scrollbar-width: none; }
 .work-rail::-webkit-scrollbar { display: none; }
 
-.col-grid {
-  background-image: linear-gradient(to right, rgba(242, 245, 251, 0.035) 1px, transparent 1px);
-  background-size: calc(100% / 12) 100%;
-}
 
 .coarse-only { display: none; }
 @media (pointer: coarse) { .coarse-only { display: inline; } .fine-only { display: none; } }

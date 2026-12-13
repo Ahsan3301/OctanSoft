@@ -71,7 +71,8 @@ export default function HomePage() {
       <section className="aurora-field relative overflow-hidden text-coal">
         <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
         <div className="aurora-blob aurora-blob-b" aria-hidden="true" />
-        <div className="grid-light grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="aurora-blob aurora-blob-c" aria-hidden="true" />
+        <div className="aurora-beam" aria-hidden="true" />
         <div className="contour-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 pt-36 sm:px-10 sm:pt-44 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
@@ -151,7 +152,8 @@ export default function HomePage() {
       <section className="grain aurora-dark relative overflow-hidden text-cream">
         <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
         <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
-        <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="aurora-beam-dark" aria-hidden="true" />
+        <div className="aurora-edge" aria-hidden="true" />
         <div className="contour-field contour-field-center absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead
@@ -321,7 +323,8 @@ export default function HomePage() {
       {/* PROCESS — stacking deck on ink */}
       <section className="grain aurora-dark relative overflow-clip text-cream">
         <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
-        <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="aurora-beam-dark" aria-hidden="true" />
+        <div className="aurora-edge" aria-hidden="true" />
         <div className="contour-field absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead

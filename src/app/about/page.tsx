@@ -55,7 +55,7 @@ export default function AboutPage() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <figure className="reveal lg:col-span-7">
             <span className="oct-cut aurora-dark relative flex aspect-[16/10] flex-col justify-between overflow-hidden border border-ink-line p-7 sm:p-9">
-              <span className="col-grid absolute inset-0" aria-hidden="true" />
+              <span className="aurora-beam-dark" aria-hidden="true" />
               <span className="relative flex items-start justify-between">
                 <Image
                   src="/images/brand/logo-mark-transparent.webp"

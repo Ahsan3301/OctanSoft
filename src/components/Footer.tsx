@@ -15,7 +15,8 @@ export function Footer() {
     <footer className="grain aurora-dark relative overflow-hidden text-cream">
       <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
       <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
-      <div className="grid-dark grid-fade absolute inset-0" aria-hidden="true" />
+      <div className="aurora-beam-dark" aria-hidden="true" />
+      <div className="aurora-edge" aria-hidden="true" />
       <div className="contour-field contour-field-center absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 pt-16 sm:px-10 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-12">

@@ -63,7 +63,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       {/* ---------- Stage hero ---------- */}
       <section className="aurora-field-deep relative overflow-hidden text-coal">
         <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
-        <div className="grid-light grid-fade absolute inset-0" aria-hidden="true" />
+        <div className="aurora-blob aurora-blob-c" aria-hidden="true" />
+        <div className="aurora-beam" aria-hidden="true" />
         <div className="contour-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
           <nav aria-label="Breadcrumb" className="rise font-mono text-sm text-slate">
