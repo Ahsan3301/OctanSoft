@@ -124,8 +124,9 @@ export default function WorkPage() {
             <WordmarkMarquee items={clientWordmarks} />
           </div>
           <p className="mt-8 max-w-2xl leading-relaxed text-white/85">
-            Different businesses, different sectors, one pattern: every site below is
-            live and taking enquiries today.{" "}
+            Different businesses, different sectors, one pattern: the sites
+            below are live and taking enquiries today, with archived work
+            labelled as such.{" "}
             <Link href="/client-stories/" className="font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               Hear what the clients say
             </Link>
