@@ -61,6 +61,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+// Root layout: fonts, theme, motion providers, header/footer chrome.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

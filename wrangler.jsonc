@@ -1,15 +1,20 @@
 {
   // Cloudflare Pages configuration for the OctanSoft marketing site.
   // Deploys are Git-driven: push to main -> production build.
-  // Build command (set in Pages project settings): npm run build
+  // Build command (set in Pages project settings):
+  //   npm run build && mkdir -p out/assets-v2 && cp -r out/_next out/assets-v2/_next
   // Build output directory: out
-  // Environment variables (Pages project settings):
+  // Environment variables (Pages project settings, applied at build time):
   //   NODE_VERSION=22
   //   NEXT_PUBLIC_SITE_ENV=preview   (remove at domain launch to allow indexing)
   // Secrets for functions/api/contact.ts (Pages secrets, never committed):
   //   TURNSTILE_SECRET, RESEND_API_KEY, CONTACT_FROM, CONTACT_TO
-  // Optional binding: CONTACT_KV (KV namespace) for lead backup storage.
-  "name": "octansoft",
+  // Bindings live here (config-as-code): when a wrangler file exists,
+  // Cloudflare reads bindings from it instead of the dashboard.
+  "name": "octansoft-site",
   "pages_build_output_dir": "out",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    { "binding": "CONTACT_KV", "id": "a615276a4b2546c6b09fb457875f5c2a" }
+  ]
 }
