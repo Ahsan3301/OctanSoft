@@ -1,4 +1,8 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const logoTile = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/icon-192.png")).toString("base64")}`;
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -34,15 +38,8 @@ export function ogCard({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <div
-            style={{
-              width: "44px",
-              height: "44px",
-              backgroundColor: "#E3B341",
-              transform: "rotate(45deg)",
-              display: "flex",
-            }}
-          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoTile} width={52} height={52} style={{ borderRadius: "12px" }} alt="" />
           <div style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-0.02em" }}>
             OctanSoft
           </div>
