@@ -97,21 +97,16 @@ body {
   letter-spacing: 0.07em;
 }
 
-/* Highlighted label chips: cobalt gradient (dark sections) or ink
-   (light sections), always with cream text. Eyebrows and index words
-   wear these instead of plain blue text. */
-.chip-signal {
-  background: linear-gradient(120deg, #5a4fe0 0%, #3e34b8 100%);
-  color: var(--color-cream);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 8px 20px -10px rgba(74, 63, 209, 0.55);
-}
+/* Highlighted label chips wear the logo's own background navy
+   (#00174D, sampled flat across the logo file), always with cream
+   text. Eyebrows and index words wear these instead of plain blue
+   text. The inset highlight is lighting, not a second color. */
+.chip-signal,
 .chip-ink {
-  background: linear-gradient(120deg, #0a2560 0%, #00174d 100%);
+  background: #00174d;
   color: var(--color-cream);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 8px 20px -12px rgba(0, 23, 77, 0.55);
 }
 /* Gold chip: reserved for value marks (featured plan, film badges). */
