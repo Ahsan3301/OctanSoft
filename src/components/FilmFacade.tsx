@@ -362,6 +362,7 @@ export function FilmFacade({
                 className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/30" aria-hidden="true" />
+              <span className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-ink via-ink/70 to-transparent" aria-hidden="true" />
             </>
           ) : (
             <>
