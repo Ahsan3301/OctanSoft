@@ -84,7 +84,7 @@ export default function ClientStoriesPage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="reveal border border-ink-line bg-ink-2 p-6">
+            <div className="reveal oct-cut-sm hero-field p-6 ring-1 ring-ink-line">
               <p className="flex items-center gap-3">
                 <Stars className="h-5 w-5" />
                 <span className="font-display text-2xl font-bold">6 five-star reviews</span>

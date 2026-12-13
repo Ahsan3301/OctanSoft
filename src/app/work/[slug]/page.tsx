@@ -61,18 +61,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       />
 
       {/* ---------- Stage hero ---------- */}
-      <section className="bg-ink text-white">
-        <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-40">
-          <nav aria-label="Breadcrumb" className="rise font-mono text-sm text-white/55">
-            <Link href="/" className="inline-block py-2 hover:text-cream hover:underline">
+      <section className="relative overflow-hidden bg-paper-2 text-coal">
+        <div className="grid-light absolute inset-0" aria-hidden="true" />
+        <div className="pixel-field absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
+          <nav aria-label="Breadcrumb" className="rise font-mono text-sm text-slate">
+            <Link href="/" className="inline-block py-2 font-semibold text-signal-deep hover:underline">
               Home
             </Link>
             <span aria-hidden="true"> / </span>
-            <Link href="/work/" className="inline-block py-2 hover:text-cream hover:underline">
+            <Link href="/work/" className="inline-block py-2 font-semibold text-signal-deep hover:underline">
               Work
             </Link>
             <span aria-hidden="true"> / </span>
-            <span className="text-white/85">{project.name}</span>
+            <span className="text-coal">{project.name}</span>
           </nav>
           <div className="rise rise-1 mt-8 grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
@@ -80,24 +82,24 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 case study — {study.sector} · {project.category}
               </Kicker>
               <h1 className="font-display mt-4 text-h1 font-bold">{study.title}</h1>
-              <p className="mt-5 max-w-2xl text-lead leading-relaxed text-white/75">
+              <p className="mt-5 max-w-2xl text-lead leading-relaxed text-slate">
                 {project.summary}
               </p>
             </div>
             <dl className="grid gap-3 font-mono text-sm lg:col-span-4">
-              <div className="flex justify-between gap-6 border-b border-ink-line pb-2.5">
-                <dt className="text-white/50">client</dt>
+              <div className="flex justify-between gap-6 border-b border-lavender-mid pb-2.5">
+                <dt className="text-slate">client</dt>
                 <dd className="text-right">{project.name}</dd>
               </div>
-              <div className="flex justify-between gap-6 border-b border-ink-line pb-2.5">
-                <dt className="text-white/50">sector</dt>
+              <div className="flex justify-between gap-6 border-b border-lavender-mid pb-2.5">
+                <dt className="text-slate">sector</dt>
                 <dd className="text-right">{project.sector}</dd>
               </div>
-              <div className="flex justify-between gap-6 border-b border-ink-line pb-2.5">
-                <dt className="text-white/50">service</dt>
+              <div className="flex justify-between gap-6 border-b border-lavender-mid pb-2.5">
+                <dt className="text-slate">service</dt>
                 <dd className="text-right">
                   {service ? (
-                    <Link href={`/services/${service.slug}/`} className="inline-block py-2 text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+                    <Link href={`/services/${service.slug}/`} className="inline-block py-2 font-semibold text-signal-deep underline decoration-gold decoration-2 underline-offset-4 hover:text-ink-2">
                       {service.name}
                     </Link>
                   ) : (
@@ -106,7 +108,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </dd>
               </div>
               <div className="flex justify-between gap-6">
-                <dt className="text-white/50">status</dt>
+                <dt className="text-slate">status</dt>
                 <dd className="text-right">{project.liveUrl ? "live" : "archived"}</dd>
               </div>
             </dl>

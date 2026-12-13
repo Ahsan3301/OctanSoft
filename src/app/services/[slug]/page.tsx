@@ -84,7 +84,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           ))}
           <Link
             href="/pricing/"
-            className="ml-1 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+            className="ml-1 inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
           >
             See starting prices
           </Link>

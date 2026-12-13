@@ -67,20 +67,11 @@ export default function HomePage() {
         }}
       />
 
-      {/* HERO — the stage */}
-      <section className="grain hero-field relative overflow-hidden bg-ink text-cream">
-        <div className="col-grid absolute inset-0" aria-hidden="true" />
-        <div className="contour-field absolute inset-0 opacity-60" aria-hidden="true" />
-        <Image
-          src="/images/brand/logo-mark-transparent.webp"
-          alt=""
-          width={288}
-          height={176}
-          priority
-          className="pointer-events-none absolute -right-24 top-1/2 w-[620px] max-w-none -translate-y-1/2 opacity-[0.05]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 pt-32 sm:px-10 sm:pt-40 lg:grid-cols-12 lg:gap-10">
+      {/* HERO — lavender field, navy film stage */}
+      <section className="field-light relative overflow-hidden text-coal">
+        <div className="grid-light absolute inset-0" aria-hidden="true" />
+        <div className="pixel-field absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 pt-36 sm:px-10 sm:pt-44 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">
               Websites · Web apps · SaaS — Lahore, shipping worldwide</span></p>
@@ -90,13 +81,13 @@ export default function HomePage() {
                 lines={[
                   <>Most sites lose</>,
                   <>
-                    the <span className="client-voice font-normal text-gold">sale</span> before
+                    the <span className="client-voice font-normal text-gold-deep">sale</span> before
                   </>,
                   <>the page loads.</>,
                 ]}
               />
             </h1>
-            <p className="rise rise-3 mt-7 max-w-xl text-lead leading-relaxed text-cream/82">
+            <p className="rise rise-3 mt-7 max-w-xl text-lead leading-relaxed text-slate">
               We build fast, search-ready websites and products for companies
               in the US, UK, Europe and the Gulf — then we put our clients on
               camera to prove it. Watch them first. Judge us after.
@@ -113,7 +104,7 @@ export default function HomePage() {
               <Magnetic>
                 <Link
                   href="/client-stories/"
-                  className="oct-cut-sm block border border-gold/60 px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-gold-pale transition-colors hover:bg-gold/10"
+                  className="oct-cut-sm block bg-white px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-ink-2 ring-1 ring-lavender-mid transition-colors hover:bg-lavender-pale"
                 >
                   Watch client films
                 </Link>
@@ -121,22 +112,23 @@ export default function HomePage() {
             </div>
             <ul className="rise rise-5 mt-12 grid max-w-xl grid-cols-2 gap-x-8 gap-y-0">
               {site.guarantees.map((g) => (
-                <li key={g} className="data-mono border-t-2 border-gold/40 py-3 text-cream/70">
+                <li key={g} className="data-mono border-t-2 border-gold py-3 text-slate">
                   {g.toUpperCase()}
                 </li>
               ))}
             </ul>
           </div>
           <div className="relative lg:col-span-5">
-            <div className="pointer-events-none absolute -right-10 top-6 h-[520px] w-[520px] rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-10 top-6 h-[520px] w-[520px] rounded-full bg-lavender/40 blur-3xl" aria-hidden="true" />
+            <div className="oct-cut pointer-events-none absolute left-1/2 top-3 h-[92%] w-[min(82vw,360px)] -translate-x-[42%] bg-lavender/50 lg:left-auto lg:right-[-14px] lg:translate-x-0" aria-hidden="true" />
             <div className="clip-reveal relative mx-auto w-[min(82vw,360px)] lg:ml-auto lg:mr-0" style={{ animationDelay: "0.35s" }}>
               <FilmFacade story={featured} size="feature" />
             </div>
-            <p className="data-mono relative mx-auto mt-4 w-[min(82vw,360px)] text-cream/60 lg:ml-auto lg:mr-0">
+            <p className="data-mono relative mx-auto mt-4 w-[min(82vw,360px)] text-slate lg:ml-auto lg:mr-0">
               FEATURED STORY — {featured.name.toUpperCase()}{featured.company ? `, ${featured.company.toUpperCase()}` : ""} · CLIENT FILM, TAP TO WATCH</p>
           </div>
         </div>
-        <div className="relative mt-10">
+        <div className="relative mt-14 bg-ink">
           <ProofTicker
             items={[
               "6 five-star Google reviews",
@@ -154,7 +146,7 @@ export default function HomePage() {
       </section>
 
       {/* CLIENT FILMS — portal */}
-      <section className="grain relative overflow-hidden bg-ink text-cream">
+      <section className="grain hero-field relative overflow-hidden text-cream">
         <div className="contour-field contour-field-center absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead
@@ -192,7 +184,7 @@ export default function HomePage() {
                 { value: 0, suffix: "", word: "Real", label: "Case studies, no invented numbers", note: "The problem, the build decisions, what shipped" },
                 { value: 24, suffix: "h", word: "", label: "Reply window", note: "One working day, usually much faster" },
               ].map((s) => (
-                <RevealItem key={s.label}>
+                <RevealItem key={s.label} className="oct-cut bg-white p-7 ring-1 ring-lavender-mid">
                   <span className="mb-5 block h-[3px] w-12 bg-gold" aria-hidden="true" />
                   <p className="font-display text-6xl text-gold-deep">
                     {s.word ? s.word : <Counter value={s.value} suffix={s.suffix} />}
@@ -227,7 +219,7 @@ export default function HomePage() {
             lead="Six services, fixed prices in writing after a free scoping call. Every line opens a service page carrying its own case study and client story."
           />
           <Reveal className="mt-12">
-            <RevealItem>
+            <RevealItem className="oct-cut bg-white px-5 py-4 ring-1 ring-lavender-mid sm:px-8">
               <ServiceIndex />
             </RevealItem>
           </Reveal>

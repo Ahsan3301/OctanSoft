@@ -4,9 +4,10 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 /**
- * Shared social card: brand-navy stage, gold octagon marker, big claim,
- * proof line. Rendered at build time by the opengraph-image routes, so
- * sharing a link never waits on a runtime image service.
+ * Shared social card: lavender brand field, navy type, gold octagon
+ * marker, big claim, proof line. Rendered at build time by the
+ * opengraph-image routes, so sharing a link never waits on a runtime
+ * image service.
  */
 export function ogCard({
   kicker,
@@ -26,8 +27,8 @@ export function ogCard({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#00174D",
-          color: "#ffffff",
+          backgroundColor: "#F4F3FE",
+          color: "#141A33",
           padding: "64px 72px",
           fontFamily: "sans-serif",
         }}
@@ -49,7 +50,7 @@ export function ogCard({
             style={{
               marginLeft: "auto",
               fontSize: "22px",
-              color: "#E3B341",
+              color: "#4A3FD1",
               letterSpacing: "0.04em",
             }}
           >
@@ -73,14 +74,14 @@ export function ogCard({
             alignItems: "center",
             gap: "16px",
             fontSize: "24px",
-            color: "rgba(255,255,255,0.75)",
-            borderTop: "2px solid #1B3570",
+            color: "#5D5C68",
+            borderTop: "2px solid #D7D6EF",
             paddingTop: "28px",
           }}
         >
-          <div style={{ color: "#E3B341", fontSize: "26px" }}>★★★★★</div>
+          <div style={{ color: "#7A520C", fontSize: "26px" }}>★★★★★</div>
           <div>{proof}</div>
-          <div style={{ marginLeft: "auto", color: "rgba(255,255,255,0.55)" }}>
+          <div style={{ marginLeft: "auto", color: "#5D5C68" }}>
             octansoft.com
           </div>
         </div>

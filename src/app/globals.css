@@ -1,28 +1,32 @@
 @import "tailwindcss";
 
-/* OctanSoft v2 — "the engineering theatre".
-   Palette system (researched 2026-12-13): logo navy #00174D is the
-   primary (60%); warm ivory paper is the field (30%); two accents with
-   separate jobs share the last 10% — cobalt signal for interaction
-   (links, focus, selection states) and gold, navy's wheel complement,
-   for value (stars, proof numerals, primary action, featured marks).
-   Gold on navy measures 8.8:1; gold-deep #7A520C is the only gold
-   allowed as text on light fields (6.2:1). Octagon geometry is the
-   single motif: contour fields, cursor ring, transitions. */
+/* OctanSoft v3 — brand-true palette (2026-12-13).
+   Built from the live octansoft.com system, elevated: deep navy
+   #00174D owns structure and actions; the lavender family owns the
+   light field and decoration (field #F4F3FE, band #E5E5F8, tints
+   #C2BEFD/#D7D6EF/#E8E7F8); white owns cards. Violet (lavender
+   deepened, Stripe-blurple family) carries interaction — links,
+   focus, chips, active states. Gold, the wheel complement, is the
+   single conversion voltage: primary CTA, stars, featured marks.
+   Navy gradient bands (#010E36 → #05286B) break the rhythm, as on
+   the current site. Octagon geometry is the single motif. */
 
 @theme {
   --color-ink: #000f33;
   --color-ink-2: #00174d;
   --color-ink-3: #0a2560;
   --color-ink-line: #24427e;
-  --color-paper: #f5f2ea;
-  --color-paper-2: #eae4d6;
-  --color-coal: #050d24;
-  --color-slate: #3a4763;
-  --color-line: #d9d2bf;
-  --color-signal: #3d7bff;
-  --color-signal-deep: #0b4bd6;
-  --color-signal-soft: #dbe7ff;
+  --color-paper: #f4f3fe;
+  --color-paper-2: #e5e5f8;
+  --color-coal: #141a33;
+  --color-slate: #5d5c68;
+  --color-line: #d7d6ef;
+  --color-signal: #6c63f5;
+  --color-signal-deep: #4a3fd1;
+  --color-signal-soft: #e8e7f8;
+  --color-lavender: #c2befd;
+  --color-lavender-mid: #d7d6ef;
+  --color-lavender-pale: #e8e7f8;
   --color-gold: #e3b341;
   --color-gold-pale: #f4d392;
   --color-gold-deep: #7a520c;
@@ -97,11 +101,11 @@ body {
    (light sections), always with cream text. Eyebrows and index words
    wear these instead of plain blue text. */
 .chip-signal {
-  background: linear-gradient(120deg, #2f6bff 0%, #1d4ed8 100%);
+  background: linear-gradient(120deg, #5a4fe0 0%, #3e34b8 100%);
   color: var(--color-cream);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 8px 20px -10px rgba(47, 107, 255, 0.65);
+    0 8px 20px -10px rgba(74, 63, 209, 0.55);
 }
 .chip-ink {
   background: linear-gradient(120deg, #0a2560 0%, #00174d 100%);
@@ -134,6 +138,17 @@ body {
 /* Gold gradient text for proof numerals on dark fields. */
 .gold-text {
   background: linear-gradient(115deg, #f4d392 0%, #e3b341 60%, #c98f2d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Footer wordmark: full-bleed gradient type, lavender into cream. */
+.footer-wordmark {
+  font-size: clamp(3.4rem, 12.6vw, 12.5rem);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #c2befd 0%, #f2f5fb 55%, #e8e7f8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -192,9 +207,26 @@ html {
 .hero-field {
   background:
     radial-gradient(55% 45% at 88% 0%, rgba(227, 179, 65, 0.12) 0%, transparent 55%),
-    radial-gradient(90% 70% at 82% 8%, rgba(61, 123, 255, 0.13) 0%, transparent 55%),
-    radial-gradient(70% 60% at 12% 95%, rgba(0, 23, 77, 0.9) 0%, transparent 60%),
-    linear-gradient(160deg, #001233 0%, #000f33 55%, #000b28 100%);
+    radial-gradient(90% 70% at 82% 8%, rgba(108, 99, 245, 0.16) 0%, transparent 55%),
+    linear-gradient(100deg, #010e36 0%, #00174d 48%, #05286b 100%);
+}
+/* Light lavender field: faint grid + scattered octagon pixels in the
+   brand tints (the current site's motif, sharpened to octagons). */
+.field-light {
+  background:
+    radial-gradient(60% 50% at 88% 0%, rgba(194, 190, 253, 0.35) 0%, transparent 55%),
+    radial-gradient(50% 45% at 6% 100%, rgba(227, 179, 65, 0.08) 0%, transparent 55%),
+    linear-gradient(180deg, #f7f6ff 0%, #f4f3fe 60%, #efedfd 100%);
+}
+.pixel-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='480' viewBox='0 0 720 480'%3E%3Cg fill='%23C2BEFD'%3E%3Cpolygon points='88,60 104,60 112,68 112,84 104,92 88,92 80,84 80,68' fill-opacity='0.5'/%3E%3Cpolygon points='610,40 622,40 628,46 628,58 622,64 610,64 604,58 604,46' fill-opacity='0.45'/%3E%3Cpolygon points='660,300 676,300 684,308 684,324 676,332 660,332 652,324 652,308' fill-opacity='0.4'/%3E%3Cpolygon points='140,380 152,380 158,386 158,398 152,404 140,404 134,398 134,404' fill-opacity='0.35'/%3E%3C/g%3E%3Cg fill='%23D7D6EF'%3E%3Cpolygon points='300,90 312,90 318,96 318,108 312,114 300,114 294,108 294,96' fill-opacity='0.6'/%3E%3Cpolygon points='520,180 532,180 538,186 538,198 532,204 520,204 514,198 514,186' fill-opacity='0.55'/%3E%3Cpolygon points='60,220 72,220 78,226 78,238 72,244 60,244 54,238 54,226' fill-opacity='0.5'/%3E%3Cpolygon points='420,400 436,400 444,408 444,424 436,432 420,432 412,424 412,416' fill-opacity='0.45'/%3E%3C/g%3E%3Cg fill='%23E8E7F8'%3E%3Cpolygon points='200,160 224,160 236,172 236,196 224,208 200,208 188,196 188,172' fill-opacity='0.7'/%3E%3Cpolygon points='560,380 584,380 596,392 596,416 584,428 560,428 548,416 548,392' fill-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 720px 480px;
+}
+.grid-light {
+  background-image:
+    linear-gradient(to right, rgba(0, 23, 77, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 23, 77, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 .work-rail { scrollbar-width: none; }
 .work-rail::-webkit-scrollbar { display: none; }
@@ -271,8 +303,8 @@ html {
 .film-stage {
   background:
     radial-gradient(70% 50% at 92% -8%, rgba(227, 179, 65, 0.14) 0%, transparent 55%),
-    radial-gradient(110% 85% at 88% -10%, #0a2560 0%, transparent 55%),
-    linear-gradient(165deg, #00174d 0%, #000f33 72%);
+    radial-gradient(110% 85% at 88% -10%, rgba(108, 99, 245, 0.22) 0%, transparent 55%),
+    linear-gradient(100deg, #010e36 0%, #00174d 48%, #05286b 100%);
 }
 .play-ring::before {
   content: "";
@@ -317,7 +349,7 @@ html {
 
 /* ---- Service index rows ---- */
 .service-row { transition: background 0.3s ease; }
-.service-row:hover { background: var(--color-paper-2); }
+.service-row:hover { background: var(--color-lavender-pale); }
 .service-row .service-name { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .service-row:hover .service-name { transform: translateX(10px); }
 .service-row .service-arrow { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; opacity: 0.2; }

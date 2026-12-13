@@ -24,7 +24,7 @@ function DeckCard({
     <div className="sticky" style={{ top: `${104 + index * 16}px` }}>
       <m.article
         style={{ scale: reduce ? 1 : scale }}
-        className="oct-cut relative overflow-hidden bg-ink-2 p-6 text-cream ring-1 ring-ink-line sm:p-8"
+        className="oct-cut hero-field relative overflow-hidden p-6 text-cream ring-1 ring-ink-line sm:p-8"
       >
         <m.span
           aria-hidden="true"

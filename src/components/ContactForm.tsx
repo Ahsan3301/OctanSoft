@@ -110,7 +110,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="oct-cut-sm relative border border-line bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="oct-cut relative bg-white p-6 shadow-[0_24px_50px_-30px_rgba(0,23,77,0.4)] ring-1 ring-lavender-mid sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={labelClass}>Your name</label>

@@ -94,19 +94,22 @@ export function CtaBand({
   lead?: string;
 }) {
   return (
-    <section className="grain hero-field relative overflow-hidden bg-ink text-cream">
-      <div className="col-grid absolute inset-0" aria-hidden="true" />
-      <div className="contour-field absolute inset-0 opacity-50" aria-hidden="true" />
+    <section className="field-light relative overflow-hidden text-coal">
+      <div className="pixel-field absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
+        <div className="oct-cut relative overflow-hidden bg-white px-6 py-12 shadow-[0_30px_60px_-30px_rgba(0,23,77,0.35)] ring-1 ring-lavender-mid sm:px-12">
+          <div className="pixel-field pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+          <div className="relative">
         <Reveal>
           <RevealItem>
             <p><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">Free scoping call</span></p>
           </RevealItem>
           <RevealItem>
-            <h2 className="font-display mt-5 max-w-4xl text-display">{title}</h2>
+            <span className="mt-6 block h-[3px] w-12 bg-gold" aria-hidden="true" />
+            <h2 className="font-display mt-4 max-w-4xl text-display">{title}</h2>
           </RevealItem>
           <RevealItem>
-            <p className="mt-5 max-w-2xl text-lead leading-relaxed text-cream/65">{lead}</p>
+            <p className="mt-5 max-w-2xl text-lead leading-relaxed text-slate">{lead}</p>
           </RevealItem>
           <RevealItem>
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -123,7 +126,7 @@ export function CtaBand({
                   href={site.whatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="oct-cut-sm block border border-gold/60 px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-gold-pale transition-colors hover:bg-gold/10"
+                  className="oct-cut-sm block bg-white px-6 py-3.5 font-condensed text-base font-bold uppercase tracking-wide text-ink-2 ring-1 ring-lavender-mid transition-colors hover:bg-lavender-pale"
                 >
                   WhatsApp us instead
                 </a>
@@ -131,13 +134,15 @@ export function CtaBand({
             </div>
           </RevealItem>
           <RevealItem>
-            <ul className="data-mono mt-10 flex flex-wrap gap-x-7 gap-y-2 text-cream/65">
+            <ul className="data-mono mt-10 flex flex-wrap gap-x-7 gap-y-2 text-slate">
               {site.guarantees.map((g) => (
-                <li key={g}><span className="text-gold">—</span> {g.toUpperCase()}</li>
+                <li key={g}><span className="text-gold-deep">—</span> {g.toUpperCase()}</li>
               ))}
             </ul>
           </RevealItem>
         </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -155,9 +160,9 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="grain hero-field relative overflow-hidden bg-ink text-cream">
-      <div className="col-grid absolute inset-0" aria-hidden="true" />
-      <div className="contour-field absolute inset-0 opacity-50" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-paper-2 text-coal">
+      <div className="grid-light absolute inset-0" aria-hidden="true" />
+      <div className="pixel-field absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
         <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">{index}</span></p>
         <span className="rise mt-7 block h-[3px] w-14 bg-gold" aria-hidden="true" />
@@ -165,7 +170,7 @@ export function PageHero({
           <MaskedLines lines={[title]} lineClassName="font-display" />
         </h1>
         {lead && (
-          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-cream/65">{lead}</p>
+          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-slate">{lead}</p>
         )}
         {children}
       </div>
@@ -224,12 +229,12 @@ export function WorkCard({ project, priority = false }: { project: Project; prio
 
 export function FaqList({ faqs }: { faqs: readonly { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-3">
       {faqs.map((f) => (
-        <details key={f.q} className="faq group">
+        <details key={f.q} className="faq group oct-cut-sm bg-white px-5 ring-1 ring-lavender-mid transition-shadow open:shadow-[0_18px_36px_-24px_rgba(0,23,77,0.4)] sm:px-7">
           <summary className="flex items-center justify-between gap-6 py-5">
             <span className="font-wide text-lg font-semibold text-coal">{f.q}</span>
-            <span className="faq-plus shrink-0 text-2xl font-light text-ink-2" aria-hidden="true">
+            <span className="faq-plus oct-cut-sm flex h-8 w-8 shrink-0 items-center justify-center bg-lavender-pale text-xl font-light text-signal-deep" aria-hidden="true">
               +
             </span>
           </summary>
@@ -248,7 +253,7 @@ export function WordmarkMarquee({ items }: { items: readonly string[] }) {
         {row.map((name, i) => (
           <span
             key={`${name}-${i}`}
-            className="font-condensed whitespace-nowrap text-xl uppercase tracking-wide text-cream/40"
+            className="font-condensed whitespace-nowrap text-xl uppercase tracking-wide text-ink-2/35"
             aria-hidden={i >= items.length}
           >
             {name}

@@ -85,7 +85,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-ink text-white">
+      <section className="hero-field relative overflow-hidden text-white">
         <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
           <SectionHead
             light
@@ -94,7 +94,7 @@ export default function ProcessPage() {
             lead="The stages stay the same. The clock changes. Here is the honest version of both timelines."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <article className="reveal border border-ink-line bg-ink-2 p-7">
+            <article className="reveal oct-cut-sm bg-ink-2/70 p-7 ring-1 ring-ink-line">
               <p><span className="index-word chip-ink oct-cut-sm inline-flex px-3 py-1.5 text-sm">marketing sites</span></p>
               <h3 className="font-display mt-3 text-h3 font-bold">About four weeks</h3>
               <p className="mt-3 leading-relaxed text-white/75">
@@ -107,7 +107,7 @@ export default function ProcessPage() {
                 Website development
               </Link>
             </article>
-            <article className="reveal border border-ink-line bg-ink-2 p-7">
+            <article className="reveal oct-cut-sm bg-ink-2/70 p-7 ring-1 ring-ink-line">
               <p><span className="index-word chip-ink oct-cut-sm inline-flex px-3 py-1.5 text-sm">web apps &amp; SaaS MVPs</span></p>
               <h3 className="font-display mt-3 text-h3 font-bold">Two to four months</h3>
               <p className="mt-3 leading-relaxed text-white/75">

@@ -49,8 +49,8 @@ export function PricingCards() {
               key={plan.name}
               className={`oct-cut relative flex flex-col p-7 transition-all duration-300 sm:p-8 ${
                 ("featured" in plan && plan.featured)
-                  ? "grain bg-ink text-cream"
-                  : "bg-paper-2 text-coal"
+                  ? "grain hero-field text-cream"
+                  : "bg-white text-coal ring-1 ring-lavender-mid"
               } ${selected ? "ring-2 ring-gold lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
             >
               {("featured" in plan && plan.featured) ? (
