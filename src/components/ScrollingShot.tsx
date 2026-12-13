@@ -82,17 +82,17 @@ export function ScrollingShot({
           Live
         </span>
       </span>
-      <span ref={viewRef} className="relative block min-h-0 flex-1 overflow-hidden">
+      <span ref={viewRef} className="relative flex min-h-0 flex-1 items-start justify-center overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={imgRef}
           src={src}
           alt={alt}
-          width={960}
+          width={1024}
           height={4608}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="shot-img absolute left-0 top-0 h-auto w-full"
+          className="shot-img h-auto w-[min(100%,1024px)] shrink-0"
         />
         <span
           aria-hidden="true"

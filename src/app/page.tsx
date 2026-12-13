@@ -9,7 +9,7 @@ import { WorkSlider } from "@/components/WorkSlider";
 import { ScrollingShot } from "@/components/ScrollingShot";
 import { PainsList } from "@/components/PainsList";
 import { PricingCards } from "@/components/PricingCards";
-import { Counter, Magnetic, MaskedLines, Parallax, Reveal, RevealItem } from "@/components/motion/primitives";
+import { Counter, Magnetic, MaskedLines, Reveal, RevealItem } from "@/components/motion/primitives";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 import { clientStories, featuredStorySlug } from "@/content/testimonials";
@@ -279,16 +279,14 @@ export default function HomePage() {
                           />
                         ) : (
                           <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
-                            <Parallax distance={20} className="absolute inset-0">
-                              <Image
-                                src={project.image}
-                                alt={`${project.name} website homepage`}
-                                width={1280}
-                                height={610}
-                                sizes="(max-width: 1024px) 100vw, 900px"
-                                className="work-img h-auto w-full"
-                              />
-                            </Parallax>
+                            <Image
+                              src={project.image}
+                              alt={`${project.name} website homepage`}
+                              width={1280}
+                              height={610}
+                              sizes="(max-width: 1024px) 100vw, 900px"
+                              className="work-img h-full w-full object-contain object-center"
+                            />
                           </span>
                         )}
                       </Link>
@@ -317,7 +315,7 @@ export default function HomePage() {
                 href="/work/"
                 className="inline-block py-2 font-condensed text-lg font-bold uppercase tracking-wide text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
               >
-                All twelve projects →
+                See all the work →
               </Link>
             </RevealItem>
           </Reveal>

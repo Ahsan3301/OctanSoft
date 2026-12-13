@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Magnetic, MaskedLines, Parallax, Reveal, RevealItem } from "./motion/primitives";
+import { Magnetic, MaskedLines, Reveal, RevealItem } from "./motion/primitives";
 import { ScrollingShot } from "./ScrollingShot";
 import { site } from "@/content/site";
 import { caseStudies, type Project } from "@/content/work";
@@ -185,17 +185,15 @@ export function WorkCard({ project, priority = false }: { project: Project; prio
           />
         ) : (
           <span className="work-dim oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
-            <Parallax distance={16} className="absolute inset-0">
-              <Image
-                src={project.image}
-                alt={`${project.name} website homepage`}
-                width={1280}
-                height={610}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 760px"
-                className="work-img h-auto w-full"
-                priority={priority}
-              />
-            </Parallax>
+            <Image
+              src={project.image}
+              alt={`${project.name} website homepage`}
+              width={1280}
+              height={610}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 760px"
+              className="work-img h-full w-full object-contain object-center"
+              priority={priority}
+            />
           </span>
         )}
         <span className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">

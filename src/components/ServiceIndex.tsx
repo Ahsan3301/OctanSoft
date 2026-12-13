@@ -57,7 +57,7 @@ export function ServiceIndex() {
               alt=""
               fill
               sizes="340px"
-              className={`object-cover object-top transition-opacity duration-300 ${
+              className={`object-contain object-center transition-opacity duration-300 ${
                 hovered === i ? "opacity-100" : "opacity-0"
               }`}
             />

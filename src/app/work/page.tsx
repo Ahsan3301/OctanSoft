@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, Kicker, PageHero, SectionHead, WordmarkMarquee } from "@/components/ui";
 import { WorkFilter } from "@/components/WorkFilter";
+import { ScrollingShot } from "@/components/ScrollingShot";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { caseStudies, clientWordmarks, projects } from "@/content/work";
@@ -45,7 +46,7 @@ export default function WorkPage() {
         lead="Our client sites are live right now. Open any of them and judge the work the way their customers do. The case studies tell the full story: the problem, the build decisions, and what shipped. Archived work is labelled as such."
       >
         <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink-line pt-6 font-mono text-sm text-white/85">
-          <span>12 client sites live</span>
+          <span>client sites live right now</span>
           <span>in-depth case studies</span>
           <span>6 five-star Google reviews</span>
         </div>
@@ -55,7 +56,7 @@ export default function WorkPage() {
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
         <SectionHead
           index="case studies"
-          title="Four builds, told straight"
+          title="Builds, told straight"
           lead="Each one starts with the business problem, not the tech stack. The stack is listed at the end, where it belongs."
         />
         <div className="mt-14 grid gap-20">
@@ -70,17 +71,27 @@ export default function WorkPage() {
               >
                 <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
                   <Link href={`/work/${c.slug}/`} className="group block">
-                    <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
-                      <Image
-                        src={project.image}
-                        alt={`${project.name} website homepage`}
-              width={1280}
-              height={610}
-                        sizes="(max-width: 1024px) 100vw, 720px"
-                        className="work-img h-auto w-full"
+                    {project.imageFull ? (
+                      <ScrollingShot
+                        src={project.imageFull}
+                        alt={`${project.name} website — full-page scrolling preview`}
+                        domain={project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : ""}
+                        aspect="aspect-[16/10]"
                         priority={i === 0}
                       />
-                    </span>
+                    ) : (
+                      <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
+                        <Image
+                          src={project.image}
+                          alt={`${project.name} website homepage`}
+                          width={1280}
+                          height={610}
+                          sizes="(max-width: 1024px) 100vw, 720px"
+                          className="work-img h-full w-full object-contain object-center"
+                          priority={i === 0}
+                        />
+                      </span>
+                    )}
                   </Link>
                 </div>
                 <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>

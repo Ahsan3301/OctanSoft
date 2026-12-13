@@ -36,7 +36,7 @@ export default function ServicesPage() {
       >
         <div className="rise rise-2 mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink-line pt-6 font-mono text-sm text-white/85">
           <span>6 services, one team</span>
-          <span>12 client sites live</span>
+          <span>client sites live right now</span>
           <span>fixed price before work starts</span>
         </div>
       </PageHero>

@@ -128,7 +128,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   width={1280}
                   height={610}
                   sizes="(max-width: 1280px) 100vw, 1216px"
-                  className="h-auto w-full"
+                  className="h-full w-full object-contain object-center"
                   priority
                 />
               </span>
@@ -301,10 +301,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <Image
                   src={nextProject.image}
                   alt={`${nextProject.name} website homepage`}
-              width={1280}
-              height={610}
+                  width={1280}
+                  height={610}
                   sizes="(max-width: 1024px) 100vw, 480px"
-                  className="work-img h-auto w-full"
+                  className="work-img h-full w-full object-contain object-center"
                 />
               </span>
             )}

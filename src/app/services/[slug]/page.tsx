@@ -196,7 +196,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                         alt={`${caseProject.name} website homepage`}
                         fill
                         sizes="(max-width: 1024px) 100vw, 480px"
-                        className="work-img object-cover object-top"
+                        className="work-img object-contain object-center"
                       />
                     </span>
                   )}

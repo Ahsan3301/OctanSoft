@@ -105,7 +105,7 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
                     alt={`${p.name} website`}
                     width={640}
                     height={305}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-contain object-center"
                   />
                 </span>
               )}
