@@ -162,7 +162,7 @@ export default function HomePage() {
             light
             index="Client films"
             title="Hear it from the people who paid us."
-            lead="Four clients, on camera, in their own words — recorded with consent and shown unedited. Move across the names and click any film to watch it. The written Google reviews live further down, kept separate because they come from a different place."
+            lead="Four clients, on camera, in their own words — recorded with consent and shown unedited. The stage cycles through them on its own; take over whenever you like. The written Google reviews live further down, kept separate because they come from a different place."
           />
           <Reveal className="mt-14">
             <RevealItem>

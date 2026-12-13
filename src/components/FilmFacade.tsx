@@ -343,7 +343,7 @@ export function FilmFacade({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="film-card group block w-full text-left"
+        className="film-card group block w-full text-left transition-transform duration-300 hover:-translate-y-1"
         aria-haspopup="dialog"
         aria-label={
           hasFilm
