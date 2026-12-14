@@ -67,25 +67,25 @@ export function MobileTabBar() {
 
   const tabClass = (active: boolean) =>
     `flex min-h-[56px] flex-col items-center justify-center gap-1 pt-1.5 transition-transform active:scale-95 ${
-      active ? "text-cream" : "text-cream/55"
+      active ? "text-white" : "text-white/55"
     }`;
 
   const iconWrap = (active: boolean, icon: string) => (
     <span
-      className={`oct-cut-sm flex h-8 w-12 items-center justify-center transition-colors ${
-        active ? "chip-gold" : ""
+      className={`cut flex h-8 w-12 [--cut:9px] items-center justify-center transition-colors ${
+        active ? "btn-grad" : ""
       }`}
     >
       {icons[icon]}
     </span>
   );
 
-  const labelClass = "font-condensed text-[10px] font-bold uppercase tracking-[0.12em] max-[360px]:text-[9px] max-[360px]:tracking-[0.05em]";
+  const labelClass = "text-[10px] font-semibold uppercase tracking-[0.1em] max-[360px]:text-[9px] max-[360px]:tracking-[0.05em]";
 
   return (
     <nav
       aria-label="App navigation"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-ink-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-hero/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-2 [&>*]:min-w-0">
         {tabs.slice(0, 2).map((t) => (
@@ -106,10 +106,10 @@ export function MobileTabBar() {
           aria-current={isActive("/contact/") ? "page" : undefined}
           className="flex min-h-[56px] flex-col items-center justify-start pt-1 transition-transform active:scale-95"
         >
-          <span className="chip-gold oct-cut-sm -mt-6 flex h-14 w-14 items-center justify-center ring-4 ring-ink">
+          <span className="btn-grad cut -mt-6 flex h-14 w-14 items-center justify-center [--cut:12px]">
             {icons.phone}
           </span>
-          <span className={`${labelClass} mt-1 ${isActive("/contact/") ? "text-cream" : "text-cream/55"}`}>
+          <span className={`${labelClass} mt-1 ${isActive("/contact/") ? "text-white" : "text-white/55"}`}>
             Contact
           </span>
         </Link>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -12,14 +12,14 @@ import { MobileTabBar } from "@/components/MobileTabBar";
 import { organizationSchema } from "@/lib/seo";
 import { site } from "@/content/site";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-export const viewport = { themeColor: "#041024", viewportFit: "cover" as const };
+export const viewport = { themeColor: "#03194B", viewportFit: "cover" as const };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} h-full antialiased`}
+      className={`${instrument.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema] }} />
