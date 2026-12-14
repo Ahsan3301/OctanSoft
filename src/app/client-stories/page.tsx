@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ParallaxLayer } from "@/components/motion/primitives";
 import Link from "next/link";
 import { FilmFacade, Stars } from "@/components/FilmFacade";
 import { CtaBand, Kicker, PageHero, SectionHead } from "@/components/ui";
@@ -118,7 +119,7 @@ export default function ClientStoriesPage() {
       </PageHero>
 
       <section className="grain aurora-dark relative overflow-hidden text-white">
-        <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-22}><div className="aurora-blob aurora-blob-dark-b" /></ParallaxLayer>
         <div className="aurora-beam-dark" aria-hidden="true" />
         <div className="aurora-edge" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 pb-20 sm:px-10">

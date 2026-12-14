@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Parallax } from "@/components/motion/primitives";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmFacade } from "@/components/FilmFacade";
@@ -183,12 +184,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   className="group reveal block border border-line bg-white/60 p-5 hover:border-ink-2"
                 >
                   {caseProject.imageFull ? (
+                    <Parallax clip={false} distance={12}>
                     <ScrollingShot
                       src={caseProject.imageFull}
                       alt={`${caseProject.name} website — full-page scrolling preview`}
                       domain={caseProject.liveUrl ? new URL(caseProject.liveUrl).hostname.replace(/^www\./, "") : ""}
                       aspect="aspect-[16/10]"
                     />
+                    </Parallax>
                   ) : (
                     <span className="oct-cut-sm relative block aspect-[16/10] overflow-hidden bg-ink-2">
                       <Image

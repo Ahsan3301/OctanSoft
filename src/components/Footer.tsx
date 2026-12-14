@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ParallaxLayer } from "./motion/primitives";
 import { Logo } from "./Header";
 import { LocalTime } from "./LocalTime";
 import { site } from "@/content/site";
@@ -13,11 +14,11 @@ import { services } from "@/content/services";
 export function Footer() {
   return (
     <footer className="grain aurora-dark relative overflow-hidden text-cream">
-      <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
-      <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
+      <ParallaxLayer className="absolute inset-0" distance={-26}><div className="aurora-blob aurora-blob-dark-a" /></ParallaxLayer>
+      <ParallaxLayer className="absolute inset-0" distance={-18}><div className="aurora-blob aurora-blob-dark-b" /></ParallaxLayer>
       <div className="aurora-beam-dark" aria-hidden="true" />
       <div className="aurora-edge" aria-hidden="true" />
-      <div className="contour-field contour-field-center absolute inset-0 opacity-60" aria-hidden="true" />
+      <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-field contour-field-center absolute inset-0 opacity-60" /></ParallaxLayer>
       <div className="relative mx-auto max-w-[1440px] px-5 pt-16 sm:px-10 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
@@ -116,10 +117,10 @@ export function Footer() {
         <div className="gold-rule mt-14 h-px" aria-hidden="true" />
 
         <div className="relative select-none pt-8" aria-hidden="true">
-          <p className="footer-wordmark font-display whitespace-nowrap text-center leading-[0.85]">
+          <ParallaxLayer className="block" distance={22}><p className="footer-wordmark font-display whitespace-nowrap text-center leading-[0.85]">
             OCTANSOFT
             <span className="ml-[0.06em] inline-block h-[0.16em] w-[0.16em] rotate-45 bg-gold align-baseline" />
-          </p>
+          </p></ParallaxLayer>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pb-28 pr-16 pt-6 text-sm text-cream/60 lg:pb-8 lg:pr-20">

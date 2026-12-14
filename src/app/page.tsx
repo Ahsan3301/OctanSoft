@@ -9,7 +9,7 @@ import { WorkSlider } from "@/components/WorkSlider";
 import { ScrollingShot } from "@/components/ScrollingShot";
 import { PainsList } from "@/components/PainsList";
 import { PricingCards } from "@/components/PricingCards";
-import { Counter, Magnetic, MaskedLines, Reveal, RevealItem } from "@/components/motion/primitives";
+import { Counter, Magnetic, MaskedLines, Parallax, ParallaxLayer, Reveal, RevealItem } from "@/components/motion/primitives";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 import { clientStories, featuredStorySlug } from "@/content/testimonials";
@@ -71,11 +71,11 @@ export default function HomePage() {
 
       {/* HERO — lavender field, navy film stage */}
       <section className="aurora-field relative overflow-hidden text-coal">
-        <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
-        <div className="aurora-blob aurora-blob-b" aria-hidden="true" />
-        <div className="aurora-blob aurora-blob-c" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-30}><div className="aurora-blob aurora-blob-a" /></ParallaxLayer>
+        <ParallaxLayer className="absolute inset-0" distance={-22}><div className="aurora-blob aurora-blob-b" /></ParallaxLayer>
+        <ParallaxLayer className="absolute inset-0" distance={-16}><div className="aurora-blob aurora-blob-c" /></ParallaxLayer>
         <div className="aurora-beam" aria-hidden="true" />
-        <div className="contour-light absolute inset-0" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-light absolute inset-0" /></ParallaxLayer>
         <div className="relative mx-auto grid grid-cols-1 max-w-[1440px] gap-14 px-5 pt-36 sm:px-10 sm:pt-44 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">
@@ -121,7 +121,7 @@ export default function HomePage() {
             <div className="pointer-events-none absolute -right-10 top-6 h-[520px] w-[520px] rounded-full bg-lavender/40 blur-3xl" aria-hidden="true" />
             <div className="oct-cut pointer-events-none absolute left-1/2 top-3 h-[92%] w-[min(82vw,360px)] -translate-x-[42%] bg-lavender/50 lg:left-auto lg:right-[-14px] lg:translate-x-0" aria-hidden="true" />
             <div className="clip-reveal relative mx-auto w-[min(82vw,360px)] lg:ml-auto lg:mr-0" style={{ animationDelay: "0.35s" }}>
-              <FilmFacade story={featured} size="feature" />
+              <Parallax clip={false} distance={16}><FilmFacade story={featured} size="feature" /></Parallax>
             </div>
           </div>
         </div>
@@ -144,11 +144,11 @@ export default function HomePage() {
 
       {/* CLIENT STORIES — theatre */}
       <section className="grain aurora-dark relative overflow-hidden text-cream">
-        <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
-        <div className="aurora-blob aurora-blob-dark-b" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-26}><div className="aurora-blob aurora-blob-dark-a" /></ParallaxLayer>
+        <ParallaxLayer className="absolute inset-0" distance={-18}><div className="aurora-blob aurora-blob-dark-b" /></ParallaxLayer>
         <div className="aurora-beam-dark" aria-hidden="true" />
         <div className="aurora-edge" aria-hidden="true" />
-        <div className="contour-field contour-field-center absolute inset-0 opacity-60" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-field contour-field-center absolute inset-0 opacity-60" /></ParallaxLayer>
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead
             light
@@ -264,12 +264,14 @@ export default function HomePage() {
                     <RevealItem clip>
                       <Link href={`/work/${study.slug}/`} className="group block">
                         {project.imageFull ? (
+                          <Parallax clip={false} distance={16}>
                           <ScrollingShot
                             src={project.imageFull}
                             alt={`${project.name} website — full-page scrolling preview`}
                             domain={project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : ""}
                             aspect="aspect-[16/10]"
                           />
+                          </Parallax>
                         ) : (
                           <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
                             <Image
@@ -348,10 +350,10 @@ export default function HomePage() {
 
       {/* PROCESS — stacking deck on ink */}
       <section className="grain aurora-dark relative overflow-clip text-cream">
-        <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-26}><div className="aurora-blob aurora-blob-dark-a" /></ParallaxLayer>
         <div className="aurora-beam-dark" aria-hidden="true" />
         <div className="aurora-edge" aria-hidden="true" />
-        <div className="contour-field absolute inset-0" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-field absolute inset-0" /></ParallaxLayer>
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
           <SectionHead
             light

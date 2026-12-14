@@ -123,9 +123,65 @@ export function RevealItem({
 }
 
 /** Scroll-linked parallax. Inner content should be scaled ~1.12 so edges never show. */
+/** Coarse pointers get gentler parallax: small screens, thumb scrolling. */
+function useCoarsePointer() {
+  const [coarse, setCoarse] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    setCoarse(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setCoarse(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return coarse;
+}
+
+/**
+ * Scroll-linked parallax. Positive distance = foreground (moves up
+ * faster than the page); negative = background (lags behind).
+ * Transform-only, spring-smoothed, off under reduced motion,
+ * halved on coarse pointers.
+ */
 export function Parallax({
   children,
-  distance = 56,
+  distance = 24,
+  className,
+  clip = true,
+}: {
+  children: ReactNode;
+  distance?: number;
+  className?: string;
+  /** Clip the moving layer to the wrapper (backgrounds) or let a
+      foreground frame drift freely within its cell. */
+  clip?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const coarse = useCoarsePointer();
+  const effective = coarse ? distance * 0.45 : distance;
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const raw = useTransform(scrollYProgress, [0, 1], [effective, -effective]);
+  const y = useSpring(raw, { stiffness: 110, damping: 30, mass: 0.4 });
+  return (
+    <div ref={ref} className={`${clip ? "overflow-hidden" : ""} ${className ?? ""}`}>
+      <m.div style={{ y: reduce ? 0 : y }} className="h-full w-full will-change-transform">
+        {children}
+      </m.div>
+    </div>
+  );
+}
+
+/**
+ * Parallax for absolutely-positioned background layers (aurora blobs,
+ * contours). The caller positions the layer (usually absolute inset-0);
+ * the section's own overflow clips the drift.
+ */
+export function ParallaxLayer({
+  children,
+  distance = -20,
   className,
 }: {
   children: ReactNode;
@@ -134,15 +190,17 @@ export function Parallax({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const coarse = useCoarsePointer();
+  const effective = coarse ? distance * 0.45 : distance;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const raw = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+  const raw = useTransform(scrollYProgress, [0, 1], [effective, -effective]);
   const y = useSpring(raw, { stiffness: 110, damping: 30, mass: 0.4 });
   return (
-    <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
-      <m.div style={{ y: reduce ? 0 : y }} className="h-full w-full">
+    <div ref={ref} className={className} aria-hidden="true">
+      <m.div style={{ y: reduce ? 0 : y }} className="relative h-full w-full will-change-transform">
         {children}
       </m.div>
     </div>

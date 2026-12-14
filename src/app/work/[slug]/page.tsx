@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatedTitle } from "@/components/motion/primitives";
+import { AnimatedTitle, Parallax, ParallaxLayer } from "@/components/motion/primitives";
 import { notFound } from "next/navigation";
 import { CtaBand, Kicker, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -63,10 +63,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {/* ---------- Stage hero ---------- */}
       <section className="aurora-field-deep relative overflow-hidden text-coal">
-        <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
-        <div className="aurora-blob aurora-blob-c" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-30}><div className="aurora-blob aurora-blob-a" /></ParallaxLayer>
+        <ParallaxLayer className="absolute inset-0" distance={-16}><div className="aurora-blob aurora-blob-c" /></ParallaxLayer>
         <div className="aurora-beam" aria-hidden="true" />
-        <div className="contour-light absolute inset-0" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-light absolute inset-0" /></ParallaxLayer>
         <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
           <nav aria-label="Breadcrumb" className="rise font-mono text-sm text-slate">
             <Link href="/" className="inline-block py-2 font-semibold text-signal-deep hover:underline">
@@ -118,6 +118,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
           <figure className="rise rise-2 mt-12">
             {project.imageFull ? (
+              <Parallax clip={false} distance={16}>
               <ScrollingShot
                 src={project.imageFull}
                 alt={`${project.name} website — full-page scrolling preview`}
@@ -125,6 +126,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 aspect="aspect-[16/10]"
                 priority
               />
+              </Parallax>
             ) : (
               <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
                 <Image
@@ -294,12 +296,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           >
             {nextProject?.imageFull ? (
               <span className="lg:col-span-5">
+                <Parallax clip={false} distance={12}>
                 <ScrollingShot
                   src={nextProject.imageFull}
                   alt={`${nextProject.name} website — full-page scrolling preview`}
                   domain={nextProject.liveUrl ? new URL(nextProject.liveUrl).hostname.replace(/^www\./, "") : ""}
                   aspect="aspect-[16/10]"
                 />
+                </Parallax>
               </span>
             ) : nextProject && (
               <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2 lg:col-span-5">

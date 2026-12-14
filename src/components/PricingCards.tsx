@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ParallaxLayer } from "./motion/primitives";
 import { useState } from "react";
 import { pricing } from "@/content/work";
 
@@ -54,7 +55,7 @@ export function PricingCards() {
               } ${selected ? "ring-2 ring-gold lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
             >
               {("featured" in plan && plan.featured) ? (
-                <span className="contour-field pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+                <ParallaxLayer className="pointer-events-none absolute inset-0" distance={-10}><span className="contour-field absolute inset-0 opacity-40" /></ParallaxLayer>
               ) : null}
               <p className="relative">
                 <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm ${("featured" in plan && plan.featured) ? "chip-gold" : "chip-ink"}`}>

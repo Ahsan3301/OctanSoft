@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ParallaxLayer } from "@/components/motion/primitives";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
@@ -86,7 +87,7 @@ export default function ProcessPage() {
       </section>
 
       <section className="grain aurora-dark relative overflow-hidden text-white">
-        <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-26}><div className="aurora-blob aurora-blob-dark-a" /></ParallaxLayer>
         <div className="aurora-beam-dark" aria-hidden="true" />
         <div className="aurora-edge" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 py-20 sm:px-10">

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Parallax, ParallaxLayer } from "./motion/primitives";
 import Link from "next/link";
 import { services, type Service } from "@/content/services";
 import { projects } from "@/content/work";
@@ -20,7 +21,7 @@ export function ServiceIndex() {
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {/* Flagship service */}
       <article className="grain aurora-dark group relative flex flex-col overflow-hidden text-cream ring-1 ring-ink-line transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_40px_70px_-36px_rgba(0,15,51,0.8)] md:col-span-2">
-        <div className="aurora-blob aurora-blob-dark-a" aria-hidden="true" />
+        <ParallaxLayer className="absolute inset-0" distance={-20}><div className="aurora-blob aurora-blob-dark-a" /></ParallaxLayer>
         <div className="relative grid grid-cols-1 gap-6 p-7 sm:p-8 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col">
             <p className="flex items-center gap-3">
@@ -52,11 +53,13 @@ export function ServiceIndex() {
           </div>
           <div className="relative self-center">
             {featuredProject?.imageFull && featuredProject.liveUrl ? (
+              <Parallax clip={false} distance={14}>
               <ScrollingShot
                 src={featuredProject.imageFull}
                 alt={`Scrolling preview of ${featuredProject.name}, a live client site`}
                 domain={featuredProject.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
               />
+              </Parallax>
             ) : (
               <span className="oct-cut relative block aspect-[16/10] overflow-hidden bg-ink-2">
                 <Image src={featured.image} alt="" fill sizes="600px" className="object-contain object-center" />

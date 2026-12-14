@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Parallax } from "@/components/motion/primitives";
 import Link from "next/link";
 import { CtaBand, Kicker, PageHero, SectionHead, WordmarkMarquee } from "@/components/ui";
 import { WorkFilter } from "@/components/WorkFilter";
@@ -72,6 +73,7 @@ export default function WorkPage() {
                 <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
                   <Link href={`/work/${c.slug}/`} className="group block">
                     {project.imageFull ? (
+                      <Parallax clip={false} distance={14}>
                       <ScrollingShot
                         src={project.imageFull}
                         alt={`${project.name} website — full-page scrolling preview`}
@@ -79,6 +81,7 @@ export default function WorkPage() {
                         aspect="aspect-[16/10]"
                         priority={i === 0}
                       />
+                      </Parallax>
                     ) : (
                       <span className="oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
                         <Image

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Reveal, RevealItem } from "./motion/primitives";
+import { ParallaxLayer, Reveal, RevealItem } from "./motion/primitives";
 
 export type Pain = {
   n: string;
@@ -24,12 +24,14 @@ export function PainsList({ pains }: { pains: Pain[] }) {
         {pains.map((p) => (
           <RevealItem key={p.n} className="h-full">
             <article className="group relative flex h-full flex-col overflow-hidden bg-white p-7 ring-1 ring-lavender-mid transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_60px_-32px_rgba(0,23,77,0.45)] sm:p-8">
-              <span
-                className="font-display pointer-events-none absolute -right-2 -top-5 select-none text-[7rem] font-bold leading-none text-lavender-pale transition-colors duration-500 group-hover:text-lavender"
-                aria-hidden="true"
-              >
-                {p.n}
-              </span>
+              <ParallaxLayer className="pointer-events-none absolute -right-2 -top-5" distance={-8}>
+                <span
+                  className="font-display block select-none text-[7rem] font-bold leading-none text-lavender-pale transition-colors duration-500 group-hover:text-lavender"
+                  aria-hidden="true"
+                >
+                  {p.n}
+                </span>
+              </ParallaxLayer>
               <span className="oct-cut-sm relative block h-[3px] w-full overflow-hidden bg-lavender-pale" aria-hidden="true">
                 <span className="block h-full w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-x-100" />
               </span>

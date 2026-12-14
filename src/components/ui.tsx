@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AnimatedTitle, GrowTick, Magnetic, MaskedLines, Reveal, RevealItem } from "./motion/primitives";
+import { AnimatedTitle, GrowTick, Magnetic, MaskedLines, ParallaxLayer, Reveal, RevealItem } from "./motion/primitives";
 import { ScrollingShot } from "./ScrollingShot";
 import { site } from "@/content/site";
 import { caseStudies, type Project } from "@/content/work";
@@ -97,11 +97,11 @@ export function CtaBand({
 }) {
   return (
     <section className="aurora-field relative overflow-hidden text-coal">
-      <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
-      <div className="contour-light absolute inset-0 opacity-70" aria-hidden="true" />
+      <ParallaxLayer className="absolute inset-0" distance={-24}><div className="aurora-blob aurora-blob-a" /></ParallaxLayer>
+      <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-light absolute inset-0 opacity-70" /></ParallaxLayer>
       <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
         <div className="oct-cut relative overflow-hidden bg-white px-6 py-12 shadow-[0_30px_60px_-30px_rgba(0,23,77,0.35)] ring-1 ring-lavender-mid sm:px-12">
-          <div className="contour-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <ParallaxLayer className="pointer-events-none absolute inset-0" distance={-10}><div className="contour-light absolute inset-0 opacity-60" /></ParallaxLayer>
           <div className="relative">
         <Reveal>
           <RevealItem>
@@ -164,10 +164,10 @@ export function PageHero({
 }) {
   return (
     <section className="aurora-field-deep relative overflow-hidden text-coal">
-      <div className="aurora-blob aurora-blob-a" aria-hidden="true" />
-      <div className="aurora-blob aurora-blob-c" aria-hidden="true" />
+      <ParallaxLayer className="absolute inset-0" distance={-30}><div className="aurora-blob aurora-blob-a" /></ParallaxLayer>
+      <ParallaxLayer className="absolute inset-0" distance={-16}><div className="aurora-blob aurora-blob-c" /></ParallaxLayer>
       <div className="aurora-beam" aria-hidden="true" />
-      <div className="contour-light absolute inset-0" aria-hidden="true" />
+      <ParallaxLayer className="absolute inset-0" distance={-12}><div className="contour-light absolute inset-0" /></ParallaxLayer>
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
         <p className="rise"><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">{index}</span></p>
         <span className="rise mt-7 block h-[3px] w-14 bg-gold" aria-hidden="true" />

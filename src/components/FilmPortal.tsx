@@ -1,6 +1,7 @@
 "use client";
 
 import * as m from "motion/react-m";
+import { Parallax } from "./motion/primitives";
 import { AnimatePresence } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -148,7 +149,8 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
 
       {/* Stage */}
       <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-4">
-        <div className="relative w-full max-w-[340px]">
+        <Parallax clip={false} distance={12} className="w-full max-w-[340px]">
+        <div className="relative w-full">
           <m.span
             aria-hidden="true"
             className="pointer-events-none absolute -inset-10 rounded-full opacity-70 blur-3xl"
@@ -223,6 +225,7 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
             </span>
           </button>
         </div>
+        </Parallax>
 
         <div className="mt-6 flex w-[min(78vw,340px)] items-center justify-between gap-3">
           <div className="flex gap-2">
