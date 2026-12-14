@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctanSoft: overnight relay (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00174D;--hero:#03194B;--deep:#00091F;--steel:#86A5CF;--pale:#E8EDF4;--blue:#3D9BFF;--cyan:#6EE7FF;--violet:#673DE6;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--deep);color:#fff;-webkit-font-smoothing:antialiased}
+.note{padding:12px 20px;background:#0b1a45;color:#9fb2d0;font-size:13px;text-align:center}
+section{position:relative;padding:120px 0 110px;overflow:hidden;background:radial-gradient(1000px 500px at 80% -10%,rgba(103,61,230,.22),transparent 60%),radial-gradient(900px 500px at 10% 110%,rgba(61,155,255,.14),transparent 60%),var(--deep)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.top{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.kicker:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue)}
+h2{font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.035em;font-weight:500;margin-top:18px}
+h2 b{font-weight:600;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;color:transparent}
+.lead{color:#9fb2d0;font-size:18px;line-height:1.6;max-width:460px}
+.pick{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{color:#7c90b4;font-size:13px;margin-right:4px}
+.pick button{font:inherit;font-size:14px;font-weight:600;color:#c6d2e6;background:rgba(255,255,255,.04);border:1px solid rgba(134,165,207,.22);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.25s}
+.pick button:hover{border-color:var(--steel);color:#fff}
+.pick button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+
+/* The relay board */
+.board{margin-top:56px;border:1px solid rgba(134,165,207,.18);border-radius:22px;background:rgba(3,25,75,.45);padding:28px 28px 30px;backdrop-filter:blur(6px)}
+.legend{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#9fb2d0;margin-bottom:22px}
+.legend b{color:#fff;font-weight:600}
+.legend i{display:inline-block;width:18px;height:6px;border-radius:3px;margin:0 6px 1px 14px;vertical-align:middle}
+.k-you{background:rgba(232,237,244,.55)}.k-us{background:var(--blue)}
+.sky{position:relative;height:150px;border-radius:14px;overflow:hidden}
+.sky .grad{position:absolute;inset:0}
+.sky .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 35% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 48% 22%,#fff9,transparent),radial-gradient(1px 1px at 58% 70%,#fff5,transparent),radial-gradient(1px 1px at 66% 40%,#fff7,transparent),radial-gradient(1px 1px at 42% 80%,#fff5,transparent)}
+.sky .stars{-webkit-mask:var(--nightmask);mask:var(--nightmask)}
+.lane{position:absolute;left:0;right:0;height:8px;border-radius:4px}
+.lane span{position:absolute;top:0;bottom:0;border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.in .lane span{transform:scaleX(1)}
+.lane-you{bottom:40px}.lane-you span{background:rgba(232,237,244,.7)}
+.lane-us{bottom:22px}.lane-us span{background:var(--blue);box-shadow:0 0 14px rgba(61,155,255,.6);transition-delay:.25s}
+.lane-lbl{position:absolute;left:12px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffffffb0}
+svg.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.route path{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(110,231,255,.8));stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease) .6s}
+.in svg.route path{stroke-dashoffset:0}
+.pin{position:absolute;top:28px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(110,231,255,.25),0 0 18px rgba(110,231,255,.9);transform:scale(0);transition:transform .5s var(--ease)}
+.in .pin{transform:scale(1)}
+.now{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed #ffffffc0}
+.now em{position:absolute;top:8px;left:6px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff;background:#00091fa0;padding:2px 6px;border-radius:4px}
+.axis{position:relative;height:22px;margin-top:8px;font-size:11px;color:#7c90b4}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+
+.stops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.stop{position:relative;padding:22px 22px 24px;border-radius:16px;background:rgba(0,9,31,.5);border:1px solid rgba(134,165,207,.16);opacity:.35;transform:translateY(12px);transition:opacity .6s,transform .8s var(--ease),border-color .6s}
+.in .stop{opacity:1;transform:none}
+.stop.lit{border-color:rgba(110,231,255,.55);box-shadow:0 0 0 1px rgba(110,231,255,.15),0 20px 50px -25px rgba(110,231,255,.5)}
+.stop .n{font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.1em}
+.stop .t{font-size:40px;font-weight:600;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.stop .t small{font-size:16px;color:#9fb2d0;font-weight:500;margin-left:4px}
+.stop h3{font-size:18px;font-weight:600;margin-top:6px}
+.stop p{color:#9fb2d0;font-size:14px;line-height:1.55;margin-top:6px}
+.stop .who{position:absolute;top:22px;right:22px;font-size:11px;font-weight:600;color:#7c90b4;text-transform:uppercase;letter-spacing:.06em}
+
+.promises{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid rgba(134,165,207,.18)}
+.promises div{padding:22px 22px 0 0}
+.promises div+div{padding-left:22px;border-left:1px solid rgba(134,165,207,.12)}
+.promises b{display:block;font-size:12px;color:var(--blue);letter-spacing:.1em;font-weight:700}
+.promises h4{font-size:17px;font-weight:600;margin-top:10px}
+.promises p{color:#9fb2d0;font-size:14px;line-height:1.5;margin-top:6px}
+
+@media (max-width:900px){.top{grid-template-columns:1fr}.stops{grid-template-columns:1fr}.promises{grid-template-columns:1fr 1fr}.promises div:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:560px){.wrap{padding:0 18px}section{padding:80px 0}.board{padding:18px}.sky{height:130px}.promises{grid-template-columns:1fr}.promises div+div{border-left:0;padding-left:0}.axis span:nth-child(even){display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Mockup: replaces the "Your day ends. Ours ships." section. Pick a city to see the relay re-time itself.</div>
+<section id="relay">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="kicker">The overnight relay</span>
+        <h2>Your day ends.<br><b>Ours ships.</b></h2>
+      </div>
+      <div>
+        <p class="lead">Send feedback before you log off. Lahore picks it up while you sleep, and the changes are waiting on your staging link when you sit back down.</p>
+        <div class="pick" id="pick"><span>Your city</span></div>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <div class="legend">
+        <span>A working day in <b id="cityName">London</b>, noon to noon</span>
+        <span><i class="k-you"></i>Your hours<i class="k-us"></i>OctanSoft online</span>
+      </div>
+      <div class="sky" id="sky">
+        <div class="grad" id="grad"></div>
+        <div class="stars"></div>
+        <div class="lane lane-you" id="laneYou"></div>
+        <div class="lane lane-us" id="laneUs"></div>
+        <svg class="route" id="route" preserveAspectRatio="none"><path id="path"/></svg>
+        <div id="pins"></div>
+        <div class="now" id="now"><em>NOW</em></div>
+      </div>
+      <div class="axis" id="axis"></div>
+
+      <div class="stops" id="stops"></div>
+    </div>
+
+    <div class="promises">
+      <div><b>01</b><h4>A named project manager</h4><p>One person who knows your build, not a ticket queue.</p></div>
+      <div><b>02</b><h4>Fixed price, in writing</h4><p>Agreed before work starts. It doesn't move after you sign.</p></div>
+      <div><b>03</b><h4>Staging from week one</h4><p>Watch it get built. Nothing is saved up for a big reveal.</p></div>
+      <div><b>04</b><h4>You own the code</h4><p>Repo and hosting in your name from the first commit.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const STUDIO = { tz: "Asia/Karachi", start: 10, end: 23 }; // studio online hours, Lahore time
+const cities = [
+  { name: "London", tz: "Europe/London" },
+  { name: "New York", tz: "America/New_York" },
+  { name: "Dubai", tz: "Asia/Dubai" },
+  { name: "Sydney", tz: "Australia/Sydney" },
+];
+const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+if (!cities.some(c => c.tz === local) && local !== STUDIO.tz) {
+  cities.unshift({ name: local.split("/").pop().replace(/_/g, " "), tz: local });
+}
+const offset = tz => {
+  const d = new Date(), p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(d);
+  let o = +p.find(x => x.type === "hour").value + +p.find(x => x.type === "minute").value / 60 - (d.getUTCHours() + d.getUTCMinutes() / 60);
+  if (o > 14) o -= 24; if (o < -12) o += 24; return o;
+};
+const fmt = h => { h = ((h % 24) + 24) % 24; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); const ap = hh < 12 ? "am" : "pm"; return [`${(hh % 12) || 12}:${String(mm).padStart(2, "0")}`, ap]; };
+
+// Hours on the strip run from 12:00 (x=0) to 12:00 next day (x=1), in the visitor's time.
+const X = h => ((((h - 12) % 24) + 24) % 24) / 24;
+const pct = v => (v * 100).toFixed(3) + "%";
+
+function skyGradient() {
+  // colour by local hour across noon→noon
+  const stops = [[12,"#5b8fd6"],[16,"#3d6fbf"],[18.5,"#e08a5a"],[19.5,"#6b3f9e"],[21,"#14205a"],[24,"#050d2b"],[28,"#050d2b"],[30,"#2a2a6e"],[31,"#d9825b"],[33,"#78a6de"],[36,"#5b8fd6"]];
+  return "linear-gradient(90deg," + stops.map(([h, c]) => `${c} ${((h - 12) / 24 * 100).toFixed(1)}%`).join(",") + ")";
+}
+
+function bands(el, a, b) { // a,b local hours; may wrap across the strip edges
+  el.innerHTML = "";
+  const s = X(a), len = ((b - a) % 24 + 24) % 24 / 24;
+  const parts = s + len <= 1 ? [[s, len]] : [[s, 1 - s], [0, s + len - 1]];
+  parts.forEach(([l, w]) => { const sp = document.createElement("span"); sp.style.left = pct(l); sp.style.width = pct(w); el.appendChild(sp); });
+}
+
+function render(city) {
+  document.getElementById("cityName").textContent = city.name;
+  const diff = offset(STUDIO.tz) - offset(city.tz);        // studio hour = local hour + diff
+  const sStart = STUDIO.start - diff, sEnd = STUDIO.end - diff; // studio hours in local time
+  bands(document.getElementById("laneYou"), 9, 18);
+  bands(document.getElementById("laneUs"), sStart, sEnd);
+
+  // Relay: feedback at 18:00 local. Pick-up = first studio-online moment from then.
+  const send = 18;
+  const online = h => { const t = (((h + diff) % 24) + 24) % 24; return t >= STUDIO.start && t < STUDIO.end; };
+  let pick = send; while (!online(pick) && pick < send + 24) pick += 0.5;
+  let left = 4, done = pick; // four working hours of build
+  while (left > 0) { if (online(done)) left -= 0.5; done += 0.5; }
+  const ready = done;
+
+  const stops = [
+    { n: "01", who: "You", h: send, title: "You send feedback", p: "Notes on the staging link before you log off. Voice note, Loom or a list: all fine." },
+    { n: "02", who: "Lahore", h: pick, title: pick === send ? "Lahore picks it up, right away" : "Lahore picks it up", p: "Your project manager triages it with the developer who built that part." },
+    { n: "03", who: "You", h: ready, title: ready - send > 15 ? "Live on staging" : "Live on staging by morning", p: "A changelog note and an updated staging link are in your inbox." },
+  ];
+  document.getElementById("stops").innerHTML = stops.map(s => { const [t, ap] = fmt(s.h); return `<div class="stop"><span class="n">${s.n}</span><span class="who">${s.who}</span><div class="t">${t}<small>${ap}</small></div><h3>${s.title}</h3><p>${s.p}</p></div>`; }).join("");
+
+  // Pins and route (positions on noon→noon axis; relay never spans more than the strip)
+  const sky = document.getElementById("sky"), W = sky.clientWidth, H = sky.clientHeight;
+  const xs = stops.map(s => Math.min(0.995, ((s.h - 12) / 24)));
+  document.getElementById("pins").innerHTML = xs.map((x, i) => `<span class="pin" style="left:${pct(x)};transition-delay:${0.6 + i * 1.05}s"></span>`).join("");
+  const y = 35, pts = xs.map(x => x * W);
+  let d = `M${pts[0]},${y}`;
+  for (let i = 1; i < pts.length; i++) { const mid = (pts[i - 1] + pts[i]) / 2; d += ` Q${mid},${y - 26} ${pts[i]},${y}`; }
+  const route = document.getElementById("route"), path = document.getElementById("path");
+  route.setAttribute("viewBox", `0 0 ${W} ${H}`); path.setAttribute("d", d);
+  path.style.setProperty("--len", path.getTotalLength());
+
+  // Now marker in local time
+  const nowH = (new Date().getUTCHours() + new Date().getUTCMinutes() / 60 + offset(city.tz) + 24) % 24;
+  document.getElementById("now").style.left = pct(X(nowH));
+
+  // Restart the reveal
+  const b = document.getElementById("board"); b.classList.remove("in"); void b.offsetWidth;
+  if (b.dataset.seen) requestAnimationFrame(() => b.classList.add("in"));
+  setTimeout(() => document.querySelectorAll(".stop").forEach((s, i) => setTimeout(() => s.classList.add("lit"), i * 1050)), 900);
+}
+
+document.getElementById("grad").style.background = skyGradient();
+document.getElementById("sky").style.setProperty("--nightmask", "linear-gradient(90deg,transparent 30%,#000 42%,#000 72%,transparent 82%)");
+document.getElementById("axis").innerHTML = [12, 15, 18, 21, 0, 3, 6, 9, 12].map((h, i) => `<span style="left:${(i / 8 * 100).toFixed(2)}%">${fmt(h).join(" ")}</span>`).join("");
+
+const pick = document.getElementById("pick");
+let current = cities.find(c => c.tz === local) || cities[0];
+cities.forEach(c => { const b = document.createElement("button"); b.textContent = c.name; b.setAttribute("aria-pressed", c === current); b.onclick = () => { pick.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); current = c; render(c); }; pick.appendChild(b); });
+
+new IntersectionObserver(([e], io) => { if (e.isIntersecting) { const b = document.getElementById("board"); b.dataset.seen = 1; b.classList.add("in"); io.disconnect(); } }, { threshold: .35 }).observe(document.getElementById("board"));
+render(current);
+addEventListener("resize", () => render(current));
+</script>
+</body>
+</html>
