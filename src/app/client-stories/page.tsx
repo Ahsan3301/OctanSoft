@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { GoogleReview } from "@/components/GoogleReview";
 import { FilmFacade, Stars } from "@/components/FilmFacade";
 import { Reveal } from "@/components/home/Reveal";
 import { V4Cta, V4Head, V4Hero } from "@/components/v4/work-parts";
@@ -21,15 +21,6 @@ const filmStories = clientStories.filter((s) => s.video);
 const orderedFilms = [featured, ...filmStories.filter((s) => s.slug !== featured.slug)];
 const googleReviews = clientStories.filter((s) => !s.video);
 const serviceName = (slug: string) => services.find((s) => s.slug === slug)?.name ?? slug;
-
-const reviewImages: Record<string, string> = {
-  "joshua-kretzschmar": "/images/reviews/joshua-kretzschmar.webp",
-  lemar: "/images/reviews/lemar.webp",
-  "dj-tee": "/images/reviews/dj-tee.webp",
-  "waleed-amir": "/images/reviews/waleed-amir.webp",
-  "ahmed-asim": "/images/reviews/ahmed-asim.webp",
-  "hamza-javaid": "/images/reviews/hamza-javaid.webp",
-};
 
 const itemList = {
   "@type": "ItemList",
@@ -111,42 +102,11 @@ export default function ClientStoriesPage() {
           <V4Head
             kicker="Google reviews"
             title={<>The words, <b>exactly as written.</b></>}
-            lead="A different source from the stories above: written reviews left on Google, shown in full with their screenshots, including the short ones. Short and true beats long and polished."
+            lead="A different source from the stories above: written reviews left on Google, shown in full, including the short ones. Short and true beats long and polished."
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 gap-6 md:columns-2 lg:columns-3">
             {googleReviews.map((s) => (
-              <article
-                key={s.slug}
-                id={s.slug}
-                className="rv cut flex scroll-mt-28 flex-col bg-white p-6 sm:p-8"
-                style={{ ["--cut" as string]: "26px" }}
-              >
-                <span className="text-blue"><Stars /></span>
-                <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-graphite">“{s.quote}”</blockquote>
-                <div className="mt-6 flex items-center gap-4 pt-5" style={{ borderTop: "1px solid var(--line-l)" }}>
-                  {reviewImages[s.slug] && (
-                    <span className="cut relative block h-14 w-20 shrink-0 overflow-hidden" style={{ ["--cut"as string]: "8px" }}>
-                      <Image
-                        src={reviewImages[s.slug]}
-                        alt={`Google review screenshot from ${s.name}`}
-                        fill
-                        sizes="80px"
-                        className="object-cover object-top"
-                      />
-                    </span>
-                  )}
-                  <div className="min-w-0">
-                    <h3 className="text-lg font-semibold text-graphite" style={{ fontSize: 18 }}>{s.name}</h3>
-                    <p className="text-sm text-body">
-                      {[s.role, s.country].filter(Boolean).join(" · ")}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm text-body">{s.source}</p>
-                <Link href={`/services/${s.service}/`} className="tlink mt-3 self-start">
-                  See {serviceName(s.service)} <span aria-hidden="true">→</span>
-                </Link>
-              </article>
+              <GoogleReview key={s.slug} story={s} />
             ))}
           </div>
         </div>

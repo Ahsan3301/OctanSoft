@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { clientStories } from "@/content/testimonials";
 import { VoiceCard } from "./VoiceCard";
+import { GoogleMark, ReviewAvatar } from "@/components/GoogleReview";
 
 const filmSlugs = ["mondar-chaudhary", "juan-rodriguez", "tyrell"];
 const founderLine: Record<string, string> = {
@@ -32,8 +32,8 @@ export function Voices() {
               <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
               <q>{review.quote}</q>
               <div className="by">
-                <Image src="/images/reviews/ahmed-asim.webp" alt="" width={84} height={84} />
-                <div><b>{review.name}</b>Google review</div>
+                <ReviewAvatar name={review.name} size={42} />
+                <div><b>{review.name}</b><span className="gsrc"><GoogleMark size={14} /> Google review</span></div>
               </div>
             </div>
           )}

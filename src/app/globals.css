@@ -660,3 +660,5 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
 
 /* Reveal can't observe inside content-visibility sections; show those items directly. */
 .cv-auto .rv{opacity:1;transform:none}
+.v4 .review .gsrc { display: inline-flex; align-items: center; gap: 6px; }
+.v4 .review .by { gap: 12px; }
