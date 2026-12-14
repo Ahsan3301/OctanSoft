@@ -12,41 +12,33 @@ export function StoriesWall({ stories }: { stories: ClientStory[] }) {
   }, [stories]);
   const [filter, setFilter] = useState<string>("all");
   const shown = filter === "all" ? stories : stories.filter((s) => s.service === filter);
+  const btn = (on: boolean) =>
+    `rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
+      on ? "bg-primary text-base" : "border border-line-2 text-text hover:border-primary"
+    }`;
 
   return (
     <div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter stories by service">
-        <button
-          type="button"
-          onClick={() => setFilter("all")}
-          aria-pressed={filter === "all"}
-          className={`oct-cut-sm px-4 py-2 text-sm font-semibold ${
-            filter === "all" ? "btn-gold" : "border border-ink-line text-white hover:bg-ink-2"
-          }`}
-        >
+        <button type="button" onClick={() => setFilter("all")} aria-pressed={filter === "all"} className={btn(filter === "all")}>
           All stories ({stories.length})
         </button>
-        {present.map((s) => {
-          const count = stories.filter((x) => x.service === s.slug).length;
-          return (
-            <button
-              key={s.slug}
-              type="button"
-              onClick={() => setFilter(s.slug)}
-              aria-pressed={filter === s.slug}
-              className={`oct-cut-sm px-4 py-2 text-sm font-semibold ${
-                filter === s.slug ? "btn-gold" : "border border-ink-line text-white hover:bg-ink-2"
-              }`}
-            >
-              {s.name} ({count})
-            </button>
-          );
-        })}
+        {present.map((s) => (
+          <button
+            key={s.slug}
+            type="button"
+            onClick={() => setFilter(s.slug)}
+            aria-pressed={filter === s.slug}
+            className={btn(filter === s.slug)}
+          >
+            {s.name} ({stories.filter((x) => x.service === s.slug).length})
+          </button>
+        ))}
       </div>
-      <p className="mt-4 font-mono text-sm text-white/55" aria-live="polite">
+      <p className="mt-4 text-sm text-muted" aria-live="polite">
         Showing {shown.length} of {stories.length} stories
       </p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((s) => (
           <div key={s.slug} id={s.slug}>
             <FilmFacade story={s} />

@@ -1,4 +1,5 @@
-import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import Image from "next/image";
+import { CtaBand, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
@@ -9,6 +10,9 @@ export const metadata = pageMetadata({
     "Work at OctanSoft, a Lahore software and design studio shipping for clients in the US, UK, Europe and the Gulf. Current openings and how to apply speculatively.",
   path: "/careers/",
 });
+
+const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
+const applyHref = `mailto:${site.email}?subject=${encodeURIComponent("Speculative application — OctanSoft")}`;
 
 const lookFor = [
   {
@@ -29,6 +33,14 @@ const lookFor = [
   },
 ];
 
+const howWeWork = [
+  "Design and development in one team, one room in Lahore",
+  "Weekly client demos: you present your own work",
+  "Fixed-price scopes, so projects end instead of drifting",
+  "Staging links and written changelogs as daily habits",
+  "Client hours across Europe, the Gulf and US mornings",
+];
+
 export default function CareersPage() {
   return (
     <>
@@ -44,83 +56,97 @@ export default function CareersPage() {
         }}
       />
 
-      <PageHero
-        index="careers"
-        title="Build work clients actually use."
-        lead="We are a small Lahore studio shipping websites, web apps and SaaS for clients in the US, UK, Europe and the Gulf. Design and build sit in one team, and clients talk to the people doing the work."
-      />
-
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <div className="reveal oct-cut-sm border border-line bg-panel/60 p-7 sm:p-9">
-          <p className="kicker text-cream">open roles</p>
-          <h2 className="font-display mt-3 text-h2 font-bold">No open roles listed right now.</h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-slate">
-            We hire when client work demands it, not to fill a page. Rather
-            than invent openings, here is the honest route in: send a
-            speculative application and we will keep it on file for the next
-            hire. Strong portfolios get read even without a listing.
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-line bg-base">
+        <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-32 sm:px-10 sm:pb-24 sm:pt-40">
+          <p className="rise text-sm font-semibold text-primary">Careers</p>
+          <h1 className="font-display rise rise-1 mt-4 max-w-5xl text-h1 text-text">
+            Build work clients{" "}
+            <span className="underline decoration-cyan decoration-[0.07em] underline-offset-[0.14em]">
+              actually use.
+            </span>
+          </h1>
+          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-muted">
+            We are a small Lahore studio shipping websites, web apps and SaaS for clients in the US,
+            UK, Europe and the Gulf. Design and build sit in one team, and clients talk to the
+            people doing the work.
           </p>
-          <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent("Speculative application — OctanSoft")}`}
-            className="oct-cut-sm mt-6 inline-block btn-gold px-6 py-3.5"
-          >
-            Apply speculatively
-          </a>
-          <p className="mt-4 text-sm leading-relaxed text-slate">
-            Include links to live work, your role, and two sentences on the
-            hardest problem you have shipped a fix for. CVs without work links
-            rarely survive the first read.
-          </p>
+          <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
+            <a href={applyHref} className="btn-primary rounded-lg px-7 py-4 text-base">
+              Apply speculatively
+            </a>
+          </div>
         </div>
+      </section>
 
-        <div className="mt-20">
+      {/* OPEN ROLES */}
+      <section className="bg-base">
+        <div className={sectionPad}>
+          <div className="reveal rounded-2xl border border-line-2 bg-panel p-7 sm:p-12">
+            <p className="text-sm font-semibold text-primary">Open roles</p>
+            <h2 className="font-display mt-3 max-w-3xl text-h2 text-text">No open roles listed right now.</h2>
+            <p className="mt-5 max-w-3xl text-lead leading-relaxed text-muted">
+              We hire when client work demands it, not to fill a page. Rather than invent openings,
+              here is the honest route in: send a speculative application and we will keep it on
+              file for the next hire. Strong portfolios get read even without a listing.
+            </p>
+            <a href={applyHref} className="btn-primary mt-8 inline-block rounded-lg px-6 py-3.5 text-base">
+              Apply speculatively
+            </a>
+            <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
+              Include links to live work, your role, and two sentences on the hardest problem you
+              have shipped a fix for. CVs without work links rarely survive the first read.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE LOOK FOR */}
+      <section className="border-t border-line bg-base-2">
+        <div className={sectionPad}>
           <SectionHead
-            index="what we look for"
-            title="The bar, stated plainly"
+            index="What we look for"
+            title="The bar, stated plainly."
             lead="Four things matter more than years of experience. If these sound like you, apply even without a listing."
           />
-          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2">
-            {lookFor.map((x) => (
-              <article key={x.title} className="reveal border-t-2 border-ink pt-5">
-                <h3 className="font-display text-h3 font-bold">{x.title}</h3>
-                <p className="mt-2.5 max-w-xl leading-relaxed text-slate">{x.body}</p>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+            {lookFor.map((x, i) => (
+              <article key={x.title} className="reveal bg-base-2 p-6 sm:p-9">
+                <span className="font-display text-3xl text-cyan">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display mt-4 text-h3 text-text">{x.title}</h3>
+                <p className="mt-3 max-w-xl leading-relaxed text-muted">{x.body}</p>
               </article>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <div className="reveal">
-            <SectionHead stack index="how we work" title="Small team, direct lines" />
-            <ul className="mt-6 space-y-3">
-              {[
-                "Design and development in one team, one room in Lahore",
-                "Weekly client demos: you present your own work",
-                "Fixed-price scopes, so projects end instead of drifting",
-                "Staging links and written changelogs as daily habits",
-                "Client hours across Europe, the Gulf and US mornings",
-              ].map((x) => (
-                <li key={x} className="flex gap-2.5 leading-relaxed text-slate">
-                  <span className="text-cream" aria-hidden="true">—</span>
-                  <span>{x}</span>
+      {/* HOW WE WORK + THE WORK */}
+      <section className="border-t border-line bg-base">
+        <div className={`${sectionPad} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
+          <div>
+            <SectionHead index="How we work" title="Small team, direct lines." />
+            <ul className="reveal mt-8 space-y-3">
+              {howWeWork.map((x) => (
+                <li key={x} className="flex gap-3 leading-snug text-text">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
+                  {x}
                 </li>
               ))}
             </ul>
           </div>
           <div className="reveal">
-            <SectionHead index="the work" title="What you would build" />
-            <p className="mt-4 leading-relaxed text-slate">
-              Marketing sites that have to convert, dashboards people open
-              daily, SaaS MVPs racing a launch date, and white-label builds
-              for agencies abroad. Live examples sit on our work page, from a
-              Texas repair shop to an expedition platform. If shipping that
-              kind of range sounds good, we should talk when the next seat
-              opens.
+            <h2 className="font-display text-h2 text-text">What you would build.</h2>
+            <p className="mt-5 leading-relaxed text-muted">
+              Marketing sites that have to convert, dashboards people open daily, SaaS MVPs racing a
+              launch date, and white-label builds for agencies abroad. Live examples sit on our work
+              page, from a Texas repair shop to an expedition platform. If shipping that kind of
+              range sounds good, we should talk when the next seat opens.
             </p>
-            <p className="mt-4 leading-relaxed text-slate">
-              Freelancers and agencies: we occasionally bring in specialists
-              for overflow. The same application route works. Say clearly that
-              you are applying as a contractor.
+            <p className="mt-4 leading-relaxed text-muted">
+              Freelancers and agencies: we occasionally bring in specialists for overflow. The same
+              application route works. Say clearly that you are applying as a contractor.
             </p>
           </div>
         </div>

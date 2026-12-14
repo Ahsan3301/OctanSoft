@@ -11,11 +11,26 @@ export const metadata = pageMetadata({
   path: "/privacy/",
 });
 
-function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display mt-10 text-h3 font-bold">{children}</h2>;
+const toc = [
+  ["who-we-are", "Who we are"],
+  ["what-we-collect", "What we collect"],
+  ["analytics-and-cookies", "Analytics and cookies"],
+  ["what-we-never-do", "What we never do"],
+  ["processors-we-use", "Processors we use"],
+  ["retention", "Retention"],
+  ["your-rights", "Your rights"],
+  ["changes", "Changes"],
+] as const;
+
+function H2({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="font-display mt-12 scroll-mt-28 border-t border-line pt-8 text-h3 text-text first:mt-0 first:border-0 first:pt-0">
+      {children}
+    </h2>
+  );
 }
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 leading-relaxed text-slate">{children}</p>;
+  return <p className="mt-4 text-[1.0625rem] leading-[1.75] text-muted">{children}</p>;
 }
 
 export default function PrivacyPage() {
@@ -37,37 +52,52 @@ export default function PrivacyPage() {
         title="Your data, handled plainly."
         lead="This site exists to win work, not to harvest data. Below is exactly what we collect, why, and what we never do with it."
       />
-      <article className="mx-auto max-w-3xl px-5 py-16 sm:px-10">
-        <p className="font-mono text-sm text-slate">Last updated: 12 December 2026</p>
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <nav aria-label="On this page">
+            <p className="text-sm font-semibold text-text">On this page</p>
+            <ol className="mt-3 flex flex-col border-l border-line">
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted hover:border-primary hover:text-text">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      <article className="max-w-[68ch]">
+        <p className="text-sm text-dim">Last updated: 12 December 2026</p>
 
-        <H2>Who we are</H2>
+        <H2 id="who-we-are">Who we are</H2>
         <P>
           OctanSoft is a software and design studio based in {site.address}.
           For privacy questions, write to{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>.
+          <a href={`mailto:${site.email}`} className="font-medium text-primary underline underline-offset-4 hover:text-cyan">{site.email}</a>.
         </P>
 
-        <H2>What we collect</H2>
+        <H2 id="what-we-collect">What we collect</H2>
         <P>
-          <strong className="text-cream">Contact form.</strong> When you use the
+          <strong className="text-text">Contact form.</strong> When you use the
           contact form we receive your name, email address, company (if you
           provide it), project type, budget range and message. We use this only
           to reply to your enquiry and, if we work together, to run the project.
         </P>
         <P>
-          <strong className="text-cream">Email and WhatsApp.</strong> Messages you
+          <strong className="text-text">Email and WhatsApp.</strong> Messages you
           send us directly are stored in our mailbox and chat history so we can
           answer and keep a record of agreed work.
         </P>
         <P>
-          <strong className="text-cream">Technical logs.</strong> Our hosting
+          <strong className="text-text">Technical logs.</strong> Our hosting
           provider (Cloudflare) records standard request logs such as IP
           address, browser type and pages requested, for security and
           reliability. Form submissions may record the country of the request
           for spam control.
         </P>
 
-        <H2>Analytics and cookies</H2>
+        <H2 id="analytics-and-cookies">Analytics and cookies</H2>
         <P>
           We use privacy-respecting, aggregate analytics to understand which
           pages are visited. We do not use advertising trackers, and we do not
@@ -77,14 +107,14 @@ export default function PrivacyPage() {
           working.
         </P>
 
-        <H2>What we never do</H2>
+        <H2 id="what-we-never-do">What we never do</H2>
         <P>
           We do not sell personal data. We do not rent mailing lists. We do not
           add contact-form enquiries to a newsletter without your separate
           consent. Client work under NDA is never published without permission.
         </P>
 
-        <H2>Processors we use</H2>
+        <H2 id="processors-we-use">Processors we use</H2>
         <P>
           Cloudflare (hosting and security), and an email delivery provider for
           contact-form notifications. Each processes data only to provide its
@@ -92,7 +122,7 @@ export default function PrivacyPage() {
           with the client in writing.
         </P>
 
-        <H2>Retention</H2>
+        <H2 id="retention">Retention</H2>
         <P>
           Enquiries that do not become projects are kept for up to 12 months so
           we can answer follow-ups, then deleted. Project records are kept for
@@ -100,31 +130,32 @@ export default function PrivacyPage() {
           You can ask for earlier deletion at any time.
         </P>
 
-        <H2>Your rights</H2>
+        <H2 id="your-rights">Your rights</H2>
         <P>
           You may ask what personal data we hold about you, ask for corrections,
           and ask for deletion. Write to{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>{" "}
+          <a href={`mailto:${site.email}`} className="font-medium text-primary underline underline-offset-4 hover:text-cyan">{site.email}</a>{" "}
           and we will respond within 30 days. If you are in the UK or EU and
           believe we have mishandled your data, you may complain to your local
           data protection authority, though we would appreciate the chance to
           fix it first.
         </P>
 
-        <H2>Changes</H2>
+        <H2 id="changes">Changes</H2>
         <P>
           If this policy changes, the date at the top changes with it.
           Significant changes affecting enquiry data will be noted on this page.
         </P>
 
-        <p className="mt-12 border-t border-line pt-6 leading-relaxed text-slate">
+        <p className="mt-12 border-t border-line pt-6 leading-relaxed text-muted">
           Questions about this policy?{" "}
-          <Link href="/contact/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <Link href="/contact/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
             Contact us
           </Link>
           .
         </p>
       </article>
+      </div>
     </>
   );
 }

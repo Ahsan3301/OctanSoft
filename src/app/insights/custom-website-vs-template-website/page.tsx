@@ -40,10 +40,10 @@ const rows: [string, string, string][] = [
 ];
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display mt-12 text-h2 font-bold">{children}</h2>;
+  return <h2 className="font-display mt-14 text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight text-text">{children}</h2>;
 }
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 leading-relaxed text-slate">{children}</p>;
+  return <p className="mt-5 text-[1.0625rem] leading-[1.8] text-muted sm:text-[1.125rem]">{children}</p>;
 }
 
 export default function ArticlePage() {
@@ -78,25 +78,33 @@ export default function ArticlePage() {
         }}
       />
 
-      <section className="bg-ink text-white">
-        <div className="mx-auto max-w-[1440px] px-5 pb-14 pt-36 sm:px-10 sm:pt-40">
-          <div className="rise max-w-4xl">
-            <p><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">insights — website decisions</span></p>
-            <h1 className="font-display mt-4 text-h1 font-bold">
+      <header className="border-b border-line bg-base">
+        <div className="mx-auto max-w-[1440px] px-5 pb-14 pt-32 sm:px-10 sm:pt-40">
+          <div className="rise mx-auto max-w-[68ch]">
+            <nav aria-label="Breadcrumb" className="text-sm">
+              <Link href="/insights/" className="font-semibold text-primary hover:text-cyan">
+                &larr; Insights
+              </Link>
+            </nav>
+            <h1 className="font-display mt-6 text-h1 text-text">
               Custom website vs template website: which is better for your business?
             </h1>
-            <p className="mt-5 max-w-2xl text-lead leading-relaxed text-white/75">
+            <p className="mt-6 text-lead leading-relaxed text-muted">
               Both can be the right answer. The mistake is choosing by upfront
               price alone. Here is the comparison that actually decides it.
             </p>
-            <p className="mt-6 font-mono text-sm text-white/55">
-              OctanSoft studio · 12 December 2026 · 6 min read
-            </p>
+            <div className="mt-8 flex items-center gap-3 border-t border-line pt-6">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-panel text-sm font-bold text-text">HT</span>
+              <p className="text-sm leading-snug text-muted">
+                <span className="block font-semibold text-text">Huzaifah Tajamul, Founder</span>
+                OctanSoft studio · <time dateTime="2026-12-12">12 December 2026</time> · 6 min read
+              </p>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      <article className="mx-auto max-w-3xl px-5 py-16 sm:px-10">
+      <article className="mx-auto max-w-[68ch] px-5 py-14 sm:px-10 sm:py-20">
         <P>
           Every business owner hits this fork. A template promises a website
           this weekend for the price of a nice dinner. A custom build asks for
@@ -116,6 +124,11 @@ export default function ArticlePage() {
           earns money, the custom build pays for itself. If it does not yet,
           prove the offer cheaply first.
         </P>
+
+        <blockquote className="mt-10 border-l-2 border-primary pl-6 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] leading-snug text-text">
+          Decide by revenue role, not by taste. If the site is a brochure,
+          template it. If it is a salesperson, build it custom.
+        </blockquote>
 
         <H2>Design flexibility</H2>
         <P>
@@ -179,21 +192,21 @@ export default function ArticlePage() {
         </P>
 
         <H2>Side by side</H2>
-        <div className="reveal mt-6 overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-left">
+        <div className="reveal mt-6 overflow-x-auto rounded-xl border border-line bg-base-2">
+          <table className="w-full min-w-[600px] border-collapse text-left text-[15px]">
             <thead>
-              <tr className="border-b-2 border-ink">
-                <th scope="col" className="py-3 pr-4 font-mono text-sm font-medium text-slate">Factor</th>
-                <th scope="col" className="py-3 pr-4 font-display text-lg font-bold">Custom</th>
-                <th scope="col" className="py-3 font-medium text-slate">Template</th>
+              <tr className="border-b border-line-2 bg-panel">
+                <th scope="col" className="px-4 py-3 font-semibold text-text">Factor</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-cyan">Custom</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-text">Template</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r[0]} className="border-b border-line">
-                  <th scope="row" className="py-3.5 pr-4 font-medium">{r[0]}</th>
-                  <td className="py-3.5 pr-4 text-slate">{r[1]}</td>
-                  <td className="py-3.5 text-slate">{r[2]}</td>
+                <tr key={r[0]} className="border-b border-line last:border-0">
+                  <th scope="row" className="px-4 py-3.5 align-top font-semibold text-text">{r[0]}</th>
+                  <td className="px-4 py-3.5 align-top text-text">{r[1]}</td>
+                  <td className="px-4 py-3.5 align-top text-muted">{r[2]}</td>
                 </tr>
               ))}
             </tbody>
@@ -234,23 +247,23 @@ export default function ArticlePage() {
         </P>
 
         <div className="mt-14">
-          <h2 className="font-display text-h2 font-bold">Common questions</h2>
+          <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight text-text">Common questions</h2>
           <div className="mt-6">
             <FaqList faqs={articleFaqs} />
           </div>
         </div>
 
-        <p className="mt-12 border-t border-line pt-6 leading-relaxed text-slate">
+        <p className="mt-12 border-t border-line pt-6 leading-relaxed text-muted">
           Related:{" "}
-          <Link href="/services/website-development/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <Link href="/services/website-development/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
             website development
           </Link>
           ,{" "}
-          <Link href="/pricing/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <Link href="/pricing/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
             pricing
           </Link>{" "}
           and{" "}
-          <Link href="/work/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <Link href="/work/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
             live client work
           </Link>
           .

@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CtaBand, PageHero, SectionHead, WordmarkMarquee } from "@/components/ui";
+import { CtaBand, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import { clientWordmarks, industries } from "@/content/work";
+import { industries } from "@/content/work";
+import { clientStories } from "@/content/testimonials";
 import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
@@ -12,6 +13,11 @@ export const metadata = pageMetadata({
     "OctanSoft is a Lahore software and design studio shipping websites, web apps and SaaS for clients in the US, UK, Europe and the Gulf. Fixed prices, weekly demos, honest answers.",
   path: "/about/",
 });
+
+const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
+const link = "font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline";
+
+const googleReviews = clientStories.filter((s) => !s.video);
 
 const principles = [
   {
@@ -32,6 +38,13 @@ const principles = [
   },
 ];
 
+const facts = [
+  { value: "Live", label: "Client sites, open to inspection" },
+  { value: String(googleReviews.length), label: "Five-star Google reviews" },
+  { value: "24h", label: "Reply promise" },
+  { value: "30 days", label: "Fix window after launch" },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -47,168 +60,156 @@ export default function AboutPage() {
         }}
       />
 
-      <PageHero
-        index="about octansoft"
-        title="Built in Lahore. Shipping everywhere."
-        lead="We are a software and design studio that builds websites, custom web apps and SaaS products for clients who cannot afford a silent developer or a site that loads after the sale is lost."
-      >
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <figure className="reveal lg:col-span-7">
-            <span className="oct-cut aurora-dark relative flex aspect-[16/10] flex-col justify-between overflow-hidden border border-ink-line p-7 sm:p-9">
-              <span className="aurora-beam-dark" aria-hidden="true" />
-              <span className="relative flex items-start justify-between">
-                <Image
-                  src="/images/brand/logo-mark-transparent.webp"
-                  alt="The OctanSoft octagon mark"
-                  width={288}
-                  height={176}
-                  className="w-36 sm:w-44"
-                  priority
-                />
-                <span className="data-mono text-cream/60">EST. LAHORE, PK</span>
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-line bg-base">
+        <Image src="/images/bg/hero.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-[1440px] items-end gap-12 px-5 pb-16 pt-32 sm:px-10 sm:pt-40 lg:grid-cols-[1.2fr_1fr] lg:pb-24">
+          <div className="min-w-0">
+            <p className="rise text-sm font-semibold text-primary">About OctanSoft</p>
+            <h1 className="font-display rise rise-1 mt-4 text-h1 text-text">
+              A small Lahore studio that{" "}
+              <span className="underline decoration-cyan decoration-[0.07em] underline-offset-[0.14em]">
+                answers the phone.
               </span>
-              <span className="relative mx-auto max-w-md text-center">
-                <span className="font-serif text-xl italic leading-relaxed text-cream/80 sm:text-2xl">
-                  Eight sides. Engineered, nothing decorative.
-                </span>
-                <span className="data-mono mt-3 block text-cream/50">
-                  THE MARK IS THE METHOD
-                </span>
-              </span>
-              <span className="relative grid grid-cols-3 gap-4 border-t border-ink-line pt-5">
-                {[
-                  ["BASE", "Lahore, Pakistan"],
-                  ["MARKETS", "US · UK · EU · Gulf"],
-                  ["FOCUS", "Websites · Apps · SaaS"],
-                ].map(([k, v]) => (
-                  <span key={k}>
-                    <span className="data-mono block text-cream/55">{k}</span>
-                    <span className="mt-1.5 block text-[15px] font-medium text-cream">{v}</span>
-                  </span>
-                ))}
-              </span>
-            </span>
-            <figcaption className="mt-3 font-mono text-xs text-slate">
-              the mark is the method — eight sides, engineered, nothing decorative
-            </figcaption>
-          </figure>
-          <div className="lg:col-span-5">
-            <div className="reveal space-y-5 leading-relaxed text-slate">
-              <p>
-                Pakistan time overlaps a full working day with Europe and the
-                Gulf, and the morning with the US east coast. That overlap is
-                the unglamorous reason projects stay on track: questions get
-                answered the same day, demos happen in your hours, and nobody
-                waits overnight for a reply.
-              </p>
-              <p>
-                Every engagement runs the same way. One named project manager.
-                A staging link from the first build week. A weekly demo with a
-                written changelog. A fixed price agreed before the build, and
-                a 30-day fix window after launch.
-              </p>
-              <p>
-                Our clients include a Texas repair shop, a Florida pool
-                builder, an industrial case manufacturer, an expedition
-                platform and a German digital agency that hires us as its
-                build team. The work is live, and you can open the sites
-                from our work page.
-              </p>
-            </div>
-            <div className="reveal mt-7 grid grid-cols-3 gap-4 border-t border-lavender-mid pt-6">
-              <div>
-                <p className="font-display text-3xl font-bold text-coal">Live</p>
-                <p className="mt-1 text-sm text-slate">client sites, open to inspection</p>
-              </div>
-              <div>
-                <p className="font-display text-3xl font-bold text-coal">6</p>
-                <p className="mt-1 text-sm text-slate">five-star Google reviews</p>
-              </div>
-              <div>
-                <p className="font-display text-3xl font-bold text-coal">24h</p>
-                <p className="mt-1 text-sm text-slate">reply promise</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-14 border-t border-lavender-mid pt-8">
-          <p className="kicker text-slate">live client work includes</p>
-          <div className="mt-5">
-            <WordmarkMarquee items={clientWordmarks} />
-          </div>
-        </div>
-      </PageHero>
-
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <SectionHead
-          index="how we work"
-          title="Four principles, kept boring on purpose"
-          lead="Premium work is mostly discipline repeated. These four rules decide how every project runs, including the ones where they cost us a sale."
-        />
-        <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2">
-          {principles.map((p) => (
-            <article key={p.title} className="reveal border-t-2 border-ink pt-5">
-              <h3 className="font-display text-h3 font-bold">{p.title}</h3>
-              <p className="mt-2.5 max-w-xl leading-relaxed text-slate">{p.body}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="reveal mt-16 grid grid-cols-1 gap-8 border border-line bg-panel/60 p-6 sm:p-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h3 className="font-display text-h3 font-bold">Who you will actually talk to</h3>
-            <p className="mt-3 leading-relaxed text-slate">
-              One named project manager runs your build and answers you
-              directly. Developers and designers join the weekly demo, so the
-              people building your site hear your feedback first-hand. Our
-              clients name team members in their reviews. DJ Tee, who hired
-              us to build a platform, put it this way:
+            </h1>
+            <p className="rise rise-2 mt-6 max-w-xl text-lead leading-relaxed text-muted">
+              We build websites, custom web apps and SaaS for clients in the US, UK, Europe and the
+              Gulf. You talk to the people doing the work, and the price is fixed before we start.
             </p>
-          </div>
-          <div className="lg:col-span-7">
-            <blockquote className="client-voice text-xl leading-relaxed text-cream">
-              “From the start, both Fuad and Huzaifah have been professional,
-              responsive, and committed to bringing my vision to life.”
-            </blockquote>
-            <p className="mt-3 text-sm text-slate">
-              DJ Tee — Google review (5-star). Read all six reviews on the{" "}
-              <Link href="/client-stories/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
-                client stories page
+            <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
+              <Link href="/contact/" className="btn-primary rounded-lg px-7 py-4 text-base">
+                Book a call
               </Link>
-              .
-            </p>
-            <ul className="mt-6 grid gap-2 font-mono text-sm text-slate sm:grid-cols-2">
-              {site.guarantees.map((g) => (
-                <li key={g}>— {g}</li>
-              ))}
-            </ul>
+              <Link href="/work/" className="btn-secondary rounded-lg px-7 py-4 text-base">
+                See the work
+              </Link>
+            </div>
+          </div>
+          <div className="rise rise-2 overflow-hidden rounded-2xl border border-line">
+            <Image
+              src="/images/brand/team-office.webp"
+              alt="The OctanSoft studio in Lahore"
+              width={1400}
+              height={583}
+              priority
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className="aspect-[16/10] w-full object-cover"
+            />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-line">
-        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
+      {/* STORY + FACTS */}
+      <section className="bg-base">
+        <div className={`${sectionPad} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20`}>
           <SectionHead
-            index="sectors"
-            title="Industries we have actually shipped in"
-            lead="Not a list of everything. These are the sectors with live OctanSoft builds behind them."
+            index="How we run"
+            title="Same routine on every project."
+            lead="Pakistan time overlaps a full working day with Europe and the Gulf, and the morning with the US east coast. Questions get answered the same day."
           />
-          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-            {industries.map((i) => (
-              <article key={i.name} className="reveal border-t border-line pt-5">
-                <h3 className="font-display text-xl font-bold">{i.name}</h3>
-                <p className="mt-2 leading-relaxed text-slate">{i.detail}</p>
+          <div className="reveal space-y-5 text-lead leading-relaxed text-muted">
+            <p>
+              Every engagement runs the same way. One named project manager. A staging link from the
+              first build week. A weekly demo with a written changelog. A fixed price agreed before
+              the build, and a 30-day fix window after launch.
+            </p>
+            <p>
+              Our clients include a Texas repair shop, a Florida pool builder, an industrial case
+              manufacturer, an expedition platform and a German digital agency that hires us as its
+              build team. The work is live, and you can open the sites from our{" "}
+              <Link href="/work/" className={link}>work page</Link>.
+            </p>
+          </div>
+        </div>
+        <div className="mx-auto max-w-[1440px] px-5 pb-20 sm:px-10 sm:pb-28">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
+            {facts.map((f) => (
+              <div key={f.label} className="flex flex-col bg-base-2 p-6 sm:p-8">
+                <dt className="order-2 mt-3 text-sm leading-snug text-muted">{f.label}</dt>
+                <dd className="font-display order-1 text-[clamp(2rem,3.6vw,3.2rem)] text-cyan">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* PRINCIPLES */}
+      <section className="border-t border-line bg-base-2">
+        <div className={sectionPad}>
+          <SectionHead
+            index="Principles"
+            title="Four rules, kept boring on purpose."
+            lead="These decide how every project runs, including the ones where they cost us a sale."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {principles.map((p, i) => (
+              <article key={p.title} className="reveal rounded-2xl border border-line bg-base p-7 sm:p-9">
+                <span className="font-display text-3xl text-cyan">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display mt-4 text-h3 text-text">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
               </article>
             ))}
           </div>
-          <p className="reveal mt-12 max-w-3xl leading-relaxed text-slate">
-            Based in {site.address}. Working hours overlap Europe, the Gulf
-            and US mornings. Reach us at{" "}
-            <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+        </div>
+      </section>
+
+      {/* PEOPLE + QUOTE */}
+      <section className="border-t border-line bg-base">
+        <div className={`${sectionPad} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20`}>
+          <div className="reveal">
+            <h2 className="font-display text-h2 text-text">Who you will actually talk to.</h2>
+            <p className="mt-5 max-w-xl text-lead leading-relaxed text-muted">
+              One named project manager runs your build and answers you directly. Developers and
+              designers join the weekly demo, so the people building your site hear your feedback
+              first-hand.
+            </p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {site.guarantees.map((g) => (
+                <li key={g} className="flex gap-3 leading-snug text-text">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
+                  {g}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figure className="reveal m-0 rounded-2xl border border-line-2 bg-panel p-7 sm:p-10">
+            <blockquote className="font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25] tracking-[-0.02em] text-text">
+              “From the start, both Fuad and Huzaifah have been professional, responsive, and
+              committed to bringing my vision to life.”
+            </blockquote>
+            <figcaption className="mt-6 text-muted">
+              <span className="font-semibold text-text">DJ Tee</span>, Google review (5-star)
+            </figcaption>
+            <Link href="/client-stories/" className={`${link} mt-5 inline-block py-2`}>
+              Read all {googleReviews.length} reviews <span aria-hidden="true">→</span>
+            </Link>
+          </figure>
+        </div>
+      </section>
+
+      {/* SECTORS */}
+      <section className="border-t border-line bg-base-2">
+        <div className={sectionPad}>
+          <SectionHead
+            index="Sectors"
+            title="Industries we have actually shipped in."
+            lead="Not a list of everything. These are the sectors with live OctanSoft builds behind them."
+          />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+            {industries.map((i) => (
+              <article key={i.name} className="reveal bg-base-2 p-6 sm:p-8">
+                <h3 className="font-display text-xl text-text">{i.name}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{i.detail}</p>
+              </article>
+            ))}
+          </div>
+          <p className="reveal mt-10 max-w-3xl leading-relaxed text-muted">
+            Based in {site.address}. Reach us at{" "}
+            <a href={`mailto:${site.email}`} className={`${link} inline-block py-2`}>
               {site.email}
             </a>{" "}
             or see the{" "}
-            <Link href="/work/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+            <Link href="/work/" className={`${link} inline-block py-2`}>
               live work
             </Link>{" "}
             before you write.

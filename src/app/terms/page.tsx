@@ -11,11 +11,27 @@ export const metadata = pageMetadata({
   path: "/terms/",
 });
 
-function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display mt-10 text-h3 font-bold">{children}</h2>;
+const toc = [
+  ["using-this-site", "Using this site"],
+  ["content-and-intellectual-property", "Content and intellectual property"],
+  ["enquiries-and-quotes", "Enquiries and quotes"],
+  ["project-engagements", "Project engagements"],
+  ["accuracy", "Accuracy"],
+  ["liability", "Liability"],
+  ["links", "Links"],
+  ["governing-law", "Governing law"],
+  ["contact", "Contact"],
+] as const;
+
+function H2({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="font-display mt-12 scroll-mt-28 border-t border-line pt-8 text-h3 text-text first:mt-0 first:border-0 first:pt-0">
+      {children}
+    </h2>
+  );
 }
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 leading-relaxed text-slate">{children}</p>;
+  return <p className="mt-4 text-[1.0625rem] leading-[1.75] text-muted">{children}</p>;
 }
 
 export default function TermsPage() {
@@ -37,10 +53,25 @@ export default function TermsPage() {
         title="The rules for this website."
         lead="Plain terms for browsing this site and starting a conversation with us. Project work itself is governed by the written scope we agree with each client."
       />
-      <article className="mx-auto max-w-3xl px-5 py-16 sm:px-10">
-        <p className="font-mono text-sm text-slate">Last updated: 12 December 2026</p>
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <nav aria-label="On this page">
+            <p className="text-sm font-semibold text-text">On this page</p>
+            <ol className="mt-3 flex flex-col border-l border-line">
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted hover:border-primary hover:text-text">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      <article className="max-w-[68ch]">
+        <p className="text-sm text-dim">Last updated: 12 December 2026</p>
 
-        <H2>Using this site</H2>
+        <H2 id="using-this-site">Using this site</H2>
         <P>
           You may browse this website, read our guides and contact us about
           work. You may not scrape the site at abusive volume, attempt to break
@@ -48,7 +79,7 @@ export default function TermsPage() {
           yourself as OctanSoft. We may restrict access for misuse.
         </P>
 
-        <H2>Content and intellectual property</H2>
+        <H2 id="content-and-intellectual-property">Content and intellectual property</H2>
         <P>
           The text, design and code of this website belong to OctanSoft unless
           stated otherwise. Client names, logos, screenshots and reviews appear
@@ -58,7 +89,7 @@ export default function TermsPage() {
           requires written permission.
         </P>
 
-        <H2>Enquiries and quotes</H2>
+        <H2 id="enquiries-and-quotes">Enquiries and quotes</H2>
         <P>
           Prices on this site are starting points. A binding price exists only
           in a written scope signed or accepted by both sides. Submitting the
@@ -66,7 +97,7 @@ export default function TermsPage() {
           Scoping calls are free and carry no obligation to proceed.
         </P>
 
-        <H2>Project engagements</H2>
+        <H2 id="project-engagements">Project engagements</H2>
         <P>
           Paid work runs under a written scope covering deliverables, timeline,
           price, payment milestones and ownership. Unless a scope says
@@ -77,7 +108,7 @@ export default function TermsPage() {
           scope wins.
         </P>
 
-        <H2>Accuracy</H2>
+        <H2 id="accuracy">Accuracy</H2>
         <P>
           We work to keep this site accurate, and client results are described
           only where they can be verified. Even so, content is provided for
@@ -85,7 +116,7 @@ export default function TermsPage() {
           your written scope, not from a web page.
         </P>
 
-        <H2>Liability</H2>
+        <H2 id="liability">Liability</H2>
         <P>
           To the extent the law allows, OctanSoft is not liable for losses
           arising from reliance on this website&rsquo;s general content, or from
@@ -96,14 +127,14 @@ export default function TermsPage() {
           scope.
         </P>
 
-        <H2>Links</H2>
+        <H2 id="links">Links</H2>
         <P>
           This site links to live client websites and social profiles. Those
           sites have their own terms and privacy policies. A link is a
           reference, not an endorsement of everything on the destination.
         </P>
 
-        <H2>Governing law</H2>
+        <H2 id="governing-law">Governing law</H2>
         <P>
           These terms are governed by the laws of Pakistan. Project scopes may
           specify a different governing law by agreement. Disputes will first
@@ -111,17 +142,18 @@ export default function TermsPage() {
           than argue about it.
         </P>
 
-        <H2>Contact</H2>
+        <H2 id="contact">Contact</H2>
         <P>
           Questions about these terms:{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>{" "}
+          <a href={`mailto:${site.email}`} className="font-medium text-primary underline underline-offset-4 hover:text-cyan">{site.email}</a>{" "}
           or the{" "}
-          <Link href="/contact/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <Link href="/contact/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
             contact page
           </Link>
           .
         </P>
       </article>
+      </div>
     </>
   );
 }

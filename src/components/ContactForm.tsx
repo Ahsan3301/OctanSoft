@@ -20,8 +20,8 @@ const budgets = [
 ];
 
 const inputClass =
-  "w-full border border-line bg-panel px-4 py-3 text-cream placeholder:text-slate/70 focus:border-primary";
-const labelClass = "block text-sm font-semibold text-cream";
+  "w-full rounded-lg border border-line-2 bg-base px-4 py-3 text-text placeholder:text-dim focus:border-primary";
+const labelClass = "block text-sm font-semibold text-text";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -84,16 +84,16 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="oct-cut-sm border border-line bg-panel p-7" role="status">
-        <h3 className="font-display text-h3 font-bold">Message received.</h3>
-        <p className="mt-3 leading-relaxed text-slate">
+      <div className="rounded-2xl border border-line-2 bg-panel p-7 sm:p-9" role="status">
+        <h3 className="font-display text-h3 text-text">Message received.</h3>
+        <p className="mt-3 leading-relaxed text-muted">
           We reply within one working day with next steps, or an honest no if
           we are not the right fit. Need us sooner?{" "}
-          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">
             WhatsApp us
           </a>{" "}
           or email{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <a href={`mailto:${site.email}`} className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">
             {site.email}
           </a>
           .
@@ -101,7 +101,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus({ kind: "idle" })}
-          className="mt-5 font-medium text-cream hover:underline"
+          className="mt-5 py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline"
         >
           Send another message
         </button>
@@ -110,7 +110,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="oct-cut relative bg-panel p-6 shadow-[0_24px_50px_-30px_rgba(0,23,77,0.4)] ring-1 ring-lavender-mid sm:p-8">
+    <form onSubmit={onSubmit} className="relative rounded-2xl border border-line-2 bg-panel p-6 sm:p-9">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={labelClass}>Your name</label>
@@ -134,7 +134,7 @@ export function ContactForm() {
                 role="radio"
                 aria-checked={projectType === s.slug}
                 onClick={() => setProjectType(s.slug)}
-                className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${projectType === s.slug ? "btn-gold" : "border border-line bg-panel text-ink hover:border-gold-deep"}`}
+                className={`rounded-lg px-3.5 py-2.5 text-sm font-semibold transition ${projectType === s.slug ? "btn-primary" : "border border-line-2 bg-base text-text hover:border-cyan"}`}
               >
                 {s.name}
               </button>
@@ -144,7 +144,7 @@ export function ContactForm() {
               role="radio"
               aria-checked={projectType === "other"}
               onClick={() => setProjectType("other")}
-              className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${projectType === "other" ? "btn-gold" : "border border-line bg-panel text-ink hover:border-gold-deep"}`}
+              className={`rounded-lg px-3.5 py-2.5 text-sm font-semibold transition ${projectType === "other" ? "btn-primary" : "border border-line-2 bg-base text-text hover:border-cyan"}`}
             >
               Something else
             </button>
@@ -160,7 +160,7 @@ export function ContactForm() {
                 role="radio"
                 aria-checked={budget === b}
                 onClick={() => setBudget(b)}
-                className={`oct-cut-sm px-3.5 py-2 text-sm font-semibold transition ${budget === b ? "btn-gold" : "border border-line bg-panel text-ink hover:border-gold-deep"}`}
+                className={`rounded-lg px-3.5 py-2.5 text-sm font-semibold transition ${budget === b ? "btn-primary" : "border border-line-2 bg-base text-text hover:border-cyan"}`}
               >
                 {b}
               </button>
@@ -187,11 +187,11 @@ export function ContactForm() {
       </div>
 
       {status.kind === "error" && (
-        <p className="mt-5 border border-ink-2/40 bg-signal/10 px-4 py-3 text-[15px] leading-relaxed" role="alert">
+        <p className="mt-5 rounded-lg border border-line-2 bg-base px-4 py-3 text-[15px] leading-relaxed" role="alert">
           {status.message} Email us at{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>{" "}
+          <a href={`mailto:${site.email}`} className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">{site.email}</a>{" "}
           or{" "}
-          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
+          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">
             WhatsApp us
           </a>{" "}
           and mention the form failed.
@@ -201,16 +201,16 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className="btn-gold oct-cut-sm mt-6 w-full px-6 py-4 font-semibold transition-transform hover:-translate-y-px disabled:opacity-60 sm:w-auto"
+        className="btn-primary mt-6 w-full rounded-lg px-7 py-4 text-base disabled:opacity-60 sm:w-auto"
       >
         {status.kind === "sending" ? "Sending…" : "Send and get next steps"}
       </button>
-      <p className="mt-4 text-sm leading-relaxed text-slate">
+      <p className="mt-4 text-sm leading-relaxed text-muted">
         Prefer email? Write to{" "}
-        <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>
+        <a href={`mailto:${site.email}`} className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">{site.email}</a>
         . We reply within one working day either way. Your details are used
         only to answer this enquiry. See the{" "}
-        <a href="/privacy/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">privacy policy</a>.
+        <a href="/privacy/" className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">privacy policy</a>.
       </p>
     </form>
   );

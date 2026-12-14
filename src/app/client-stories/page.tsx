@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { ParallaxLayer } from "@/components/motion/primitives";
 import Link from "next/link";
 import { FilmFacade, Stars } from "@/components/FilmFacade";
-import { CtaBand, Kicker, PageHero, SectionHead } from "@/components/ui";
+import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata, videoSchema } from "@/lib/seo";
 import { clientStories, featuredStorySlug } from "@/content/testimonials";
@@ -15,6 +14,8 @@ export const metadata = pageMetadata({
     "Hear it from the people who paid us. Client stories with named founders, plus named five-star Google reviews shown in full.",
   path: "/client-stories/",
 });
+
+const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
 
 const featured = clientStories.find((s) => s.slug === featuredStorySlug) ?? clientStories[0];
 const filmStories = clientStories.filter((s) => s.video);
@@ -72,70 +73,33 @@ export default function ClientStoriesPage() {
       />
 
       <PageHero
-        index="client stories"
+        index="Client stories"
         title="Hear it from the people who paid us."
         lead="Two kinds of proof, kept apart because they come from different places: stories clients recorded for us, and written Google reviews. Each one is labelled for what it is."
       >
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="mx-auto w-[min(78vw,380px)]">
-              <FilmFacade story={featured} size="feature" />
-              <p className="mt-3 text-center font-mono text-xs text-slate">
-                featured story — {featured.name}
-                {featured.company ? `, ${featured.company}` : ""}. {featured.role}.
-              </p>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <div className="reveal oct-cut-sm aurora-dark p-6 ring-1 ring-ink-line">
-              <p className="flex items-center gap-3">
-                <Stars className="h-5 w-5" />
-                <span className="font-display text-2xl font-bold">6 five-star reviews</span>
-              </p>
-              <p className="mt-3 leading-relaxed text-white/75">
-                The stories on this page are real clients, recorded by the
-                clients themselves and shown in full. The written reviews are named
-                Google reviews, quoted exactly as written. We do not edit
-                quotes down to the flattering half.
-              </p>
-              <ul className="mt-5 space-y-2 font-mono text-sm text-white/65">
-                <li>— client stories, recorded by the clients</li>
-                <li>— written reviews shown in full</li>
-                <li>— a transcript with every story</li>
-              </ul>
-              <Link href="/contact/" className="mt-4 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
-                Ask us for references
-              </Link>
-            </div>
-            <div className="reveal oct-cut-sm mt-4 bg-panel p-6 ring-1 ring-lavender-mid">
-              <Kicker>featured verdict</Kicker>
-              <p className="client-voice mt-3 text-xl leading-relaxed text-coal">“{featured.pullQuote}”</p>
-              <p className="mt-3 text-sm text-slate">
-                {featured.name} — {featured.source}
-              </p>
-            </div>
-          </div>
-        </div>
+        <p className="rise rise-3 mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+          <Stars />
+          <span>
+            <span className="font-semibold text-text">{googleReviews.length} five-star</span> named Google reviews,
+            quoted exactly as written
+          </span>
+        </p>
       </PageHero>
 
-      <section className="cv-auto cv-stories grain aurora-dark relative overflow-hidden text-white">
-        <ParallaxLayer className="absolute inset-0" distance={-22}><div className="aurora-blob aurora-blob-dark-b" /></ParallaxLayer>
-        <div className="aurora-beam-dark" aria-hidden="true" />
-        <div className="aurora-edge" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-5 pb-20 sm:px-10">
+      <section className="cv-auto cv-stories border-b border-line bg-base">
+        <div className={sectionPad}>
           <SectionHead
-            light
             index="Client stories"
             title="On camera, in their own words."
-            lead="Recorded by the clients themselves, with captions and a full transcript on every story. Click any story to watch it."
+            lead="Recorded by the clients themselves, with captions and a full transcript on every story. Open any story to watch it."
           />
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {orderedFilms.map((s) => (
               <div key={s.slug} id={s.slug} className="reveal mx-auto w-full max-w-[340px]">
                 <FilmFacade story={s} />
-                <p className="mt-3 text-center font-mono text-xs text-cream/60">
-                  {s.name}
-                  {s.company ? ` · ${s.company}` : ""} — {serviceName(s.service).toLowerCase()}
+                <p className="mt-3 text-sm text-muted">
+                  <span className="font-semibold text-text">{s.name}</span>
+                  {s.company ? `, ${s.company}` : ""}. {serviceName(s.service)}.
                 </p>
               </div>
             ))}
@@ -143,72 +107,81 @@ export default function ClientStoriesPage() {
         </div>
       </section>
 
-      <section id="google-reviews" className="cv-auto cv-story-reviews mx-auto max-w-[1440px] scroll-mt-28 px-5 py-20 sm:px-10">
-        <SectionHead
-          index="Google reviews"
-          title="The words, exactly as written"
-          lead="A different source from the stories above: written reviews left on Google, shown in full with their screenshots, including the short ones. Short and true beats long and polished."
-        />
-        <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {googleReviews.map((s) => (
-            <article key={s.slug} id={s.slug} className="reveal scroll-mt-28 border-t-2 border-ink pt-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <Stars />
-                  <h3 className="font-display mt-2 text-xl font-bold">{s.name}</h3>
-                  <p className="font-mono text-xs text-slate">
-                    {[s.role, s.country, serviceName(s.service)].filter(Boolean).join(" · ")}
-                  </p>
+      <section id="google-reviews" className="cv-auto cv-story-reviews scroll-mt-28 bg-base-2">
+        <div className={sectionPad}>
+          <SectionHead
+            index="Google reviews"
+            title="The words, exactly as written."
+            lead="A different source from the stories above: written reviews left on Google, shown in full with their screenshots, including the short ones. Short and true beats long and polished."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {googleReviews.map((s) => (
+              <article
+                key={s.slug}
+                id={s.slug}
+                className="reveal flex scroll-mt-28 flex-col rounded-2xl border border-line bg-base p-6 sm:p-8"
+              >
+                <Stars />
+                <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-text">“{s.quote}”</blockquote>
+                <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
+                  {reviewImages[s.slug] && (
+                    <span className="relative block h-14 w-20 shrink-0 overflow-hidden rounded-md border border-line">
+                      <Image
+                        src={reviewImages[s.slug]}
+                        alt={`Google review screenshot from ${s.name}`}
+                        fill
+                        sizes="80px"
+                        className="object-cover object-top"
+                      />
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg text-text">{s.name}</h3>
+                    <p className="text-sm text-muted">
+                      {[s.role, s.country].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
                 </div>
-                {reviewImages[s.slug] && (
-                  <span className="oct-cut-sm relative block h-16 w-24 shrink-0 overflow-hidden bg-paper-2">
-                    <Image
-                      src={reviewImages[s.slug]}
-                      alt={`Google review screenshot from ${s.name}`}
-                      fill
-                      sizes="96px"
-                      className="object-cover object-top"
-                    />
-                  </span>
-                )}
-              </div>
-              <blockquote className="client-voice mt-4 text-lg leading-relaxed text-cream">“{s.quote}”</blockquote>
-              <p className="mt-3 text-sm text-slate">{s.source}</p>
-              <p className="mt-2">
-                <Link href={`/services/${s.service}/`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
-                  See {serviceName(s.service).toLowerCase()}
+                <p className="mt-4 text-sm text-dim">{s.source}</p>
+                <Link
+                  href={`/services/${s.service}/`}
+                  className="mt-1 inline-block self-start py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline"
+                >
+                  See {serviceName(s.service).toLowerCase()} <span aria-hidden="true">→</span>
                 </Link>
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <div className="reveal mt-14 grid grid-cols-1 gap-8 border border-line bg-panel/60 p-6 sm:p-8 lg:grid-cols-2">
-          <div>
-            <h3 className="font-display text-h3 font-bold">Want to check these reviews yourself?</h3>
-            <p className="mt-3 leading-relaxed text-slate">
-              These reviews live on Google under our business profile. Search
-              OctanSoft on Google Maps, or ask us and we will point you to the
-              exact reviews and, with permission, introduce you to a past
-              client for a reference call.
-            </p>
-            <Link href="/contact/" className="mt-2 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
-              Ask us for references
-            </Link>
+              </article>
+            ))}
           </div>
-          <div>
-            <h3 className="font-display text-h3 font-bold">How the stories get recorded</h3>
-            <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate">
-              <li>After launch, we ask. No pressure, no script handed down.</li>
-              <li>We send a one-page recording guide: phone camera, daylight, three questions.</li>
-              <li>The client records a couple of minutes and approves the final version before anything goes live.</li>
-              <li>We publish the story with captions and a full transcript on this page.</li>
-            </ol>
-            <p className="mt-3 leading-relaxed text-slate">
-              Not every client wants to be on camera, and that is fine. Their
-              Google review stands on its own in the section above. We would
-              rather show you a true sentence than a staged video.
-            </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-base">
+        <div className={`${sectionPad} grid gap-px`}>
+          <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-2">
+            <div className="bg-base-2 p-6 sm:p-10">
+              <h2 className="font-display text-h3 text-text">Want to check these reviews yourself?</h2>
+              <p className="mt-4 leading-relaxed text-muted">
+                These reviews live on Google under our business profile. Search OctanSoft on Google Maps, or
+                ask us and we will point you to the exact reviews and, with permission, introduce you to a
+                past client for a reference call.
+              </p>
+              <Link href="/contact/" className="btn-secondary mt-6 inline-block rounded-lg px-6 py-3.5 text-base">
+                Ask us for references
+              </Link>
+            </div>
+            <div className="bg-base-2 p-6 sm:p-10">
+              <h2 className="font-display text-h3 text-text">How the stories get recorded</h2>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-muted marker:text-cyan">
+                <li>After launch, we ask. No pressure, no script handed down.</li>
+                <li>We send a one-page recording guide: phone camera, daylight, three questions.</li>
+                <li>The client records a couple of minutes and approves the final version before anything goes live.</li>
+                <li>We publish the story with captions and a full transcript on this page.</li>
+              </ol>
+              <p className="mt-4 leading-relaxed text-muted">
+                Not every client wants to be on camera, and that is fine. Their Google review stands on its
+                own above.
+              </p>
+            </div>
           </div>
         </div>
       </section>

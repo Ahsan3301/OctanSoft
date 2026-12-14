@@ -76,7 +76,7 @@ export function ogCard({
             paddingTop: "28px",
           }}
         >
-          <div style={{ color: "#7A520C", fontSize: "26px" }}>★★★★★</div>
+          <div style={{ color: "#6ee7ff", fontSize: "26px" }}>5.0 rating</div>
           <div>{proof}</div>
           <div style={{ marginLeft: "auto", color: "#5D5C68" }}>
             octansoft.com
