@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { SocialIcon } from "@/components/SocialIcon";
 import { Kicker, PageHero } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
@@ -89,7 +90,8 @@ export default function ContactPage() {
                   <p className="font-mono text-xs text-slate">elsewhere</p>
                   <p className="flex flex-wrap gap-x-4 gap-y-1">
                     {site.socials.map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                        <SocialIcon label={s.label} className="h-4 w-4 shrink-0" />
                         {s.label}
                       </a>
                     ))}

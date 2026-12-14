@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ParallaxLayer } from "./motion/primitives";
 import { Logo } from "./Header";
 import { LocalTime } from "./LocalTime";
+import { SocialIcon } from "./SocialIcon";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 
@@ -105,9 +106,10 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="oct-cut-sm flex h-11 w-11 items-center justify-center font-condensed text-sm font-bold uppercase text-cream/85 ring-1 ring-ink-line transition-colors hover:text-gold-pale hover:ring-gold/60"
+                  title={s.label}
+                  className="oct-cut-sm flex h-11 w-11 items-center justify-center bg-cream/[0.04] text-cream/85 ring-1 ring-ink-line transition-colors hover:bg-gold/10 hover:text-gold-pale hover:ring-gold/60"
                 >
-                  {{ Facebook: "FB", Instagram: "IG", LinkedIn: "IN" }[s.label] ?? s.label.slice(0, 2)}
+                  <SocialIcon label={s.label} className="h-5 w-5" />
                 </a>
               ))}
             </div>
