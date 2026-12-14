@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctanSoft — The Ledger (Concept B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F0E8; --paper-2:#EAE6DB; --ink:#141311; --ink-2:#4A4741; --rule:#141311; --hair:rgba(20,19,17,.16);
+  --ox:#6E1F1A; --ox-soft:#E9DCD3;
+  --disp:"Schibsted Grotesk",system-ui,sans-serif; --text:"Newsreader",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,4.2vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{font-family:var(--text);color:var(--ink);background:var(--paper);font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.num,.mono{font-family:var(--mono);font-feature-settings:"tnum","zero";letter-spacing:-.01em}
+.label{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.rule{border:0;border-top:1px solid var(--rule)}
+.rule2{border:0;border-top:3px double var(--rule);height:4px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(243,240,232,.92);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--rule)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.03em}
+.brand img{width:26px;height:26px;object-fit:contain;filter:grayscale(1) contrast(1.4)}
+nav{display:flex;gap:32px;font-family:var(--disp);font-size:14px;font-weight:500}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:var(--ox);transition:right .3s}
+nav a:hover::after{right:0}
+.hd-meta{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;font-size:15px;padding:15px 22px;border:1px solid var(--ink);transition:background .25s,color .25s}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--ox);border-color:var(--ox)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn .ar{font-family:var(--mono);transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px)}
+.hd .btn{padding:10px 16px;font-size:14px}
+
+/* hero */
+.folio{display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid var(--hair)}
+.hero{padding:clamp(48px,7vw,104px) 0 0}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+h1{grid-column:1/-1;font-family:var(--disp);font-weight:700;font-size:clamp(48px,8.6vw,138px);line-height:.9;letter-spacing:-.055em}
+h1 em{font-family:var(--text);font-style:italic;font-weight:300;letter-spacing:-.035em;color:var(--ox)}
+.hero-sub{grid-column:1/7;font-size:clamp(19px,1.6vw,23px);line-height:1.45;color:var(--ink-2);margin-top:40px;max-width:34ch}
+.hero-sub b{color:var(--ink);font-weight:400;font-style:italic}
+.hero-cta{grid-column:8/-1;display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:40px}
+
+/* ledger strip */
+.strip{margin-top:clamp(56px,6vw,88px);border-top:3px double var(--rule);border-bottom:1px solid var(--rule)}
+.strip-row{display:grid;grid-template-columns:repeat(5,1fr)}
+.cell{padding:22px 22px 24px;border-left:1px solid var(--hair)}
+.cell:first-child{border-left:0;padding-left:0}
+.cell .label{display:flex;justify-content:space-between}
+.cell .label i{font-style:normal;color:var(--ox);font-family:var(--mono);letter-spacing:0}
+.fig{font-family:var(--disp);font-weight:600;font-size:clamp(34px,3.6vw,56px);letter-spacing:-.04em;line-height:1;margin-top:18px;font-variant-numeric:tabular-nums}
+.fig small{font-size:.45em;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);margin-left:4px}
+.cell p{font-size:15px;color:var(--ink-2);margin-top:8px;line-height:1.35}
+
+/* section heads */
+section{padding:clamp(80px,9vw,140px) 0 0}
+.sh{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-bottom:28px;border-bottom:1px solid var(--rule);align-items:end}
+.sh .sec{grid-column:1/3}
+.sh h2{grid-column:3/10;font-family:var(--disp);font-weight:700;font-size:clamp(34px,4.4vw,68px);line-height:.95;letter-spacing:-.045em}
+.sh h2 em{font-family:var(--text);font-style:italic;font-weight:300;color:var(--ox);letter-spacing:-.03em}
+.sh .aside{grid-column:10/-1;font-size:16px;color:var(--ink-2);line-height:1.4}
+
+/* work */
+.proj{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:48px 0;border-bottom:1px solid var(--hair)}
+.proj-meta{grid-column:1/5;display:flex;flex-direction:column}
+.proj-no{font-family:var(--mono);font-size:13px;color:var(--ox)}
+.proj h3{font-family:var(--disp);font-size:clamp(30px,3vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:14px 0 16px}
+.proj-desc{font-size:18px;color:var(--ink-2);max-width:36ch}
+.facts{margin-top:auto;padding-top:32px;width:100%;border-collapse:collapse;font-size:15px}
+.facts td{padding:10px 0;border-top:1px solid var(--hair)}
+.facts td:first-child{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.facts td:last-child{text-align:right;font-family:var(--mono);font-size:14px}
+.frame{grid-column:5/-1;border:1px solid var(--ink);background:#fff;position:relative}
+.frame-bar{display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 14px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--paper)}
+.frame-bar span:last-child{color:var(--ox)}
+.viewport{height:clamp(380px,44vw,620px);overflow:hidden;position:relative}
+.viewport img{width:100%;height:auto;transform:translateY(0);transition:transform 0s}
+.frame:hover .viewport img,.frame:focus-within .viewport img{transition:transform var(--dur,9s) cubic-bezier(.45,.05,.35,1)}
+.frame .hint{position:absolute;right:14px;bottom:14px;font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--paper);padding:6px 9px;transition:opacity .3s}
+.frame:hover .hint{opacity:0}
+.proj:nth-of-type(even) .proj-meta{grid-column:9/-1;grid-row:1}
+.proj:nth-of-type(even) .frame{grid-column:1/9;grid-row:1}
+
+/* terms */
+.terms{background:var(--paper-2);margin-top:clamp(80px,9vw,140px);padding-bottom:clamp(72px,8vw,120px)}
+.terms .sh{border-bottom:3px double var(--rule)}
+table.ledger{width:100%;border-collapse:collapse;margin-top:0}
+.ledger th{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:18px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.ledger td{padding:24px 16px 24px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:17px;line-height:1.4}
+.ledger td.r,.ledger th.r{text-align:right;padding-right:0}
+.ledger .ln{font-family:var(--mono);font-size:13px;color:var(--ox);width:6%}
+.ledger .item{font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:-.02em;width:24%}
+.ledger .item span{display:block;font-family:var(--text);font-weight:400;font-size:15px;color:var(--ink-2);letter-spacing:0;margin-top:4px}
+.ledger .amt{font-family:var(--mono);font-size:19px;white-space:nowrap}
+.ledger tr{transition:background .2s}
+.ledger tbody tr:hover{background:rgba(110,31,26,.05)}
+.ledger tfoot td{border-top:3px double var(--rule);border-bottom:0;font-family:var(--disp);font-weight:700;font-size:20px;padding-top:22px}
+.ledger tfoot .amt{font-family:var(--mono);color:var(--ox);font-weight:500}
+.stamp{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ox);border:1px solid var(--ox);padding:3px 7px;margin-left:10px;transform:rotate(-2deg);vertical-align:middle}
+.own{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--rule)}
+.own div{padding:22px 22px 0 0;border-right:1px solid var(--hair);margin-right:22px}
+.own div:last-child{border:0;margin:0}
+.own h4{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.01em;margin:10px 0 6px}
+.own p{font-size:16px;color:var(--ink-2);line-height:1.4}
+
+/* testimonial */
+.testi{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-top:56px}
+.portrait{grid-column:1/5}
+.portrait figure{border:1px solid var(--ink);background:#fff;padding:10px}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.85) contrast(1.05);transition:filter .6s}
+.portrait figure:hover img{filter:none}
+.portrait figcaption{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--ink-2);padding-top:10px}
+.quote{grid-column:6/-1;display:flex;flex-direction:column}
+.quote blockquote{font-family:var(--text);font-weight:300;font-size:clamp(28px,3.1vw,48px);line-height:1.15;letter-spacing:-.015em}
+.quote blockquote::before{content:"“";color:var(--ox);margin-left:-.45em;padding-right:.05em}
+.quote cite{font-style:normal;margin-top:36px;display:block;font-family:var(--disp);font-size:16px;font-weight:600}
+.quote cite span{display:block;font-family:var(--text);font-weight:400;color:var(--ink-2);font-size:16px}
+.stars{margin-top:auto;padding-top:40px;display:flex;gap:40px;border-top:1px solid var(--hair);margin-top:48px;padding-top:24px}
+.stars div .fig{font-size:40px;margin-top:8px}
+.others{display:flex;gap:10px;margin-top:14px}
+.others img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--ink);filter:grayscale(1)}
+
+/* closing + footer */
+.close{padding:clamp(96px,10vw,160px) 0 clamp(64px,6vw,96px)}
+.close h2{font-family:var(--disp);font-weight:700;font-size:clamp(44px,7.4vw,120px);line-height:.9;letter-spacing:-.055em}
+.close h2 em{font-family:var(--text);font-style:italic;font-weight:300;color:var(--ox)}
+.close-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:40px;flex-wrap:wrap}
+.close-row p{max-width:40ch;color:var(--ink-2)}
+footer{background:var(--ink);color:var(--paper)}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding:28px 0;font-family:var(--mono);font-size:12px;color:rgba(243,240,232,.7)}
+.ft b{display:block;color:var(--paper);font-family:var(--disp);font-size:13px;font-weight:600;margin-bottom:6px;letter-spacing:.02em}
+.ft a:hover{color:#fff;text-decoration:underline}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.frame:hover .viewport img{transition:none}}
+
+/* responsive */
+@media (max-width:1100px){
+  nav{display:none}
+  .strip-row{grid-template-columns:repeat(3,1fr)}
+  .cell:nth-child(4){border-left:0;padding-left:0}
+  .cell:nth-child(n+4){border-top:1px solid var(--hair)}
+}
+@media (max-width:860px){
+  body{font-size:17px}
+  .hd-meta{display:none}
+  .hero-sub,.hero-cta{grid-column:1/-1}
+  .hero-cta{justify-content:flex-start;margin-top:8px}
+  .sh .sec,.sh h2,.sh .aside{grid-column:1/-1}
+  .proj-meta,.frame,.proj:nth-of-type(even) .proj-meta,.proj:nth-of-type(even) .frame{grid-column:1/-1;grid-row:auto}
+  .viewport{height:440px}
+  .portrait,.quote{grid-column:1/-1}
+  .portrait{max-width:360px}
+  .own{grid-template-columns:1fr 1fr}
+  .own div:nth-child(2){border:0;margin-right:0}
+  .ft{grid-template-columns:1fr 1fr}
+  .ledger thead{display:none}
+  .ledger tbody tr{display:grid;grid-template-columns:40px 1fr auto;gap:6px 12px;padding:18px 0;border-bottom:1px solid var(--hair)}
+  .ledger tbody td{border:0;padding:0;width:auto}
+  .ledger tbody td.desc{grid-column:2/-1;font-size:15px;color:var(--ink-2)}
+  .ledger tbody td.wk{grid-column:2/3;font-family:var(--mono);font-size:13px}
+  .ledger tbody td.amt{grid-column:3;grid-row:1}
+}
+@media (max-width:520px){
+  .strip-row{grid-template-columns:1fr 1fr}
+  .cell{padding:18px 14px 20px}
+  .cell:nth-child(odd){border-left:0;padding-left:0}
+  .cell:nth-child(4){border-left:1px solid var(--hair);padding-left:14px}
+  .cell:nth-child(n+3){border-top:1px solid var(--hair)}
+  .cell:last-child{grid-column:1/-1}
+  .hd .btn{display:none}
+  .own{grid-template-columns:1fr}
+  .own div{border:0;margin:0;border-bottom:1px solid var(--hair);padding-bottom:18px}
+  .stars{gap:24px;flex-wrap:wrap}
+  .ledger tfoot td{font-size:16px}
+  .ft{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#"><img src="/images/brand/logo-icon.webp" alt="">OctanSoft</a>
+    <nav><a href="#work">Work</a><a href="#terms">Terms</a><a href="#clients">Clients</a><a href="#contact">Contact</a></nav>
+    <span class="hd-meta">Lahore · <span id="clock">--:--</span> PKT</span>
+    <a class="btn btn-ink" href="#contact">Get a fixed quote <span class="ar">→</span></a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="folio label"><span>OctanSoft — Statement of work, 2026</span><span>Folio 01</span></div>
+
+  <section class="hero" style="padding-top:clamp(48px,7vw,104px)">
+    <div class="hero-grid">
+      <h1 class="rv">Websites and web apps,<br>billed at the price <em>we wrote down.</em></h1>
+      <p class="hero-sub rv">A Lahore studio building WordPress sites and custom SaaS for brands in the US, UK, Europe and the Gulf. <b>One price, in writing, before we start.</b> A staging link in week one.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-ink" href="#contact">Get a fixed quote <span class="ar">→</span></a>
+        <a class="btn btn-line" href="#work">See 12 shipped projects</a>
+      </div>
+    </div>
+
+    <div class="strip rv" aria-label="Studio numbers">
+      <div class="strip-row">
+        <div class="cell"><div class="label">Revenue billed <i>01</i></div><div class="fig" data-count="250" data-pre="$" data-suf="K+">$250K+</div><p>Across client and agency work</p></div>
+        <div class="cell"><div class="label">Projects shipped <i>02</i></div><div class="fig" data-count="12">12</div><p>US, UK, Europe, Gulf</p></div>
+        <div class="cell"><div class="label">Google rating <i>03</i></div><div class="fig">5.0<small>/ 6 reviews</small></div><p>Every review is five stars</p></div>
+        <div class="cell"><div class="label">Price changes <i>04</i></div><div class="fig">0<small>surprises</small></div><p>Quote is fixed and in writing</p></div>
+        <div class="cell"><div class="label">Staging link <i>05</i></div><div class="fig">Wk 1</div><p>You watch it get built</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sec label">§ 01 — Work</div>
+      <h2>Three entries from <em>the books.</em></h2>
+      <p class="aside">Live sites, full-length. Hover a frame to scroll the whole page.</p>
+    </div>
+
+    <article class="proj rv">
+      <div class="proj-meta">
+        <span class="proj-no">Entry 01 / 12</span>
+        <h3>Gobi Overland</h3>
+        <p class="proj-desc">Expedition outfitter. A booking-led WordPress build that sells trips across Mongolia without a call centre.</p>
+        <table class="facts"><tr><td>Market</td><td>International</td></tr><tr><td>Stack</td><td>WordPress</td></tr><tr><td>Billing</td><td>Fixed price</td></tr></table>
+      </div>
+      <div class="frame" tabindex="0">
+        <div class="frame-bar"><span>gobi-overland — full page</span><span>● live</span></div>
+        <div class="viewport"><img src="/images/work-full/gobi-overland.webp" alt="Full-page screenshot of the Gobi Overland website" loading="lazy"></div>
+        <span class="hint">Hover to scroll ↓</span>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-meta">
+        <span class="proj-no">Entry 02 / 12</span>
+        <h3>Ironclad Cases</h3>
+        <p class="proj-desc">Protective case maker. A product catalogue built to move buyers from spec sheet to quote request.</p>
+        <table class="facts"><tr><td>Market</td><td>United States</td></tr><tr><td>Stack</td><td>WordPress</td></tr><tr><td>Billing</td><td>Fixed price</td></tr></table>
+      </div>
+      <div class="frame" tabindex="0">
+        <div class="frame-bar"><span>ironclad-cases — full page</span><span>● live</span></div>
+        <div class="viewport"><img src="/images/work-full/ironclad-cases.webp" alt="Full-page screenshot of the Ironclad Cases website" loading="lazy"></div>
+        <span class="hint">Hover to scroll ↓</span>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-meta">
+        <span class="proj-no">Entry 03 / 12</span>
+        <h3>One Click Bookkeeping</h3>
+        <p class="proj-desc">Bookkeeping firm. A plain-spoken service site that explains the offer and books the consult.</p>
+        <table class="facts"><tr><td>Market</td><td>International</td></tr><tr><td>Stack</td><td>WordPress</td></tr><tr><td>Billing</td><td>Fixed price</td></tr></table>
+      </div>
+      <div class="frame" tabindex="0">
+        <div class="frame-bar"><span>one-click-bookkeeping — full page</span><span>● live</span></div>
+        <div class="viewport"><img src="/images/work-full/one-click-bookkeeping.webp" alt="Full-page screenshot of the One Click Bookkeeping website" loading="lazy"></div>
+        <span class="hint">Hover to scroll ↓</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="terms" class="terms">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sec label">§ 02 — The terms</div>
+      <h2>What you pay, when you get it, <em>what you own.</em></h2>
+      <p class="aside">The same table goes into your proposal. Figures are indicative; your quote is fixed once signed.</p>
+    </div>
+    <table class="ledger">
+      <thead><tr><th>No.</th><th>Item</th><th>Includes</th><th>Timeline</th><th class="r">Fixed price</th></tr></thead>
+      <tbody>
+        <tr><td class="ln">01</td><td class="item">Marketing site<span>WordPress</span></td><td class="desc">Custom design, editable blocks, SEO setup, speed tuning, launch.</td><td class="wk mono">3–5 wks</td><td class="amt r">from $3,500</td></tr>
+        <tr><td class="ln">02</td><td class="item">Store or booking site<span>WordPress + WooCommerce</span></td><td class="desc">Catalogue or booking flow, payments, email, admin training.</td><td class="wk mono">5–8 wks</td><td class="amt r">from $6,500</td></tr>
+        <tr><td class="ln">03</td><td class="item">SaaS / custom web app<span>React · Node · Postgres</span></td><td class="desc">Scoped MVP, auth, billing, dashboard, deploy to your cloud.</td><td class="wk mono">8–14 wks</td><td class="amt r">from $15,000</td></tr>
+        <tr><td class="ln">04</td><td class="item">White-label for agencies<span>Your brand, our build</span></td><td class="desc">We build under your name. NDA standard. Your client never meets us.</td><td class="wk mono">Per brief</td><td class="amt r">Fixed per job</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td colspan="3">Changes to price after signing <span class="stamp">In writing</span></td><td class="amt r">$0.00</td></tr></tfoot>
+    </table>
+
+    <div class="own">
+      <div><span class="label">Clause A</span><h4>You own the code</h4><p>Full source and repo transfer on final payment.</p></div>
+      <div><span class="label">Clause B</span><h4>You own the accounts</h4><p>Domain, hosting and logins sit in your name.</p></div>
+      <div><span class="label">Clause C</span><h4>Staging from week one</h4><p>A live link you can click every week, not a reveal at the end.</p></div>
+      <div><span class="label">Clause D</span><h4>Scope in plain English</h4><p>What is in, what is out, listed before you pay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sec label">§ 03 — Audit</div>
+      <h2>Checked by <em>the people who paid.</em></h2>
+      <p class="aside">5.0 on Google, six reviews out of six.</p>
+    </div>
+    <div class="testi">
+      <div class="portrait rv">
+        <figure>
+          <img src="/images/films/juan-rodriguez.webp" alt="Juan Rodriguez, OctanSoft client">
+          <figcaption><span>Fig. 1 — Juan Rodriguez</span><span>Client</span></figcaption>
+        </figure>
+      </div>
+      <div class="quote rv">
+        <blockquote>They told me the price, they told me the date, and then they hit both. I could see the site being built every week on the staging link.</blockquote>
+        <cite>Juan Rodriguez<span>Client, United States</span></cite>
+        <div class="stars">
+          <div><div class="label">Google rating</div><div class="fig">5.0</div></div>
+          <div><div class="label">Reviews</div><div class="fig">6/6</div></div>
+          <div><div class="label">More clients</div>
+            <div class="others">
+              <img src="/images/films/mondar-chaudhary.webp" alt="Mondar Chaudhary">
+              <img src="/images/films/tyrell.webp" alt="Tyrell">
+              <img src="/images/films/verified-client.webp" alt="Verified client">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="close">
+  <div class="wrap">
+    <hr class="rule2">
+    <h2 class="rv" style="margin-top:56px">Send the brief.<br>Get a number <em>you can hold us to.</em></h2>
+    <div class="close-row">
+      <p>Huzaifah Tajamul, founder, reads every brief and replies with a written, fixed quote.</p>
+      <a class="btn btn-ink" href="mailto:hello@octansoft.com">Get a fixed quote <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div><b>OctanSoft</b>WordPress & custom web apps. Lahore, Pakistan.</div>
+    <div><b>Clients</b>US · UK · Europe · Gulf</div>
+    <div><b>Partners</b>White-label for agencies</div>
+    <div><b>Contact</b><a href="mailto:hello@octansoft.com">hello@octansoft.com</a></div>
+  </div>
+</footer>
+
+<script>
+// scroll-in-frame: duration proportional to page length
+document.querySelectorAll('.frame').forEach(f=>{
+  const img=f.querySelector('img'),vp=f.querySelector('.viewport');
+  const go=()=>{const d=img.offsetHeight-vp.offsetHeight;if(d<=0)return;f.style.setProperty('--dur',Math.min(14,Math.max(4,d/700))+'s');img.style.transform='translateY(-'+d+'px)'};
+  const back=()=>{img.style.transform='translateY(0)'};
+  f.addEventListener('mouseenter',go);f.addEventListener('focus',go);
+  f.addEventListener('mouseleave',back);f.addEventListener('blur',back);
+});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// count-up on ledger figures
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const n=+el.dataset.count,p=el.dataset.pre||'',s=el.dataset.suf||'';let t0;
+    const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+// Lahore clock
+const ck=document.getElementById('clock');
+const tick=()=>ck.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'});
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>

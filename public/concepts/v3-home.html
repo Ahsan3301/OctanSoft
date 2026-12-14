@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctanSoft — v3 homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EAE8E2; --paper-2:#E2DFD8; --ink:#0B0B0C; --g1:#6B6A66; --g2:#CFCCC4;
+  --navy:#00174D; --navy-2:#0A2466; --silver:#C9CDD4;
+  --max:1440px; --pad:clamp(20px,3.2vw,48px); --sec:clamp(96px,11vw,168px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Geist,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font:500 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--g1)}
+.rule{height:1px;background:var(--g2)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn-ink{background:var(--navy);color:#fff}
+.btn-ink:hover{background:var(--ink)}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+header.solid{background:rgba(234,232,226,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--g2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:7px;background:var(--navy);display:grid;place-items:center}
+.logo i img{width:19px;filter:none}
+.links{display:flex;gap:34px;font-size:15px;color:#2a2a2a}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+.nav .btn{height:42px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding-top:140px;min-height:100vh;display:flex;flex-direction:column}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;flex:1}
+.hero-copy{grid-column:1/9;grid-row:1;position:relative;z-index:2;padding-bottom:56px}
+.eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:34px}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--navy);display:inline-block}
+h1{font-weight:400;font-size:clamp(54px,8.6vw,148px);line-height:.92;letter-spacing:-.055em}
+h1 em{font-style:normal;color:var(--navy)}
+.lede{max-width:520px;margin-top:36px;font-size:clamp(17px,1.35vw,20px);color:#3a3a38;line-height:1.55}
+.cta-row{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.hero-mark{grid-column:6/13;grid-row:1;position:relative;align-self:center;margin-right:calc(var(--pad)*-1)}
+.hero-mark img{height:auto;width:118%;max-width:none;margin-left:-14%;
+  -webkit-mask-image:radial-gradient(ellipse 62% 64% at 54% 52%,#000 58%,transparent 100%);
+          mask-image:radial-gradient(ellipse 62% 64% at 54% 52%,#000 58%,transparent 100%);
+  transform:translateY(var(--py,0)) rotate(var(--rot,0deg));transition:transform .1s linear}
+.spec{position:absolute;font:500 11px/1.3 "Geist Mono",monospace;color:var(--g1);text-transform:uppercase;letter-spacing:.04em}
+.spec::before{content:"";display:inline-block;width:22px;height:1px;background:var(--g1);vertical-align:middle;margin-right:8px}
+.spec.s1{top:14%;right:6%}.spec.s2{bottom:18%;left:4%}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--g2)}
+.proof div{padding:22px 0 30px;border-right:1px solid var(--g2);padding-left:22px}
+.proof div:first-child{padding-left:0}.proof div:last-child{border-right:0}
+.proof strong{display:block;font-weight:400;font-size:clamp(30px,3vw,46px);letter-spacing:-.04em;line-height:1}
+.proof span{display:block;margin-top:10px}
+
+/* names */
+.names{padding-top:var(--sec);padding-bottom:calc(var(--sec)*.6)}
+.names .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+.namelist{font-size:clamp(30px,4.4vw,72px);line-height:1.08;letter-spacing:-.045em;color:#a9a69f}
+.namelist a{transition:color .3s;white-space:nowrap}
+.namelist a:hover{color:var(--ink)}
+.namelist .sep{color:var(--g2);margin:0 .18em}
+
+/* section heads */
+.sh{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:64px}
+.sh .mono{grid-column:1/4;align-self:start;padding-top:14px}
+.sh h2{grid-column:4/11;font-weight:400;font-size:clamp(40px,5vw,84px);line-height:.98;letter-spacing:-.05em}
+.sh p{grid-column:4/10;margin-top:22px;color:#4a4946;max-width:560px}
+
+/* work */
+.work{padding:var(--sec) 0;border-top:1px solid var(--g2)}
+.case{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:48px 0;border-top:1px solid var(--g2)}
+.case:last-child{border-bottom:1px solid var(--g2)}
+.case .meta{grid-column:1/4;display:flex;flex-direction:column;gap:6px}
+.case .num{font:400 15px "Geist Mono",monospace;color:var(--g1)}
+.case .meta h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:18px}
+.case .meta p{color:var(--g1);font-size:15px}
+.case .meta .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 11px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--g2);border-radius:999px;padding:8px 11px;color:#4a4946}
+.case .shot{grid-column:4/10;height:min(58vw,560px);overflow:hidden;border-radius:6px;background:#d9d6cf;position:relative}
+.case .shot img{width:100%;transition:transform 6s cubic-bezier(.45,0,.2,1)}
+.case:hover .shot img{transform:translateY(calc(-100% + min(58vw,560px)))}
+.case .out{grid-column:10/13;display:flex;flex-direction:column;justify-content:space-between}
+.case .out q{quotes:none;font-size:20px;line-height:1.35;letter-spacing:-.02em}
+.case .out a{font-weight:500;display:inline-flex;gap:8px;border-bottom:1px solid var(--ink);align-self:start;padding-bottom:3px}
+.allwork{display:flex;justify-content:flex-end;margin-top:40px}
+
+/* services */
+.services{padding:var(--sec) 0}
+.svc{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid var(--g2);position:relative;transition:padding .4s var(--ease)}
+.svc:last-child{border-bottom:1px solid var(--g2)}
+.svc .n{grid-column:1/2;font:400 14px "Geist Mono",monospace;color:var(--g1)}
+.svc h3{grid-column:2/7;font-weight:400;font-size:clamp(28px,3.2vw,50px);letter-spacing:-.045em;line-height:1;transition:color .3s,transform .4s var(--ease)}
+.svc p{grid-column:7/10;color:#4a4946;font-size:15px}
+.svc .f{grid-column:10/13;display:flex;justify-content:space-between;font:400 14px "Geist Mono",monospace}
+.svc:hover h3{color:var(--navy);transform:translateX(10px)}
+
+/* navy panel */
+.doors{background:var(--navy);color:#fff;padding:var(--sec) 0;position:relative;overflow:hidden}
+.doors .mono{color:#8C98B8}
+.doors .sh h2{color:#fff}
+.doors-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.16)}
+.door{padding:48px 48px 56px 0;display:flex;flex-direction:column;gap:26px;min-height:440px}
+.door+.door{border-left:1px solid rgba(255,255,255,.16);padding-left:48px;padding-right:0}
+.door h3{font-weight:400;font-size:clamp(34px,3.6vw,58px);letter-spacing:-.05em;line-height:1}
+.door h3 span{color:#8C98B8}
+.door ul{list-style:none;display:grid;gap:12px;color:#C9D0E2}
+.door li{display:flex;gap:14px}
+.door li::before{content:"";width:14px;height:1px;background:var(--silver);margin-top:13px;flex:none}
+.door .btn{margin-top:auto;align-self:start}
+.door .btn-w{background:#fff;color:var(--navy)}
+.door .btn-w:hover{background:var(--silver)}
+.door .btn-o{border:1px solid rgba(255,255,255,.5);color:#fff}
+.door .btn-o:hover{background:#fff;color:var(--navy)}
+.doors .ghost{position:absolute;right:-6%;top:-10%;width:46%;opacity:.07;filter:invert(1) brightness(2);pointer-events:none}
+
+/* founder */
+.founder{padding:var(--sec) 0}
+.founder-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.founder .mono{grid-column:1/4;padding-top:16px}
+.founder blockquote{grid-column:4/13;font-weight:400;font-size:clamp(34px,4.3vw,70px);line-height:1.04;letter-spacing:-.048em}
+.founder blockquote .soft{color:#a19e97}
+.sig{grid-column:4/13;display:flex;align-items:center;gap:18px;margin-top:48px}
+.sig .ph{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:500;letter-spacing:.02em}
+.sig b{display:block;font-weight:500}
+
+/* reviews */
+.reviews{padding:0 0 var(--sec)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev figure{display:flex;flex-direction:column;gap:22px}
+.rev .face{aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;background:#cfccc4}
+.rev .face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s var(--ease),transform .8s var(--ease)}
+.rev figure:hover .face img{filter:none;transform:scale(1.03)}
+.rev .play{position:absolute;left:18px;bottom:18px;height:40px;padding:0 16px;border-radius:999px;background:var(--paper);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.rev .play::before{content:"";border-left:8px solid var(--navy);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.rev blockquote{font-size:19px;line-height:1.4;letter-spacing:-.02em}
+.rev figcaption{color:var(--g1);font-size:14px}
+.rev figcaption b{color:var(--ink);font-weight:500}
+
+/* closing */
+.closing{padding:var(--sec) 0 64px;border-top:1px solid var(--g2)}
+.closing h2{font-weight:400;font-size:clamp(56px,11vw,190px);line-height:.88;letter-spacing:-.06em}
+.closing h2 a{color:var(--navy);display:inline-flex;align-items:center;gap:.12em}
+.closing h2 a .arr{display:inline-block;font-size:.6em;transition:transform .4s var(--ease)}
+.closing h2 a:hover .arr{transform:translate(.08em,-.08em)}
+.closing-row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:72px}
+.closing-row div{grid-column:span 3}
+.closing-row b{display:block;font-weight:500;margin-top:8px}
+footer{padding:28px 0 40px;border-top:1px solid var(--g2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-mark img{transform:none!important}.case .shot img{transition:none}}
+
+/* responsive */
+@media (max-width:1024px){
+  .links{display:none}
+  .hero-copy{grid-column:1/13;padding-bottom:24px}
+  .hero-copy{grid-row:2}
+  .hero-mark{grid-column:1/13;grid-row:1;margin:0 calc(var(--pad)*-1)}
+  .hero-mark img{width:100%;margin:0}
+  .hero{padding-top:96px}
+  .spec{display:none}
+  .sh .mono,.sh h2,.sh p{grid-column:1/13}
+  .case .meta,.case .shot,.case .out{grid-column:1/13}
+  .case .shot{height:70vw}
+  .case:hover .shot img{transform:translateY(calc(-100% + 70vw))}
+  .case .out{gap:20px}
+  .svc .n{grid-column:1/13}.svc h3,.svc p,.svc .f{grid-column:1/13}
+  .doors-grid{grid-template-columns:1fr}
+  .door,.door+.door{padding:40px 0;border-left:0;min-height:0}
+  .door+.door{border-top:1px solid rgba(255,255,255,.16)}
+  .founder .mono,.founder blockquote,.sig{grid-column:1/13}
+  .rev-grid{grid-template-columns:1fr}
+  .closing-row div{grid-column:span 6}
+}
+@media (max-width:640px){
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div:nth-child(2){border-right:0}
+  .proof div:nth-child(3){padding-left:0;border-top:1px solid var(--g2)}
+  .proof div:nth-child(4){border-top:1px solid var(--g2)}
+  .closing-row div{grid-column:span 12}
+  .names .head{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#"><i><img src="/images/brand/logo-mark-transparent.webp" alt=""></i>octansoft</a>
+    <nav class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#agencies">For agencies</a><a href="#about">About</a></nav>
+    <a class="btn btn-ink" href="#contact">Book a call <span class="arr">→</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow rv"><b></b><span class="mono">Software studio · Lahore · Building for US, UK, EU &amp; Gulf</span></div>
+      <h1 class="rv">Software,<br>built to the<br><em>new benchmark.</em></h1>
+      <p class="lede rv">WordPress sites, custom web apps and SaaS for brands that outgrew templates, and the white-label team behind agencies. Fixed price in writing. Staging link from week one.</p>
+      <div class="cta-row rv">
+        <a class="btn btn-ink" href="#contact">Start a project <span class="arr">→</span></a>
+        <a class="btn btn-line" href="#work">See the work</a>
+      </div>
+    </div>
+    <div class="hero-mark">
+      <img id="mark" src="/images/mark/mark-navy-34.jpg" alt="The OctanSoft mark, machined in navy anodised aluminium" width="1344" height="756">
+      <span class="spec s1">Fig. 01 — The mark</span>
+      <span class="spec s2">Anodised Al · #00174D</span>
+    </div>
+  </div>
+  <div class="proof rv">
+    <div><strong>$250K+</strong><span class="mono">Billed to clients</span></div>
+    <div><strong>12</strong><span class="mono">Products shipped</span></div>
+    <div><strong>5.0</strong><span class="mono">Google rating</span></div>
+    <div><strong>4</strong><span class="mono">Markets served</span></div>
+  </div>
+</section>
+
+<section class="names wrap" aria-label="Clients">
+  <div class="head rv"><span class="mono">Trusted by founders and operators</span><span class="mono">2023 — 2026</span></div>
+  <p class="namelist rv">
+    <a href="#">Arlington Auto Care</a>
+    <span class="sep">/</span>
+    <a href="#">Gobi Overland</a>
+    <span class="sep">/</span>
+    <a href="#">Ironclad Cases</a>
+    <span class="sep">/</span>
+    <a href="#">Summerland Pools</a>
+    <span class="sep">/</span>
+    <a href="#">The DJ Hub</a>
+    <span class="sep">/</span>
+    <a href="#">Plethora Farms</a>
+    <span class="sep">/</span>
+    <a href="#">Forkis</a>
+    <span class="sep">/</span>
+    <a href="#">Odeeo</a>
+    <span class="sep">/</span>
+    <a href="#">Callvix</a>
+    <span class="sep">/</span>
+    <a href="#">Allexir 365</a>
+    <span class="sep">/</span>
+    <a href="#">One Click Bookkeeping</a>
+    <span class="sep">/</span>
+    <a href="#">Osobniasistent</a>
+  </p>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">01 — Selected work</span><h2>Live products for real businesses.</h2></div>
+
+    <article class="case rv">
+      <div class="meta"><span class="num">01 / 12</span><h3>Gobi Overland</h3><p>Expedition travel platform</p>
+        <div class="tags"><span class="tag">Platform</span><span class="tag">Onboarding</span><span class="tag">App access</span></div></div>
+      <a class="shot" href="#" aria-label="Gobi Overland full page"><img src="/images/work-full/gobi-overland.webp" alt="Gobi Overland website, full page" loading="lazy"></a>
+      <div class="out"><q>A platform that recruits operators and hubs while explorers discover the network.</q><a href="#">Read the case <span>→</span></a></div>
+    </article>
+
+    <article class="case rv">
+      <div class="meta"><span class="num">02 / 12</span><h3>Arlington Auto Care</h3><p>Automotive services, Texas</p>
+        <div class="tags"><span class="tag">Website</span><span class="tag">Booking</span><span class="tag">Local SEO</span></div></div>
+      <a class="shot" href="#" aria-label="Arlington Auto Care full page"><img src="/images/work-full/arlington-auto-care.webp" alt="Arlington Auto Care website, full page" loading="lazy"></a>
+      <div class="out"><q>A repair shop site built around one thing: the booking button, always in reach.</q><a href="#">Read the case <span>→</span></a></div>
+    </article>
+
+    <article class="case rv">
+      <div class="meta"><span class="num">03 / 12</span><h3>Ironclad Cases</h3><p>Industrial protective cases</p>
+        <div class="tags"><span class="tag">E-commerce</span><span class="tag">Quote funnel</span><span class="tag">Catalogue</span></div></div>
+      <a class="shot" href="#" aria-label="Ironclad Cases full page"><img src="/images/work-full/ironclad-cases.webp" alt="Ironclad Cases website, full page" loading="lazy"></a>
+      <div class="out"><q>E-commerce built for considered, high-value purchases, not cart volume.</q><a href="#">Read the case <span>→</span></a></div>
+    </article>
+
+    <div class="allwork"><a class="btn btn-line" href="#">All 12 projects <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">02 — Services</span><h2>Six things, done properly.</h2><p>Every engagement starts with a free scoping call and ends with a fixed price in writing. You own the code from the first commit.</p></div>
+    <div class="svc rv"><span class="n">01</span><h3>Website development</h3><p>Sites that send enquiries, on WordPress, Next.js or Shopify.</p><span class="f"><span>from $2,400</span><span>3–5 wks</span></span></div>
+    <div class="svc rv"><span class="n">02</span><h3>Custom web apps</h3><p>Portals, dashboards and internal tools your team actually uses.</p><span class="f"><span>from $7,500</span><span>6–10 wks</span></span></div>
+    <div class="svc rv"><span class="n">03</span><h3>SaaS &amp; MVP</h3><p>From first sketch to paying users, with the boring parts built right.</p><span class="f"><span>from $7,500</span><span>8–12 wks</span></span></div>
+    <div class="svc rv"><span class="n">04</span><h3>White-label development</h3><p>Senior developers under your agency's name. NDA first.</p><span class="f"><span>from $3,200/mo</span><span>Ongoing</span></span></div>
+    <div class="svc rv"><span class="n">05</span><h3>Branding &amp; identity</h3><p>Marks, systems and guidelines that survive real use.</p><span class="f"><span>Scoped</span><span>2–4 wks</span></span></div>
+    <div class="svc rv"><span class="n">06</span><h3>SEO &amp; performance</h3><p>Core Web Vitals, technical SEO and local search, measured.</p><span class="f"><span>Scoped</span><span>Ongoing</span></span></div>
+  </div>
+</section>
+
+<section class="doors" id="agencies">
+  <img class="ghost" src="/images/brand/logo-mark-transparent.webp" alt="">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">03 — Two ways to hire us</span><h2>Your brand, or your clients'.</h2></div>
+    <div class="doors-grid">
+      <div class="door rv">
+        <span class="mono">For brands</span>
+        <h3>You've outgrown<br><span>the template.</span></h3>
+        <ul><li>A custom build your team can edit without a developer</li><li>Fixed price agreed in writing before work starts</li><li>Staging link from week one, code in your name</li></ul>
+        <a class="btn btn-w" href="#contact">Start a project <span class="arr">→</span></a>
+      </div>
+      <div class="door rv">
+        <span class="mono">For agencies · white-label</span>
+        <h3>You sell it.<br><span>We build it, quietly.</span></h3>
+        <ul><li>Dedicated developer days every month, in your tools and Slack</li><li>NDA first, clean IP transfer at handover</li><li>Scale up or pause with 30 days' notice</li></ul>
+        <a class="btn btn-o" href="#contact">Partner with us <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founder" id="about">
+  <div class="wrap founder-grid">
+    <span class="mono rv">04 — From the founder</span>
+    <blockquote class="rv">“The $10 logo buyer moved to AI. <span class="soft">The clients we work for want someone who takes a real business problem off their plate</span>, at a price that doesn't move after you sign.”</blockquote>
+    <div class="sig rv"><span class="ph">HT</span><div><b>Huzaifah Tajamul</b><span class="mono">Founder, OctanSoft</span></div></div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">05 — Clients, on camera</span><h2>Five stars, with names and faces.</h2></div>
+    <div class="rev-grid">
+      <figure class="rev rv"><div class="face"><img src="/images/films/mondar-chaudhary.webp" alt="Mondar Chaudhary" loading="lazy"><span class="play">Watch · 1 min</span></div>
+        <blockquote>“Huzaifah and his team are fantastic. Definitely the guys to go to.”</blockquote><figcaption><b>Mondar Chaudhary</b> · Founder, Plethora Farms</figcaption></figure>
+      <figure class="rev rv"><div class="face"><img src="/images/films/juan-rodriguez.webp" alt="Juan Rodriguez" loading="lazy"><span class="play">Watch · 1 min</span></div>
+        <blockquote>“Responsive, cooperative, and willing to work through the details.”</blockquote><figcaption><b>Juan Rodriguez</b> · Founder, Precision Vector Solutions</figcaption></figure>
+      <figure class="rev rv"><div class="face"><img src="/images/films/tyrell.webp" alt="Tyrell" loading="lazy"><span class="play">Watch · 1 min</span></div>
+        <blockquote>“They built the DJ Hub from scratch, end to end. The team is outstanding.”</blockquote><figcaption><b>Tyrell</b> · Founder, The DJ Hub</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <span class="mono rv">06 — Next step</span>
+    <h2 class="rv" style="margin-top:28px">Have a build<br>in mind? <a href="mailto:contact@octansoft.com">Talk to us<span class="arr">↗</span></a></h2>
+    <div class="closing-row rv">
+      <div><span class="mono">Email</span><b>contact@octansoft.com</b></div>
+      <div><span class="mono">WhatsApp</span><b>+92 313 4819147</b></div>
+      <div><span class="mono">US line</span><b>+1 782-222-2490</b></div>
+      <div><span class="mono">Studio</span><b>Park View City, Lahore</b></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="mono">© 2026 OctanSoft</span><span class="mono">LinkedIn · Instagram · Facebook</span><span class="mono">Privacy · Terms</span></div></footer>
+
+<script>
+const hdr=document.getElementById('hdr'),mark=document.getElementById('mark');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('solid',y>30);
+  if(!rm&&y<innerHeight*1.2){mark.style.setProperty('--py',(y*.12)+'px');mark.style.setProperty('--rot',(y*-.006)+'deg')}},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.hero')?i*0.07:0)+'s';io.observe(el)});
+</script>
+</body>
+</html>

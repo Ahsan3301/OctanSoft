@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctanSoft — Concept A: The Octant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#EEEAE2; --bone-2:#E4DFD4; --ink:#0E0F12; --ink-2:#4A4A4F; --rule:rgba(14,15,18,.14);
+  --sig:#FF4A1C;
+  --cut:18px;
+  --gut:clamp(20px,3.2vw,48px);
+  --disp:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- the visible 8-column grid ---------- */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;padding:0 var(--gut)}
+.grid-bg div{height:100%;display:grid;grid-template-columns:repeat(8,1fr);border-left:1px solid var(--rule)}
+.grid-bg span{border-right:1px solid var(--rule)}
+.wrap{position:relative;z-index:1;padding:0 var(--gut)}
+.g8{display:grid;grid-template-columns:repeat(8,1fr)}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sig{color:var(--sig)}
+
+/* cut corner signature (top-right 45°) */
+.cut{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.cut-bl{clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(238,234,226,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+header .g8{align-items:center;height:68px}
+.brand{grid-column:1/3;display:flex;align-items:center;gap:10px;font:700 19px var(--disp);letter-spacing:-.02em}
+.brand img{height:26px;width:auto}
+nav{grid-column:3/7;display:flex;gap:0}
+nav a{flex:1;padding-left:14px;font:500 14px var(--body);color:var(--ink-2);transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav a b{font:500 10px var(--mono);color:var(--sig);margin-right:6px;font-weight:500}
+.hcta{grid-column:7/9;justify-self:end}
+
+.btn{--cut:12px;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;font:600 15px var(--body);background:var(--ink);color:var(--bone);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);transition:background .25s}
+.btn:hover{background:var(--sig)}
+.btn .ar{transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);clip-path:none;position:relative}
+.btn.ghost:hover{background:var(--ink);color:var(--bone)}
+.btn.sm{padding:10px 16px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{padding-top:56px;padding-bottom:0;border-bottom:1px solid var(--rule)}
+.sheet-meta{display:grid;grid-template-columns:repeat(8,1fr);padding-bottom:28px;color:var(--ink-2)}
+.sheet-meta span{padding-left:14px}
+.sheet-meta span:first-child{padding-left:0}
+.hero-body{display:grid;grid-template-columns:repeat(8,1fr);align-items:end}
+.hero-copy{grid-column:1/6;padding-bottom:56px;position:relative;z-index:2}
+h1{font:600 clamp(48px,7.6vw,124px)/.9 var(--disp);letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--sig)}
+h1 .l{display:block;overflow:hidden}
+h1 .l>span{display:block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.7,.1,1) forwards}
+h1 .l:nth-child(2)>span{animation-delay:.08s}
+h1 .l:nth-child(3)>span{animation-delay:.16s}
+@keyframes rise{to{transform:none}}
+.sub{margin-top:32px;max-width:520px;font-size:19px;line-height:1.5;color:var(--ink-2)}
+.sub strong{color:var(--ink);font-weight:600}
+.ctas{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.drawing{grid-column:5/9;grid-row:1;align-self:stretch;position:relative;margin-right:calc(var(--gut) * -1)}
+.drawing svg{width:100%;height:auto;display:block}
+.drawing .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.6,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.drawing .fade{opacity:0;animation:fade .8s ease 1.6s forwards}
+@keyframes fade{to{opacity:1}}
+.sweep{transform-origin:200px 520px;animation:sweep 9s ease-in-out 2.4s infinite alternate}
+@keyframes sweep{from{transform:rotate(0)}to{transform:rotate(-45deg)}}
+
+.proof{display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid var(--ink)}
+.proof div{grid-column:span 2;padding:22px 14px 26px;border-right:1px solid var(--rule)}
+.proof div:first-child{padding-left:0}
+.proof div:last-child{border-right:0}
+.proof b{display:block;font:600 clamp(30px,3.2vw,46px)/1 var(--disp);letter-spacing:-.03em}
+.proof b sup{font-size:.45em;color:var(--sig);vertical-align:top;margin-left:2px}
+.proof span{display:block;margin-top:8px;color:var(--ink-2)}
+
+/* ---------- section head ---------- */
+.shead{display:grid;grid-template-columns:repeat(8,1fr);padding:110px 0 40px;align-items:end}
+.shead .idx{grid-column:1/2;color:var(--ink-2)}
+.shead h2{grid-column:2/7;font:600 clamp(36px,4.6vw,68px)/.95 var(--disp);letter-spacing:-.035em}
+.shead p{grid-column:7/9;color:var(--ink-2);font-size:15px;padding-left:14px}
+
+/* ---------- work ---------- */
+.work{display:grid;grid-template-columns:repeat(8,1fr);row-gap:96px;padding-bottom:40px}
+.case{position:relative}
+.case .frame{position:relative;overflow:hidden;background:var(--bone-2);--cut:44px}
+.case .frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.case:hover .frame img{transform:scale(1.025)}
+.case .frame::after{content:"";position:absolute;top:0;right:0;width:62px;height:62px;background:linear-gradient(225deg,var(--sig) 0 50%,transparent 50%);transform:translate(100%,-100%);transition:transform .35s ease}
+.case:hover .frame::after{transform:translate(18px,-18px)}
+.case .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin-top:20px;align-items:baseline}
+.case .num{font:500 12px var(--mono);color:var(--sig)}
+.case h3{font:600 clamp(24px,2.2vw,32px)/1.05 var(--disp);letter-spacing:-.025em}
+.case .out{grid-column:2;font-size:16px;color:var(--ink-2);max-width:46ch}
+.case .out b{color:var(--ink);font-weight:600}
+.case .tags{grid-column:2;margin-top:6px;color:var(--ink-2)}
+.c1{grid-column:1/6}
+.c2{grid-column:6/9;align-self:end}
+.c2 .frame img{aspect-ratio:4/5}
+.c3{grid-column:3/9}
+.c3 .frame{--cut:44px}
+.c3 .frame.cut-bl{}
+
+/* ---------- services ---------- */
+.svc{position:relative;border-top:1px solid var(--ink);margin-bottom:120px}
+.svc-row{display:grid;grid-template-columns:repeat(8,1fr);align-items:center;border-bottom:1px solid var(--rule);padding:26px 0;position:relative;cursor:default}
+.svc-row .n{grid-column:1/2;font:500 12px var(--mono);color:var(--ink-2);transition:color .2s}
+.svc-row h4{grid-column:2/6;font:600 clamp(28px,3.4vw,52px)/1 var(--disp);letter-spacing:-.035em;transition:transform .45s cubic-bezier(.2,.7,.1,1),color .2s}
+.svc-row p{grid-column:6/8;font-size:14px;color:var(--ink-2);padding-left:14px}
+.svc-row .go{grid-column:8/9;justify-self:end;width:40px;height:40px;display:grid;place-items:center;--cut:10px;background:transparent;box-shadow:inset 0 0 0 1px var(--rule);transition:background .2s}
+.svc-row::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--sig);transition:width .6s cubic-bezier(.2,.7,.1,1)}
+.svc-row:hover::before{width:100%}
+.svc-row:hover .n{color:var(--sig)}
+.svc-row:hover h4{transform:translateX(18px)}
+.svc-row:hover .go{background:var(--ink);color:var(--bone)}
+.peek{position:fixed;left:0;top:0;width:340px;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.1,1);--cut:26px}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.peek .cap{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--bone);padding:6px 10px}
+
+/* ---------- CTA + footer ---------- */
+.close{background:var(--ink);color:var(--bone);position:relative;z-index:1;--cut:60px;margin:0 var(--gut)}
+.close .g8{padding:84px 0 72px}
+.close h2{grid-column:1/6;padding-left:clamp(20px,3vw,48px);font:600 clamp(40px,5.6vw,88px)/.92 var(--disp);letter-spacing:-.04em}
+.close h2 em{font-style:normal;color:var(--sig)}
+.close .side{grid-column:6/9;align-self:end;padding-right:clamp(20px,3vw,48px)}
+.close .side p{color:#A9A79F;margin-bottom:24px}
+.close .btn{background:var(--sig);color:var(--ink)}
+.close .btn:hover{background:var(--bone)}
+footer .g8{padding:28px 0 36px;color:var(--ink-2)}
+footer .g8>*{grid-column:span 2}
+footer .g8>*:not(:first-child){padding-left:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  nav{display:none}
+  .brand{grid-column:1/5}.hcta{grid-column:5/9}
+  .hero-copy{grid-column:1/9}
+  .drawing{grid-column:1/9;grid-row:auto;margin:0 calc(var(--gut) * -1) 0 20%}
+  .shead .idx{grid-column:1/9;margin-bottom:16px}.shead h2{grid-column:1/9}.shead p{grid-column:1/9;padding:16px 0 0}
+  .c1,.c2,.c3{grid-column:1/9}.c2 .frame img{aspect-ratio:16/10}
+  .svc-row h4{grid-column:2/8}.svc-row p{grid-column:2/8;padding:8px 0 0;grid-row:2}.svc-row .go{grid-row:1}
+  .close h2,.close .side{grid-column:1/9;padding:0 28px}.close .side{margin-top:32px}
+  .peek{display:none}
+}
+@media (max-width:600px){
+  .grid-bg div{grid-template-columns:repeat(4,1fr)}
+  .grid-bg span:nth-child(n+5){display:none}
+  .sheet-meta span:nth-child(n+3){display:none}.sheet-meta span{grid-column:span 4}
+  .proof div{grid-column:span 4;border-bottom:1px solid var(--rule)}
+  .proof div:nth-child(odd){padding-left:0}
+  .proof div:nth-child(even){border-right:0}
+  .hcta .btn{padding:9px 12px;font-size:13px}
+  .ctas .btn{flex:1;justify-content:center}
+  .svc-row .n{grid-column:1/9;margin-bottom:8px}.svc-row h4,.svc-row p{grid-column:1/8}.svc-row .go{grid-column:8;grid-row:2;width:34px;height:34px}.svc-row p{grid-row:3}
+  footer .g8>*{grid-column:span 4;padding:6px 0!important}
+  .case .meta{grid-template-columns:1fr}.case .out,.case .tags{grid-column:1}
+  .drawing{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 .l>span{transform:none}.drawing .draw{stroke-dashoffset:0}.drawing .fade{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+<header>
+  <div class="wrap"><div class="g8">
+    <a class="brand" href="#"><img src="/images/brand/logo-mark-transparent.webp" alt="">OctanSoft</a>
+    <nav>
+      <a href="#work"><b>01</b>Work</a>
+      <a href="#services"><b>02</b>Services</a>
+      <a href="#partners"><b>03</b>Agencies</a>
+      <a href="#contact"><b>04</b>Contact</a>
+    </nav>
+    <div class="hcta"><a class="btn sm" href="#contact">Start a project <span class="ar">→</span></a></div>
+  </div></div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="sheet-meta mono">
+    <span>Sheet A / 01</span>
+    <span>Lahore, PK — 31.52°N</span>
+    <span>Scale 1:1</span>
+    <span>Rev. 2026</span>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-copy">
+      <h1><span class="l"><span>Websites built</span></span><span class="l"><span>to a tolerance,</span></span><span class="l"><span>not a <em>vibe.</em></span></span></h1>
+      <p class="sub">WordPress, SaaS and custom web apps for brands in the US, UK, Europe and the Gulf, plus white-label builds for agencies. <strong>12 shipped. $250K+ billed. Zero fluff.</strong></p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Book a 20-min call <span class="ar">→</span></a>
+        <a class="btn ghost" href="#work">See shipped work</a>
+      </div>
+    </div>
+
+    <div class="drawing" aria-hidden="true">
+      <svg viewBox="0 0 560 600" fill="none" stroke="#0E0F12" stroke-width="1" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing=".5">
+        <!-- construction circle -->
+        <circle cx="200" cy="520" r="340" stroke-opacity=".18" stroke-dasharray="2 5"/>
+        <circle cx="200" cy="520" r="230" stroke-opacity=".18" stroke-dasharray="2 5"/>
+        <!-- 8 radial divisions -->
+        <g stroke-opacity=".22">
+          <line x1="200" y1="520" x2="540" y2="520"/>
+          <line x1="200" y1="520" x2="440.4" y2="279.6"/>
+          <line x1="200" y1="520" x2="200" y2="180"/>
+          <line x1="200" y1="520" x2="-40.4" y2="279.6"/>
+        </g>
+        <!-- the octant: 45° sector, solid -->
+        <path class="draw" style="--len:820" d="M200 520 L540 520 A340 340 0 0 0 440.4 279.6 Z" stroke-width="1.5"/>
+        <path class="fade" d="M200 520 L540 520 A340 340 0 0 0 440.4 279.6 Z" fill="#FF4A1C" fill-opacity=".9" stroke="none"/>
+        <!-- inner arc -->
+        <path class="draw" style="--len:200" d="M430 520 A230 230 0 0 0 362.6 357.4" stroke-width="1"/>
+        <!-- angle arc -->
+        <path class="draw" style="--len:60" d="M260 520 A60 60 0 0 0 242.4 477.6" stroke="#0E0F12"/>
+        <text class="fade" x="270" y="500" fill="#0E0F12" stroke="none">45.000°</text>
+        <!-- sweep arm -->
+        <g class="sweep"><line x1="200" y1="520" x2="540" y2="520" stroke="#0E0F12" stroke-width="1.5"/><circle cx="540" cy="520" r="4" fill="#EEEAE2" stroke="#0E0F12"/></g>
+        <!-- center -->
+        <circle cx="200" cy="520" r="5" fill="#0E0F12"/>
+        <line x1="185" y1="520" x2="215" y2="520"/><line x1="200" y1="505" x2="200" y2="535"/>
+        <!-- dimension: radius -->
+        <g class="fade" stroke-opacity=".7">
+          <line x1="200" y1="560" x2="540" y2="560"/>
+          <line x1="200" y1="552" x2="200" y2="568"/><line x1="540" y1="552" x2="540" y2="568"/>
+          <path d="M200 560 l8 -3 v6 z M540 560 l-8 -3 v6 z" fill="#0E0F12" stroke="none"/>
+          <rect x="336" y="553" width="68" height="14" fill="#EEEAE2" stroke="none"/>
+          <text x="341" y="563" fill="#0E0F12" stroke="none">R 340.00</text>
+        </g>
+        <!-- annotations -->
+        <g class="fade" fill="#0E0F12" stroke="none">
+          <text x="214" y="540">O (0,0)</text>
+          <text x="448" y="272">P₁ — 1/8 · 2π</text>
+          <text x="392" y="350" fill="#0E0F12">r = 230</text>
+          <text x="20" y="40" fill-opacity=".55">FIG. 01 — THE OCTANT</text>
+          <text x="20" y="54" fill-opacity=".55">1 OF 8 EQUAL SECTORS</text>
+        </g>
+        <g class="fade" stroke-opacity=".5">
+          <line x1="440.4" y1="279.6" x2="470" y2="250"/>
+          <line x1="20" y1="62" x2="160" y2="62"/>
+        </g>
+        <!-- tick ring -->
+        <g class="fade" stroke-opacity=".5" id="ticks"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div><b>$250K<sup>+</sup></b><span class="mono">Revenue shipped</span></div>
+    <div><b>5.0<sup>★</sup></b><span class="mono">6 Google reviews</span></div>
+    <div><b>12</b><span class="mono">Projects live</span></div>
+    <div><b>4</b><span class="mono">Markets · US UK EU Gulf</span></div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <div class="shead">
+    <span class="idx mono"><span class="sig">§01</span> / Selected work</span>
+    <h2>Three builds. Measured by what they did after launch.</h2>
+    <p>No mockups, no concept shots. Live sites, real clients, numbers they can check.</p>
+  </div>
+
+  <div class="work">
+    <a class="case c1" href="#">
+      <div class="frame cut"><img src="/images/work/arlington-auto-care.webp" alt="Arlington Auto Care website" loading="lazy"></div>
+      <div class="meta">
+        <span class="num">W—01</span><h3>Arlington Auto Care</h3>
+        <p class="out">Local service site rebuilt for bookings. <b>Calls and quote requests now lead the page</b>, not the logo.</p>
+        <span class="tags mono">WordPress · US · Lead gen</span>
+      </div>
+    </a>
+    <a class="case c2" href="#">
+      <div class="frame cut"><img src="/images/work/callvix.webp" alt="Callvix website" loading="lazy"></div>
+      <div class="meta">
+        <span class="num">W—02</span><h3>Callvix</h3>
+        <p class="out">SaaS marketing site with a <b>pricing flow built to convert trials</b>.</p>
+        <span class="tags mono">SaaS · Product site</span>
+      </div>
+    </a>
+    <a class="case c3" href="#">
+      <div class="frame cut"><img src="/images/work/gobi-overland.webp" alt="Gobi Overland website" loading="lazy"></div>
+      <div class="meta">
+        <span class="num">W—03</span><h3>Gobi Overland</h3>
+        <p class="out">Expedition brand, heavy imagery, <b>fast on a phone in the middle of nowhere</b>.</p>
+        <span class="tags mono">Custom WordPress · Travel</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="services" class="wrap">
+  <div class="shead">
+    <span class="idx mono"><span class="sig">§02</span> / Services</span>
+    <h2>Six things we do. Nothing else.</h2>
+    <p>Hover a line to see one we shipped.</p>
+  </div>
+  <div class="svc">
+    <div class="svc-row" data-img="/images/work/summerland-pools.webp" data-cap="Summerland Pools"><span class="n">S/01</span><h4>WordPress builds</h4><p>Custom themes, Gutenberg blocks, no page-builder bloat.</p><span class="go cut">→</span></div>
+    <div class="svc-row" data-img="/images/work/odeeo.webp" data-cap="Odeeo"><span class="n">S/02</span><h4>SaaS &amp; web apps</h4><p>Dashboards, portals, auth, billing. Built to scale past v1.</p><span class="go cut">→</span></div>
+    <div class="svc-row" data-img="/images/work/ironclad-cases.webp" data-cap="Ironclad Cases"><span class="n">S/03</span><h4>E-commerce</h4><p>WooCommerce and headless stores that check out fast.</p><span class="go cut">→</span></div>
+    <div class="svc-row" data-img="/images/work/one-click-bookkeeping.webp" data-cap="One Click Bookkeeping"><span class="n">S/04</span><h4>Redesigns &amp; rebuilds</h4><p>Keep the SEO, lose the debt. Migration included.</p><span class="go cut">→</span></div>
+    <div class="svc-row" id="partners" data-img="/images/work/forkis.webp" data-cap="Forkis"><span class="n">S/05</span><h4>White-label for agencies</h4><p>Your brand on the invoice. Our team on the code. NDA by default.</p><span class="go cut">→</span></div>
+    <div class="svc-row" data-img="/images/work/allexir-365-health.webp" data-cap="Allexir 365 Health"><span class="n">S/06</span><h4>Care &amp; performance</h4><p>Updates, uptime, Core Web Vitals. Monthly, measured.</p><span class="go cut">→</span></div>
+  </div>
+</section>
+
+<section id="contact" class="close cut">
+  <div class="g8">
+    <h2>One call. A fixed quote. <em>A ship date.</em></h2>
+    <div class="side">
+      <p>Talk directly with Huzaifah Tajamul, founder. You get a scope, a price and a date, in writing, within 48 hours.</p>
+      <a class="btn" href="#">Book the call <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="g8 mono">
+    <span>© 2026 OctanSoft</span>
+    <span>Lahore → Worldwide</span>
+    <span>hello@octansoft.com</span>
+    <span>Sheet A / 01 — End</span>
+  </div>
+</footer>
+
+<div class="peek cut" id="peek"><img alt=""><span class="cap mono"></span></div>
+
+<script>
+// tick ring on the octant arc (every 1.5°)
+(function(){
+  var g=document.getElementById('ticks'),cx=200,cy=520,r=340,s='';
+  for(var a=0;a<=45;a+=1.5){var t=a*Math.PI/180,l=(a%15===0)?14:6;
+    s+='<line x1="'+(cx+r*Math.cos(t))+'" y1="'+(cy-r*Math.sin(t))+'" x2="'+(cx+(r+l)*Math.cos(t))+'" y2="'+(cy-(r+l)*Math.sin(t))+'"/>';}
+  g.innerHTML=s;
+})();
+// service hover peek
+(function(){
+  var p=document.getElementById('peek'),img=p.querySelector('img'),cap=p.querySelector('.cap'),x=0,y=0,tx=0,ty=0;
+  document.querySelectorAll('.svc-row').forEach(function(r){
+    r.addEventListener('mouseenter',function(){img.src=r.dataset.img;cap.textContent=r.dataset.cap;p.classList.add('on')});
+    r.addEventListener('mouseleave',function(){p.classList.remove('on')});
+  });
+  addEventListener('mousemove',function(e){tx=e.clientX+200;ty=e.clientY});
+  (function loop(){x+=(tx-x)*.15;y+=(ty-y)*.15;p.style.left=x+'px';p.style.top=y+'px';requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
