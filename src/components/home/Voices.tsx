@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { clientStories } from "@/content/testimonials";
+import { VoiceCard } from "./VoiceCard";
 
 const filmSlugs = ["mondar-chaudhary", "juan-rodriguez", "tyrell"];
 const founderLine: Record<string, string> = {
@@ -24,11 +25,7 @@ export function Voices() {
         </div>
         <div className="vgrid">
           {films.map((s) => (
-            <Link key={s.slug} className="vid cut rv" href="/client-stories/">
-              <Image src={`/images/films/${s.slug}.webp`} alt="" width={720} height={1120} sizes="(max-width: 600px) 90vw, 300px" />
-              <span className="pl cut" aria-hidden="true" />
-              <span className="who"><b>{s.name}</b><span>{founderLine[s.slug]}</span></span>
-            </Link>
+            <VoiceCard key={s.slug} story={s} line={founderLine[s.slug]} />
           ))}
           {review && (
             <div className="review cut rv">
