@@ -136,7 +136,7 @@ export default function PricingPage() {
       </section>
 
       <section className="ip-sec ip-white" style={{ paddingBottom: 120 }}>
-        <div className="wrap ip-2col faq">
+        <div className="wrap ip-2col ip-faqgrid">
           <IpHead
             kicker="Pricing questions"
             title={<>Money questions, <b className="g">answered straight.</b></>}

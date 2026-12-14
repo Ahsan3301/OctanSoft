@@ -219,10 +219,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* FAQ */}
       <section className="ip-sec ip-pale">
-        <div className="wrap ip-2col faq">
+        <div className="wrap ip-2col ip-faqgrid">
           <IpHead
             kicker="Questions"
-            title={<>Questions about <b className="g">{service.name.toLowerCase()}.</b></>}
+            title={<>Questions about <b className="g">{service.name}.</b></>}
             sub="The three that come up most for this service. The rest are answered on the first call."
           />
           <IpFaq faqs={serviceFaqs} />
@@ -249,7 +249,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <IpCta
         guarantees={false}
-        title={`Start ${service.name.toLowerCase()} with a fixed price.`}
+        title={`Start your ${service.name} project with a fixed price.`}
         lead="Tell us the problem in a few lines. We reply within one working day with a written scope, a fixed price, or an honest no."
       />
     </V4Page>
