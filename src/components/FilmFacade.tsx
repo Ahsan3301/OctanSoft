@@ -36,46 +36,55 @@ function storyMeta(story: ClientStory) {
 }
 
 /**
- * Themed 9:16 film player: OctanSoft chrome around a native <video>.
- * Custom transport (play/pause, seek, mute, fullscreen), cobalt progress,
- * poster-first so no video bytes load until the dialog opens.
+ * 9:16 film player. Native <video> with a quiet custom transport:
+ * controls show while paused or when the pointer moves, then fade out.
+ * Poster-first, so no video bytes load until the dialog opens.
  */
 function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) {
   const video = story.video!;
   const videoRef = useRef<HTMLVideoElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrubbing = useRef(false);
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(video.durationSeconds);
+  const [chrome, setChrome] = useState(true);
 
   const play = useCallback(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.play().catch(() => {
-      /* autoplay refused: poster + play button remain */
+    videoRef.current?.play().catch(() => {
+      /* autoplay refused: play button stays visible */
     });
   }, []);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (active) {
-      play();
-    } else {
-      v.pause();
-    }
+    if (active) play();
+    else v.pause();
   }, [active, play]);
+
+  useEffect(() => () => {
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+  }, []);
+
+  const wake = useCallback(() => {
+    setChrome(true);
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    hideTimer.current = setTimeout(() => {
+      if (!scrubbing.current && videoRef.current && !videoRef.current.paused) setChrome(false);
+    }, 2200);
+  }, []);
 
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) play();
     else v.pause();
+    wake();
   };
 
-  const scrubbing = useRef(false);
   const seekTo = (el: HTMLElement, clientX: number) => {
     const v = videoRef.current;
     const d = duration || v?.duration || 0;
@@ -101,6 +110,7 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
   };
   const onBarUp = () => {
     scrubbing.current = false;
+    wake();
   };
 
   const toggleFullscreen = () => {
@@ -110,12 +120,18 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
     else el.requestFullscreen?.().catch(() => {});
   };
 
-  const progress = duration ? (time / duration) * 100 : 0;
+  const progress = duration ? Math.min(100, (time / duration) * 100) : 0;
+  const showChrome = chrome || !playing;
+  const iconBtn =
+    "flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/15 hover:text-white";
 
   return (
     <div
       ref={frameRef}
-      className="rounded-[14px] relative mx-auto aspect-[9/16] h-[min(72vh,600px)] w-auto max-w-full overflow-hidden bg-black border border-line"
+      onPointerMove={wake}
+      onPointerLeave={() => playing && setChrome(false)}
+      className="film-player relative aspect-[9/16] h-full max-h-full w-auto max-w-full overflow-hidden rounded-xl bg-black"
+      style={{ cursor: showChrome ? "default" : "none" }}
     >
       <video
         ref={videoRef}
@@ -124,12 +140,15 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
         preload="none"
         playsInline
         muted={muted}
-        className="absolute inset-0 h-full w-full object-contain"
+        className="absolute inset-0 h-full w-full object-cover"
         onPlay={() => {
           setPlaying(true);
-          setStarted(true);
+          wake();
         }}
-        onPause={() => setPlaying(false)}
+        onPause={() => {
+          setPlaying(false);
+          setChrome(true);
+        }}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || video.durationSeconds)}
         onEnded={() => setPlaying(false)}
@@ -141,40 +160,33 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
         )}
       </video>
 
-      {/* top chrome */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-ink/70 to-transparent px-4 pb-6 pt-3">
-        <span className="data-mono text-[10px] font-bold uppercase tracking-[0.18em] text-cream/85">
-          OctanSoft · Client story
-        </span>
-        <span className="data-mono text-[10px] tracking-[0.14em] text-cream/70">
-          {formatDuration(duration)}
-        </span>
-      </div>
-
-      {/* centre play */}
       {!playing && (
         <button
           type="button"
           onClick={toggle}
-          aria-label={started ? "Resume story" : `Watch client story: ${story.name}`}
-          className="absolute inset-0 flex items-center justify-center bg-ink/25"
+          aria-label={time > 0 ? "Resume" : `Play client story: ${story.name}`}
+          className="absolute inset-0 flex items-center justify-center bg-black/20"
         >
-          <span className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-primary text-base transition-colors duration-200 hover:bg-[#6cb4ff]">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-[#00091f] shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform duration-150 hover:scale-105">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1">
               <path d="M7 4.5v15l13-7.5-13-7.5z" />
             </svg>
           </span>
         </button>
       )}
 
-      {/* transport */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/50 to-transparent px-4 pb-3.5 pt-10">
+      <div
+        className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2.5 pt-12 transition-opacity duration-300 ${
+          showChrome ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
         <div
           role="slider"
           aria-label="Seek"
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(time)}
+          aria-valuetext={`${formatDuration(time)} of ${formatDuration(duration)}`}
           tabIndex={0}
           onPointerDown={onBarDown}
           onPointerMove={onBarMove}
@@ -188,28 +200,24 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
             if (e.key === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5);
             setTime(v.currentTime);
           }}
-          className="group/bar relative h-6 cursor-pointer touch-none select-none"
+          className="group/bar relative mx-1 h-5 cursor-pointer touch-none select-none"
         >
-          <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-cream/25" />
+          <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5" />
           <span
-            className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 bg-primary"
+            className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white transition-[height] group-hover/bar:h-1.5"
             style={{ width: `${progress}%` }}
           />
           <span
-            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cream shadow transition-transform group-hover/bar:scale-125"
+            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.4)]"
             style={{ left: `${progress}%` }}
           />
         </div>
-        <div className="mt-1 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? "Pause" : "Play"}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-cream transition hover:bg-cream/15"
-          >
+        <div className="flex items-center gap-1">
+          <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className={iconBtn}>
             {playing ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                <rect x="6" y="4.5" width="4" height="15" rx="1" />
+                <rect x="14" y="4.5" width="4" height="15" rx="1" />
               </svg>
             ) : (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -217,33 +225,23 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
               </svg>
             )}
           </button>
-          <span className="data-mono text-[11px] text-cream/85">
-            {formatDuration(time)} / {formatDuration(duration)}
+          <span className="px-1 text-[12px] font-medium tabular-nums text-white/90">
+            {formatDuration(time)} <span className="text-white/50">/ {formatDuration(duration)}</span>
           </span>
-          <span className="ml-auto flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              aria-label={muted ? "Unmute" : "Mute"}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-cream transition hover:bg-cream/15"
-            >
+          <span className="ml-auto flex items-center">
+            <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className={iconBtn}>
               {muted ? (
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M11 5L6 9H3v6h3l5 4V5zM16 9l6 6M22 9l-6 6" />
                 </svg>
               ) : (
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
                 </svg>
               )}
             </button>
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              aria-label="Fullscreen"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-cream transition hover:bg-cream/15"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <button type="button" onClick={toggleFullscreen} aria-label="Fullscreen" className={iconBtn}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
               </svg>
             </button>
@@ -264,10 +262,9 @@ export function StoryDialog({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [showTranscript, setShowTranscript] = useState(false);
 
-  // Dialog content (player, transcript) mounts on first open only,
-  // so closed dialogs cost nothing at page load. Latch during render
-  // so the first open mounts content in the same commit.
+  // Content mounts on first open only, so closed dialogs cost nothing.
   const [mounted, setMounted] = useState(false);
   if (open && !mounted) setMounted(true);
 
@@ -278,6 +275,9 @@ export function StoryDialog({
     if (!open && d.open) d.close();
   }, [open]);
 
+  const meta = storyMeta(story);
+  const hasFile = story.video?.kind === "file";
+
   return (
     <dialog
       ref={dialogRef}
@@ -285,71 +285,100 @@ export function StoryDialog({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="border border-line bg-card m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
+      className="story-dialog m-auto w-[min(94vw,980px)] max-w-none overflow-visible rounded-2xl border border-white/10 bg-[#00091f] p-0 text-left text-[#c6d2e6] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] backdrop:bg-[#00091f]/80 backdrop:backdrop-blur-md max-md:max-h-[92vh] max-md:overflow-y-auto"
       aria-label={`Client story: ${story.name}`}
     >
       {mounted && (
-      <div className="relative p-6 sm:p-9">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <Stars />
-            <h3 className="font-display mt-3 text-3xl">{story.name}</h3>
-            <p className="data-mono mt-1.5 text-cream/75">
-              {[storyMeta(story), story.source].filter(Boolean).join(" · ")}
-            </p>
-          </div>
+        <div className="relative grid md:h-[min(86vh,720px)] md:grid-cols-[auto_1fr]">
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-text hover:bg-panel"
             aria-label="Close"
+            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-4 md:top-4"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </button>
-        </div>
 
-        {story.video ? (
-          <div className="mt-7 grid items-start gap-7 md:grid-cols-[auto_1fr]">
-            {story.video.kind === "file" ? (
-              <FilmPlayer story={story} active={open} />
-            ) : (
-              <iframe
-                title={`Client story: ${story.name}`}
-                src={
-                  story.video.kind === "youtube"
-                    ? `https://www.youtube-nocookie.com/embed/${story.video.src}?autoplay=1&rel=0`
-                    : `https://player.vimeo.com/video/${story.video.src}?autoplay=1`
-                }
-                className="rounded-[14px] mx-auto aspect-[9/16] h-[min(68vh,560px)] w-auto max-w-full bg-black"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
+          {story.video && (
+            <div className="flex justify-center p-3 max-md:aspect-[9/16] max-md:max-h-[70vh] md:h-full md:p-4 md:pr-0">
+              {hasFile ? (
+                <FilmPlayer story={story} active={open} />
+              ) : (
+                <iframe
+                  title={`Client story: ${story.name}`}
+                  src={
+                    story.video.kind === "youtube"
+                      ? `https://www.youtube-nocookie.com/embed/${story.video.src}?autoplay=1&rel=0`
+                      : `https://player.vimeo.com/video/${story.video.src}?autoplay=1`
+                  }
+                  className="aspect-[9/16] h-full w-auto max-w-full rounded-xl bg-black"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              )}
+            </div>
+          )}
+
+          <div className="flex min-h-0 flex-col p-6 pt-5 md:overflow-y-auto md:p-10 md:pr-14">
+            <div className="flex items-center gap-3 text-[13px] font-medium text-[#86a5cf]">
+              <Stars className="h-3.5 w-3.5" />
+              <span>
+                {story.video ? `Client story · ${formatDuration(story.video.durationSeconds)}` : "Google review"}
+              </span>
+            </div>
+            <h3 className="mt-4 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-white md:text-[34px]">
+              {story.name}
+            </h3>
+            {meta && <p className="mt-1 text-[15px] text-[#86a5cf]">{meta}</p>}
+
+            <blockquote className="mt-7 border-l-2 border-[#3d9bff] pl-5 text-[20px] font-medium leading-[1.4] tracking-[-0.01em] text-white md:text-[22px]">
+              “{story.video ? story.pullQuote : story.quote}”
+            </blockquote>
+
+            {story.video && (
+              <>
+                <p className="mt-6 text-[15px] leading-relaxed text-[#b9c6dc]">{story.quote}</p>
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setShowTranscript((s) => !s)}
+                    aria-expanded={showTranscript}
+                    className="flex w-full items-center justify-between text-left text-[14px] font-semibold text-white"
+                  >
+                    Full transcript
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                      className={`text-[#86a5cf] transition-transform duration-200 ${showTranscript ? "rotate-180" : ""}`}
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                  {showTranscript && (
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#9fb2d0]">{story.video.transcript}</p>
+                  )}
+                </div>
+              </>
             )}
-            <div>
-              <p className="client-voice text-[1.35rem] leading-snug text-cream">“{story.pullQuote}”</p>
-              <p className="mt-4 text-[15px] leading-relaxed text-cream/80">{story.quote}</p>
-              <p className="data-mono mt-5 text-cream/60">
-                CAPTIONS ARE BURNED INTO THE RECORDING · {formatDuration(story.video.durationSeconds)}
-              </p>
-              <details className="mt-4">
-                <summary className="cursor-pointer text-sm font-medium text-cream underline decoration-primary decoration-2 underline-offset-4">
-                  Read the transcript
-                </summary>
-                <p className="mt-2 text-[15px] leading-relaxed text-cream/80">{story.video.transcript}</p>
-              </details>
+
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
+              <a href="/contact/" className="btn btn-grad">
+                Start a project <span className="arr">→</span>
+              </a>
+              <span className="text-[13px] text-[#7c90b4]">
+                {story.video ? "Recorded by the client. Unedited." : "Shown in full, unedited."}
+              </span>
             </div>
           </div>
-        ) : (
-          <div className="mt-7">
-            <p className="client-voice text-[1.5rem] leading-snug text-cream">“{story.quote}”</p>
-            <p className="data-mono mt-6 inline-block border border-line rounded-lg px-3 py-1.5 text-cream/75">
-              WRITTEN GOOGLE REVIEW — SHOWN IN FULL, UNEDITED
-            </p>
-          </div>
-        )}
-      </div>
+        </div>
       )}
     </dialog>
   );
