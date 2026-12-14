@@ -114,13 +114,6 @@ export function Header() {
                 </Link>
               );
             })}
-            <span className="data-mono ml-4 hidden items-center gap-2 text-slate xl:flex" aria-label="Reply time">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-              </span>
-              REPLIES IN 24H
-            </span>
             <Magnetic>
               <Link
                 href="/contact/"

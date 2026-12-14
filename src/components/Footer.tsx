@@ -37,6 +37,7 @@ export function Footer() {
                 </span>
                 Booking new projects
               </span>
+              <span className="data-mono text-cream/60">Replies within 24h</span>
               <span className="text-cream/60">
                 <LocalTime />
               </span>
