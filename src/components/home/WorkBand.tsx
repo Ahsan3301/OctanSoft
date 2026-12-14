@@ -43,7 +43,7 @@ export function WorkBand() {
         </div>
         <Link className="tlink" href="/work/">View all projects →</Link>
       </div>
-      <div className="marquee">
+      <div className="hm-marquee">
         {[0, 1].map((copy) =>
           items.map((it) => (
             <Link

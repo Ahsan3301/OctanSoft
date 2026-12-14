@@ -144,7 +144,7 @@ export default function ClientStoriesPage() {
                 </div>
                 <p className="mt-4 text-sm text-body">{s.source}</p>
                 <Link href={`/services/${s.service}/`} className="tlink mt-3 self-start">
-                  See {serviceName(s.service).toLowerCase()} <span aria-hidden="true">→</span>
+                  See {serviceName(s.service)} <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}

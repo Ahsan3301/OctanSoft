@@ -11,7 +11,7 @@ export const homeFaqs = [
 
 export function Faq() {
   return (
-    <section className="faq">
+    <section className="hm-faq">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [faqSchema(homeFaqs)] }} />
       <div className="wrap fgrid">
         <aside className="founder cut rv">

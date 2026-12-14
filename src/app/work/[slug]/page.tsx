@@ -193,7 +193,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 )}
                 {service && (
                   <Link href={`/services/${service.slug}/`} className="btn cut" style={{ background: "var(--pale)", color: "var(--navy)" }}>
-                    The {service.name.toLowerCase()} service
+                    The {service.name} service
                   </Link>
                 )}
               </div>
