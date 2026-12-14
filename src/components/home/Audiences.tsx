@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const cards = [
@@ -22,7 +21,6 @@ export function Audiences() {
               <h3>{c.h}</h3>
               <p>{c.p}</p>
               <Link className="tlink" href={c.href}>{c.cta}</Link>
-              <Image className="ghost" src="/images/brand/logo-mark-transparent.webp" alt="" width={400} height={400} />
             </div>
           ))}
         </div>

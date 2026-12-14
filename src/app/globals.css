@@ -801,3 +801,10 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
 .v4 .cmp-foot .cmp-us .btn-grad .arr { background: var(--blue); color: #fff; }
 @media (max-width: 900px) { .v4 .cmp-foot .cmp-us .btn-grad { background: #fff; color: var(--navy); } .v4 .cmp-foot .cmp-us .btn-grad .arr { background: var(--navy); } }
 @media (max-width: 900px) { .v4 .cmp-row.cmp-cols { display: none; } }
+
+/* Logo corner only where it is the signature: services panel, Build Room, closing CTA.
+   Everything else uses calm rounded corners. */
+.cut:not(.panel):not(.room-card):not(.cta):not(.ip-cta) { clip-path: none; border-radius: clamp(10px, calc(var(--cut, 18px) * 0.7), 22px); }
+.v4 .tabs.cut, .ip-tabs.cut { border-radius: 999px; }
+.v4 .tab.cut { border-radius: 999px; }
+.v4 .panel li::before, .v4 .ip-card li::before, .v4 .ip-tick li::before, .v4 .ip-list > *::before, .v4 .ip-rows li::before, .v4 .ip-plan li::before { clip-path: none; border-radius: 50%; transform: scale(0.6); }
