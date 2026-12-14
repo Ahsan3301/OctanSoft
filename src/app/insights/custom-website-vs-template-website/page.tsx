@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { CtaBand, FaqList } from "@/components/ui";
+import { FaqList } from "@/components/ui";
+import { Reveal } from "@/components/home/Reveal";
+import { V4Cta } from "@/components/v4/work-parts";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
@@ -40,7 +42,7 @@ const rows: [string, string, string][] = [
 ];
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display mt-14 text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight text-text">{children}</h2>;
+  return <h2 className="mt-14 text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight text-white">{children}</h2>;
 }
 function P({ children }: { children: React.ReactNode }) {
   return <p className="mt-5 text-[1.0625rem] leading-[1.8] text-muted sm:text-[1.125rem]">{children}</p>;
@@ -50,6 +52,8 @@ export default function ArticlePage() {
   return (
     <>
       <ReadingProgress />
+      <Reveal />
+      <div className="v4">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -78,25 +82,25 @@ export default function ArticlePage() {
         }}
       />
 
-      <header className="border-b border-line bg-base">
-        <div className="mx-auto max-w-[1440px] px-5 pb-14 pt-32 sm:px-10 sm:pt-40">
-          <div className="rise mx-auto max-w-[68ch]">
+      <header className="hero dark">
+        <div className="wrap">
+          <div className="rv mx-auto max-w-[68ch]">
             <nav aria-label="Breadcrumb" className="text-sm">
-              <Link href="/insights/" className="font-semibold text-primary hover:text-cyan">
+              <Link href="/insights/" className="kicker" style={{ color: "var(--cyan)" }}>
                 &larr; Insights
               </Link>
             </nav>
-            <h1 className="font-display mt-6 text-h1 text-text">
-              Custom website vs template website: which is better for your business?
+            <h1 className="mt-6" style={{ fontSize: "clamp(34px, 4.4vw, 58px)", fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.06 }}>
+              Custom website vs template website: <span className="g">which is better for your business?</span>
             </h1>
-            <p className="mt-6 text-lead leading-relaxed text-muted">
+            <p className="mt-6" style={{ fontSize: 19, color: "#c6d2e6" }}>
               Both can be the right answer. The mistake is choosing by upfront
               price alone. Here is the comparison that actually decides it.
             </p>
-            <div className="mt-8 flex items-center gap-3 border-t border-line pt-6">
-              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-panel text-sm font-bold text-text">HT</span>
-              <p className="text-sm leading-snug text-muted">
-                <span className="block font-semibold text-text">Huzaifah Tajamul, Founder</span>
+            <div className="mt-8 flex items-center gap-3 pt-6" style={{ borderTop: "1px solid var(--line-d)" }}>
+              <span aria-hidden="true" className="cut flex h-11 w-11 shrink-0 items-center justify-center text-sm font-bold text-deep" style={{ background: "var(--grad)", ["--cut" as string]: "10px" }}>HT</span>
+              <p className="text-sm leading-snug" style={{ color: "#9fb2d0" }}>
+                <span className="block font-semibold text-white">Huzaifah Tajamul, Founder</span>
                 OctanSoft studio · <time dateTime="2026-12-12">12 December 2026</time> · 6 min read
               </p>
             </div>
@@ -104,7 +108,8 @@ export default function ArticlePage() {
         </div>
       </header>
 
-      <article className="mx-auto max-w-[68ch] px-5 py-14 sm:px-10 sm:py-20">
+      <div className="dark" style={{ background: "var(--deep)", padding: "96px 0 120px" }}>
+      <article className="mx-auto max-w-[68ch] px-5 sm:px-10">
         <P>
           Every business owner hits this fork. A template promises a website
           this weekend for the price of a nice dinner. A custom build asks for
@@ -125,7 +130,7 @@ export default function ArticlePage() {
           prove the offer cheaply first.
         </P>
 
-        <blockquote className="mt-10 border-l-2 border-primary pl-6 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] leading-snug text-text">
+        <blockquote className="mt-10 pl-6 text-[clamp(1.35rem,2.2vw,1.75rem)] font-medium leading-snug text-white" style={{ borderLeft: "3px solid var(--blue)" }}>
           Decide by revenue role, not by taste. If the site is a brochure,
           template it. If it is a salesperson, build it custom.
         </blockquote>
@@ -192,7 +197,7 @@ export default function ArticlePage() {
         </P>
 
         <H2>Side by side</H2>
-        <div className="reveal mt-6 overflow-x-auto rounded-xl border border-line bg-base-2">
+        <div className="reveal mt-6 cut overflow-x-auto bg-card" style={{ ["--cut" as string]: "20px" }}>
           <table className="w-full min-w-[600px] border-collapse text-left text-[15px]">
             <thead>
               <tr className="border-b border-line-2 bg-panel">
@@ -247,7 +252,7 @@ export default function ArticlePage() {
         </P>
 
         <div className="mt-14">
-          <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight text-text">Common questions</h2>
+          <h2 className="text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight text-white">Common questions</h2>
           <div className="mt-6">
             <FaqList faqs={articleFaqs} />
           </div>
@@ -255,25 +260,27 @@ export default function ArticlePage() {
 
         <p className="mt-12 border-t border-line pt-6 leading-relaxed text-muted">
           Related:{" "}
-          <Link href="/services/website-development/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
+          <Link href="/services/website-development/" className="font-semibold text-cyan underline underline-offset-4 hover:text-white">
             website development
           </Link>
           ,{" "}
-          <Link href="/pricing/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
+          <Link href="/pricing/" className="font-semibold text-cyan underline underline-offset-4 hover:text-white">
             pricing
           </Link>{" "}
           and{" "}
-          <Link href="/work/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
+          <Link href="/work/" className="font-semibold text-cyan underline underline-offset-4 hover:text-white">
             live client work
           </Link>
           .
         </p>
       </article>
+      </div>
 
-      <CtaBand
-        title="Not sure which side you are on?"
+      <V4Cta
+        title={<>Not sure which<br />side you are on?</>}
         lead="Book a free scoping call. We will look at your offer, your budget and your traffic, and tell you plainly whether a template or a custom build fits."
       />
+      </div>
     </>
   );
 }

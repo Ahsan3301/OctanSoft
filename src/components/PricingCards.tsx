@@ -11,77 +11,50 @@ const filters = [
   { id: "Partner", label: "I am an agency" },
 ] as const;
 
-/**
- * Pricing cards with a "what are you building" selector that brings the
- * matching plan forward. Featured plan stays navy; selection adds a
- * cobalt ring and lifts the card.
- */
+/** Pricing cards with a "what are you building" selector that lifts the matching plan. */
 export function PricingCards() {
   const [active, setActive] = useState<string>("all");
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="What are you building?">
+      <div className="ip-tabs cut" role="tablist" aria-label="What are you building?">
         {filters.map((f) => (
           <button
             key={f.id}
             type="button"
             role="tab"
+            className="cut"
             aria-selected={active === f.id}
             onClick={() => setActive(f.id)}
-            className={`oct-cut-sm px-4 py-2.5 font-condensed text-sm font-bold uppercase tracking-wide transition ${
-              active === f.id
-                ? "btn-gold"
-                : "border border-line text-cream hover:bg-panel"
-            }`}
           >
             {f.label}
           </button>
         ))}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="ip-plans">
         {pricing.plans.map((plan) => {
           const selected = active === plan.tier;
           const dimmed = active !== "all" && !selected;
+          const featured = "featured" in plan && plan.featured;
           return (
             <article
               key={plan.name}
-              className={`oct-cut relative flex flex-col p-7 transition-all duration-300 sm:p-8 ${
-                ("featured" in plan && plan.featured)
-                  ? "bg-base-2 text-cream ring-1 ring-primary"
-                  : "bg-panel text-coal ring-1 ring-lavender-mid"
-              } ${selected ? "ring-2 ring-cyan lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
+              className={`ip-plan cut ${featured ? "feat" : ""} ${selected ? "sel" : ""} ${dimmed ? "dim" : ""}`}
             >
-              <p className="relative">
-                <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm ${("featured" in plan && plan.featured) ? "chip-gold" : "chip-ink"}`}>
-                  {plan.name}
-                </span>
-              </p>
-              <p className="relative mt-4 font-display text-5xl font-bold">
+              <p className="nm">{plan.name}</p>
+              <p className="pr">
                 {plan.price}
-                <span className={`ml-1 text-lg font-medium ${("featured" in plan && plan.featured) ? "text-cream/60" : "text-slate"}`}>
-                  {plan.unit}
-                </span>
+                <small>{plan.unit}</small>
               </p>
-              <p className={`relative mt-3 text-[16px] leading-relaxed ${("featured" in plan && plan.featured) ? "text-cream/75" : "text-slate"}`}>
-                {plan.summary}
-              </p>
-              <ul className="relative mt-6 flex-1 space-y-2.5">
+              <p className="sm">{plan.summary}</p>
+              <ul>
                 {plan.includes.map((inc) => (
-                  <li key={inc} className={`flex gap-2.5 text-[15px] leading-relaxed ${("featured" in plan && plan.featured) ? "text-cream/85" : "text-slate"}`}>
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
-                    {inc}
-                  </li>
+                  <li key={inc}>{inc}</li>
                 ))}
               </ul>
-              <Link
-                href="/contact/"
-                className={`oct-cut-sm relative mt-8 block px-5 py-3.5 text-center font-condensed text-base font-bold uppercase tracking-wide transition-transform hover:-translate-y-px ${
-                  ("featured" in plan && plan.featured) ? "btn-gold" : "bg-base-2 text-cream ring-1 ring-line-2 hover:ring-primary"
-                }`}
-              >
-                {plan.cta}
+              <Link href="/contact/" className={`btn cut ${featured ? "btn-grad" : "btn-navy"}`}>
+                {plan.cta} <span className="arr">→</span>
               </Link>
             </article>
           );

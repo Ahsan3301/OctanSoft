@@ -9,7 +9,7 @@ const caseSlugs = new Set(caseStudies.map((c) => c.slug));
 
 /** Small section label. */
 export function Kicker({ children }: { children: ReactNode; light?: boolean }) {
-  return <p className="text-sm font-semibold text-primary">{children}</p>;
+  return <p className="kicker">{children}</p>;
 }
 
 /** Section header: small label, big tight headline, optional lead. */
@@ -17,6 +17,7 @@ export function SectionHead({
   index,
   title,
   lead,
+  light,
 }: {
   index: string;
   title: ReactNode;
@@ -26,13 +27,13 @@ export function SectionHead({
 }) {
   return (
     <div>
-      <div className="reveal"><p className="text-sm font-semibold text-primary">{index}</p></div>
+      <div className="reveal"><p className="kicker">{index}</p></div>
       <div className="reveal">
-        <h2 className="font-display mt-3 max-w-3xl text-h2 text-text">{title}</h2>
+        <h2 className={`font-display mt-4 max-w-3xl text-h2 font-semibold tracking-[-0.025em] ${light ? "text-[#27272b]" : "text-white"}`}>{title}</h2>
       </div>
       {lead && (
         <div className="reveal">
-          <p className="mt-4 max-w-2xl text-lead leading-relaxed text-muted">{lead}</p>
+          <p className={`mt-5 max-w-2xl text-lead leading-relaxed ${light ? "text-[#5d5c68]" : "text-muted"}`}>{lead}</p>
         </div>
       )}
     </div>
@@ -47,34 +48,28 @@ export function CtaBand({
   lead?: string;
 }) {
   return (
-    <section className="border-t border-line bg-base">
-      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-24">
-        <div className="relative overflow-hidden rounded-2xl border border-line-2 bg-panel px-6 py-12 sm:px-12 sm:py-16">
-          <Image src="/images/bg/cta.webp" alt="" fill loading="lazy" sizes="(max-width: 1440px) 100vw, 1360px" className="object-cover object-right opacity-60" aria-hidden="true" />
+    <section className="bg-deep py-20 sm:py-[120px]">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="cut relative overflow-hidden bg-[linear-gradient(90deg,#86a5cf_0%,#3d9bff_48%,#6ee7ff_100%)] px-6 py-12 [--cut:44px] sm:px-14 sm:py-16">
           <div className="relative">
-          <h2 className="font-display max-w-4xl text-display text-text">{title}</h2>
-          <p className="mt-5 max-w-2xl text-lead leading-relaxed text-muted">{lead}</p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/contact/" className="btn-primary rounded-lg px-6 py-3.5 text-base">
-              Book a call
-            </Link>
-            <a
-              href={site.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-secondary rounded-lg px-6 py-3.5 text-base"
-            >
-              WhatsApp us instead
-            </a>
-          </div>
-          <ul className="mt-10 grid gap-x-8 gap-y-2 text-sm text-muted sm:grid-cols-2 lg:grid-cols-4">
-            {site.guarantees.map((g) => (
-              <li key={g} className="flex gap-2">
-                <span className="text-cyan" aria-hidden="true">+</span>
-                {g}
-              </li>
-            ))}
-          </ul>
+            <h2 className="font-display max-w-3xl text-display font-semibold tracking-[-0.03em] text-navy">{title}</h2>
+            <p className="mt-5 max-w-2xl text-lead leading-relaxed text-[#0a2a63]">{lead}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/contact/" className="btn btn-navy cut">
+                Book a call <span className="arr">→</span>
+              </Link>
+              <a href={site.whatsapp} target="_blank" rel="noreferrer" className="btn btn-white cut">
+                WhatsApp us instead
+              </a>
+            </div>
+            <ul className="mt-10 grid gap-x-8 gap-y-2 text-sm text-navy sm:grid-cols-2 lg:grid-cols-4">
+              {site.guarantees.map((g) => (
+                <li key={g} className="flex gap-2">
+                  <span aria-hidden="true">+</span>
+                  {g}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -94,10 +89,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="border-b border-line bg-base">
-      <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-32 sm:px-10 sm:pt-40">
-        <p className="rise text-sm font-semibold text-primary">{index}</p>
-        <h1 className="font-display rise rise-1 mt-4 max-w-5xl text-h1 text-text">{title}</h1>
+    <section className="border-b border-line bg-hero">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <p className="rise kicker">{index}</p>
+        <h1 className="font-display rise rise-1 mt-5 max-w-5xl text-h1 font-semibold tracking-[-0.03em] text-white">{title}</h1>
         {lead && (
           <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-muted">{lead}</p>
         )}
@@ -121,7 +116,7 @@ export function WorkCard({ project, priority = false }: { project: Project; prio
             priority={priority}
           />
         ) : (
-          <span className="work-dim oct-cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
+          <span className="work-dim cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
             <Image
               src={project.image}
               alt={`${project.name} website homepage`}
@@ -134,7 +129,7 @@ export function WorkCard({ project, priority = false }: { project: Project; prio
           </span>
         )}
         <span className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="font-display text-xl text-coal">{project.name}</span>
+          <span className="font-display text-xl font-semibold text-white">{project.name}</span>
           <span className="data-mono min-w-0 text-slate">{project.sector.toUpperCase()}</span>
         </span>
         <span className="mt-1.5 block max-w-xl text-[15px] leading-relaxed text-slate">{project.summary}</span>
@@ -160,14 +155,14 @@ export function FaqList({ faqs }: { faqs: readonly { q: string; a: string }[] })
   return (
     <div className="space-y-3">
       {faqs.map((f) => (
-        <details key={f.q} className="faq group rounded-xl border border-line bg-base-2 px-5 sm:px-7">
+        <details key={f.q} className="faq group cut bg-card px-5 [--cut:16px] sm:px-7">
           <summary className="flex items-center justify-between gap-6 py-5">
-            <span className="font-wide text-lg font-semibold text-coal">{f.q}</span>
-            <span className="faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-2 text-xl font-light text-cyan" aria-hidden="true">
+            <span className="font-display text-lg font-semibold text-white">{f.q}</span>
+            <span className="faq-plus flex h-8 w-8 shrink-0 items-center justify-center border border-line-2 text-xl font-light text-cyan" aria-hidden="true">
               +
             </span>
           </summary>
-          <p className="max-w-3xl pb-6 leading-relaxed text-slate">{f.a}</p>
+          <p className="max-w-3xl pb-6 leading-relaxed text-muted">{f.a}</p>
         </details>
       ))}
     </div>
@@ -202,7 +197,7 @@ export function ProofTicker({ items }: { items: readonly string[] }) {
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-10 whitespace-nowrap text-sm text-muted" aria-hidden={i >= items.length}>
             {t}
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+            <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden="true" />
           </span>
         ))}
       </div>

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { CtaBand, SectionHead } from "@/components/ui";
+import { IpCta, IpHead, IpHero, V4Page } from "@/components/v4/svc-parts";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { process } from "@/content/services";
@@ -12,9 +11,6 @@ export const metadata = pageMetadata({
     "Four stages, a staging link from the first build week, weekly demos and a fixed price in week one. See exactly how OctanSoft runs website and product builds.",
   path: "/process/",
 });
-
-const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
-const link = "font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline";
 
 const deliverables: Record<string, string[]> = {
   Discovery: [
@@ -65,7 +61,7 @@ const talk = [
 
 export default function ProcessPage() {
   return (
-    <>
+    <V4Page>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -78,55 +74,38 @@ export default function ProcessPage() {
         }}
       />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-line bg-base">
-        <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-32 sm:px-10 sm:pb-24 sm:pt-40">
-          <p className="rise text-sm font-semibold text-primary">Process</p>
-          <h1 className="font-display rise rise-1 mt-4 max-w-5xl text-h1 text-text">
-            Four stages. You always know{" "}
-            <span className="underline decoration-cyan decoration-[0.07em] underline-offset-[0.14em]">
-              which one you are in.
-            </span>
-          </h1>
-          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-muted">
-            No black box, no silent weeks. Every stage ends with something you can open, read or
-            click, and the price is fixed before the build begins.
-          </p>
-          <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
-            <Link href="/contact/" className="btn-primary rounded-lg px-7 py-4 text-base">
-              Book a call
-            </Link>
-            <Link href="/pricing/" className="btn-secondary rounded-lg px-7 py-4 text-base">
-              See pricing
-            </Link>
-          </div>
+      <IpHero
+        kicker="Process"
+        title="Four stages. You always know"
+        accent="which one you are in."
+        lead="No black box, no silent weeks. Every stage ends with something you can open, read or click, and the price is fixed before the build begins."
+      >
+        <div className="ctas">
+          <Link href="/contact/" className="btn btn-grad cut">
+            Book a call <span className="arr">→</span>
+          </Link>
+          <Link href="/pricing/" className="btn btn-white cut">
+            See pricing
+          </Link>
         </div>
-      </section>
+      </IpHero>
 
-      {/* STAGES */}
-      <section className="bg-base">
-        <div className={sectionPad}>
-          <ol className="space-y-6">
+      <section className="ip-sec ip-deep dark" style={{ paddingTop: 100 }}>
+        <div className="wrap">
+          <ol style={{ listStyle: "none" }}>
             {process.map((p, i) => (
-              <li
-                key={p.stage}
-                className="reveal grid gap-8 rounded-2xl border border-line bg-base-2 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12"
-              >
+              <li key={p.stage} className="ip-stage cut rv">
                 <div>
-                  <span className="font-display text-5xl text-cyan">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="font-display mt-4 text-h2 text-text">{p.stage}</h2>
-                  <p className="mt-2 text-sm text-dim">{p.when}</p>
+                  <span className="num g">{String(i + 1).padStart(2, "0")}</span>
+                  <h2>{p.stage}</h2>
+                  <p className="when">{p.when}</p>
                 </div>
-                <p className="text-lead leading-relaxed text-muted">{p.detail}</p>
-                <div className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                  <p className="text-sm font-semibold text-text">You receive</p>
-                  <ul className="mt-4 space-y-3">
+                <p style={{ fontSize: 18 }}>{p.detail}</p>
+                <div className="rec">
+                  <p>You receive</p>
+                  <ul className="ip-tick">
                     {(deliverables[p.stage] ?? []).map((d) => (
-                      <li key={d} className="flex gap-3 leading-snug text-muted">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
-                        {d}
-                      </li>
+                      <li key={d}>{d}</li>
                     ))}
                   </ul>
                 </div>
@@ -136,21 +115,20 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      {/* TRACKS */}
-      <section className="border-t border-line bg-base-2">
-        <div className={sectionPad}>
-          <SectionHead
-            index="Timelines"
-            title="Sites move in weeks. Products move in months."
-            lead="The stages stay the same. The clock changes. Here is the honest version of both."
+      <section className="ip-sec ip-pale">
+        <div className="wrap">
+          <IpHead
+            kicker="Timelines"
+            title={<>Sites move in weeks. <b className="g">Products move in months.</b></>}
+            sub="The stages stay the same. The clock changes. Here is the honest version of both."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="ip-grid ip-g2">
             {tracks.map((t) => (
-              <article key={t.label} className="reveal flex flex-col rounded-2xl border border-line bg-base p-7 sm:p-10">
-                <p className="text-sm font-semibold text-primary">{t.label}</p>
-                <h3 className="font-display mt-3 text-h3 text-text">{t.title}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-muted">{t.body}</p>
-                <Link href={t.href} className={`${link} mt-6 inline-flex items-center gap-2 self-start py-2`}>
+              <article key={t.label} className="ip-track cut rv">
+                <span className="kicker">{t.label}</span>
+                <h3>{t.title}</h3>
+                <p className="b">{t.body}</p>
+                <Link href={t.href} className="tlink">
                   {t.cta} <span aria-hidden="true">→</span>
                 </Link>
               </article>
@@ -159,34 +137,30 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      {/* COMMUNICATION + GUARANTEES */}
-      <section className="border-t border-line bg-base">
-        <div className={`${sectionPad} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
+      <section className="ip-sec ip-white" style={{ paddingBottom: 120 }}>
+        <div className="wrap ip-2col eq">
           <div>
-            <SectionHead
-              index="Communication"
-              title="One named person, answering you."
-              lead="A shared Slack or WhatsApp channel, a weekly demo call, and a staging URL that stays live. Your project manager knows the build end to end, so you never chase a shared inbox."
+            <IpHead
+              kicker="Communication"
+              title={<>One named person, <b className="g">answering you.</b></>}
+              sub="A shared Slack or WhatsApp channel, a weekly demo call, and a staging URL that stays live. Your project manager knows the build end to end, so you never chase a shared inbox."
             />
-            <ul className="reveal mt-8 space-y-3">
+            <ul className="ip-tick rv" style={{ marginTop: 32 }}>
               {talk.map((x) => (
-                <li key={x} className="flex gap-3 leading-snug text-text">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
-                  {x}
-                </li>
+                <li key={x}>{x}</li>
               ))}
             </ul>
           </div>
-          <div className="reveal">
-            <h2 className="font-display text-h2 text-text">The boring promises that hold.</h2>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+          <div className="rv">
+            <h2>The boring promises <b className="g">that hold.</b></h2>
+            <ul className="ip-rows" style={{ marginTop: 32 }}>
               {[...site.guarantees, "You own the code, designs and repository from the first commit"].map((g) => (
-                <li key={g} className="py-4 text-lg text-text">{g}</li>
+                <li key={g}>{g}</li>
               ))}
             </ul>
-            <p className="mt-6 leading-relaxed text-muted">
+            <p style={{ marginTop: 24 }}>
               Hear how that felt from the client side on the{" "}
-              <Link href="/client-stories/" className={`${link} inline-block py-2`}>
+              <Link href="/client-stories/" className="tlink">
                 client stories page
               </Link>
               .
@@ -195,10 +169,11 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <CtaBand
+      <IpCta
+        guarantees={false}
         title="Start with stage one."
         lead="A scoping call and a written scope cost you nothing. You leave knowing the price, the timeline and whether we are the right team."
       />
-    </>
+    </V4Page>
   );
 }

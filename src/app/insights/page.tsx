@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CtaBand, PageHero } from "@/components/ui";
+import { Reveal } from "@/components/home/Reveal";
+import { V4Cta, V4Hero } from "@/components/v4/work-parts";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
@@ -35,46 +36,54 @@ export default function InsightsPage() {
           ],
         }}
       />
-      <PageHero
-        index="insights"
-        title="Guides from live client work."
+      <Reveal />
+      <div className="v4">
+      <V4Hero
+        kicker="Insights"
+        title={<>Guides from <span className="g">live client work.</span></>}
         lead="Short, specific answers to the decisions that decide whether a website sells. No listicles written for search engines. If we have not shipped it, we do not write about it."
       />
-      <section className="mx-auto max-w-[1440px] px-5 py-14 sm:px-10 sm:py-20">
+      <section style={{ background: "var(--pale)", padding: "120px 0" }}>
+        <div className="wrap">
         <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {articles.map((a) => (
-            <li key={a.slug} className="reveal">
-              <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-base-2 p-7 transition-colors hover:border-primary sm:p-8">
-                <p className="text-sm text-dim">
+            <li key={a.slug} className="rv">
+              <article className="group cut relative flex h-full flex-col bg-white p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8" style={{ ["--cut" as string]: "28px" }}>
+                <p className="text-sm font-semibold text-body">
                   <time>{a.date}</time> · {a.readingTime}
                 </p>
-                <h2 className="font-display mt-4 text-h3 leading-snug text-text">
-                  <Link href={`/insights/${a.slug}/`} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+                <h2 className="mt-4 leading-snug text-graphite" style={{ fontSize: 26, fontWeight: 500 }}>
+                  <Link href={`/insights/${a.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none">
                     {a.title}
                   </Link>
                 </h2>
-                <p className="mt-4 flex-1 leading-relaxed text-muted">{a.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:text-cyan">
+                <p className="mt-4 flex-1 leading-relaxed text-body">{a.excerpt}</p>
+                <span className="tlink mt-6 self-start">
                   Read the guide <span aria-hidden="true">&rarr;</span>
                 </span>
               </article>
             </li>
           ))}
         </ul>
-        <p className="reveal mt-12 max-w-2xl border-t border-line pt-8 leading-relaxed text-muted">
+        <p className="rv mt-14 max-w-2xl pt-8 leading-relaxed text-body" style={{ borderTop: "1px solid var(--line-l)" }}>
           More guides are in the works, each one tied to a build we shipped.
           In the meantime, the{" "}
-          <Link href="/client-stories/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
+          <Link href="/client-stories/" className="font-semibold text-navy underline underline-offset-4">
             client stories
           </Link>{" "}
           and{" "}
-          <Link href="/work/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
+          <Link href="/work/" className="font-semibold text-navy underline underline-offset-4">
             live work
           </Link>{" "}
           show the same lessons in practice.
         </p>
+        </div>
       </section>
-      <CtaBand />
+      <V4Cta
+        title={<>Tell us what you<br />are building.</>}
+        lead="A few lines is enough. We reply within one working day with next steps, or an honest no if we are not the right fit."
+      />
+      </div>
     </>
   );
 }

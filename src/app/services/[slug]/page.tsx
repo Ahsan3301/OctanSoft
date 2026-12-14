@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBand, FaqList, SectionHead } from "@/components/ui";
+import { IpCta, IpFaq, IpHead, IpHero, V4Page } from "@/components/v4/svc-parts";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 import { faqs, process, services } from "@/content/services";
@@ -35,8 +35,6 @@ const faqPicks: Record<string, number[]> = {
   "seo-performance": [0, 1, 4],
 };
 
-const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
-
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
@@ -60,8 +58,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     { label: "Built with", value: service.stack.join(", ") },
   ];
 
+
   return (
-    <>
+    <V4Page>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -77,136 +76,119 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         }}
       />
 
-      {/* HERO */}
-      <section className="border-b border-line bg-base">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-16 pt-32 sm:px-10 sm:pt-40 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-24">
-          <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="rise text-sm text-muted">
-              <Link href="/services/" className="inline-block py-2 hover:text-text hover:underline">
-                Services
-              </Link>
-              <span aria-hidden="true"> / </span>
-              <span className="text-text">{service.name}</span>
-            </nav>
-            <h1 className="font-display rise rise-1 mt-4 text-h1 text-text">{service.name}</h1>
-            <p className="rise rise-2 mt-6 max-w-xl text-lead leading-relaxed text-muted">{service.outcome}</p>
-            <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
-              <Link href="/contact/" className="btn-primary rounded-lg px-7 py-4 text-base">
-                Book a call
-              </Link>
-              <Link href="/pricing/" className="btn-secondary rounded-lg px-7 py-4 text-base">
-                See pricing
-              </Link>
-            </div>
-            <dl className="rise rise-4 mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-[1fr_1fr_1.4fr]">
-              {facts.map((f) => (
-                <div key={f.label} className="bg-base-2 p-5">
-                  <dt className="text-sm text-muted">{f.label}</dt>
-                  <dd className="font-display mt-1.5 text-xl text-text">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="rise rise-2 overflow-hidden rounded-2xl border border-line bg-base-2">
+      <IpHero
+        crumb={
+          <nav aria-label="Breadcrumb" className="ip-crumb">
+            <Link href="/services/">Services</Link>
+            <span aria-hidden="true"> / </span>
+            <b>{service.name}</b>
+          </nav>
+        }
+        title={service.name}
+        lead={service.outcome}
+        aside={
+          <div className="ip-shot cut">
             <Image
+              className="cut"
               src={service.image}
               alt={`${service.name}: example client site`}
               width={1280}
               height={610}
               priority
-              sizes="(max-width: 1024px) 100vw, 600px"
-              className="aspect-[4/3] w-full object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 560px"
             />
           </div>
+        }
+      >
+        <div className="ctas">
+          <Link href="/contact/" className="btn btn-grad cut">
+            Book a call <span className="arr">→</span>
+          </Link>
+          <Link href="/pricing/" className="btn btn-white cut">
+            See pricing
+          </Link>
         </div>
-      </section>
+        <dl className="ip-facts cut">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </IpHero>
 
       {/* WHAT'S INCLUDED */}
-      <section className="bg-base">
-        <div className={`${sectionPad} grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20`}>
+      <section className="ip-sec ip-white">
+        <div className="wrap ip-2col">
           <div>
-            <SectionHead index="What is included" title="What you get." lead={service.description} />
-            <p className="reveal mt-6 max-w-xl leading-relaxed text-muted">
+            <IpHead kicker="What is included" title={<>What <b className="g">you get.</b></>} sub={service.description} />
+            <p className="ip-note rv">
               Every engagement runs the same way: written scope and fixed price in week one, staging
               URL from the first build, weekly demo, and a 30-day fix window after launch.
             </p>
           </div>
-          <ul className="reveal self-start overflow-hidden rounded-xl border border-line">
-            {service.includes.map((item, i) => (
-              <li
-                key={item}
-                className={`flex items-start gap-4 bg-base-2 p-5 sm:p-6 ${i > 0 ? "border-t border-line" : ""}`}
-              >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
-                <span className="leading-relaxed text-text">{item}</span>
-              </li>
+          <div className="ip-list ip-wrapcut cut rv" style={{ background: "var(--pale)" }}>
+            {service.includes.map((item) => (
+              <p key={item} style={{ borderTopColor: "#fff" }}>{item}</p>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       {/* RELATED WORK */}
       {related.length > 0 && (
-        <section className="border-t border-line bg-base-2">
-          <div className={sectionPad}>
-            <SectionHead
-              index="Related work"
-              title="Proof in this service."
-              lead="Real client builds, not mockups."
-            />
-            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <section className="ip-sec ip-pale">
+          <div className="wrap">
+            <IpHead kicker="Related work" title={<>Proof in <b className="g">this service.</b></>} sub="Real client builds, not mockups." />
+            <div className="ip-grid ip-g3">
               {related.map((p) => {
                 const hasCase = caseSlugs.has(p.slug);
                 const href = hasCase ? `/work/${p.slug}/` : p.liveUrl;
                 const body = (
                   <>
-                    <span className="block overflow-hidden rounded-xl border border-line">
+                    <div className="im">
                       <Image
                         src={p.image}
                         alt={`${p.name} website homepage`}
                         width={1280}
                         height={610}
-                        sizes="(max-width: 768px) 100vw, 440px"
-                        className="aspect-[16/10] w-full object-cover object-top"
+                        sizes="(max-width: 768px) 100vw, 400px"
                       />
-                    </span>
-                    <span className="mt-5 block px-1">
-                      <span className="block text-sm text-muted">{p.sector}</span>
-                      <span className="font-display mt-1.5 block text-h3 text-text">{p.name}</span>
-                      <span className="mt-3 block font-semibold text-primary group-hover:text-cyan">
+                    </div>
+                    <div className="bd">
+                      <span className="meta">{p.sector}</span>
+                      <h3>{p.name}</h3>
+                      <span className="go">
                         {href ? (hasCase ? "Read the case study" : "Visit live site") : "Archived project"}
                         {href && <span aria-hidden="true"> →</span>}
                       </span>
-                    </span>
+                    </div>
                   </>
                 );
-                return (
-                  <article
+                return href ? (
+                  <Link
                     key={p.slug}
-                    className="group reveal rounded-2xl border border-line bg-base p-4 transition-colors hover:border-primary sm:p-5"
+                    href={href}
+                    {...(hasCase ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                    className="ip-card cut rv"
                   >
-                    {href ? (
-                      <Link href={href} {...(hasCase ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="block">
-                        {body}
-                      </Link>
-                    ) : (
-                      <div>{body}</div>
-                    )}
+                    {body}
+                  </Link>
+                ) : (
+                  <article key={p.slug} className="ip-card cut rv">
+                    {body}
                   </article>
                 );
               })}
             </div>
             {story && (
-              <figure className="reveal mt-12 rounded-2xl border border-line-2 bg-panel p-7 sm:p-10">
-                <blockquote className="font-display max-w-3xl text-[clamp(1.25rem,2.2vw,1.9rem)] leading-[1.25] tracking-[-0.02em] text-text">
-                  “{story.pullQuote}”
-                </blockquote>
-                <figcaption className="mt-5 text-muted">
-                  <span className="font-semibold text-text">{story.name}</span>
+              <figure className="ip-quote cut rv">
+                <blockquote>“{story.pullQuote}”</blockquote>
+                <figcaption>
+                  <b>{story.name}</b>
                   {story.company ? `, ${story.company}` : ""} · {story.source}.{" "}
-                  <Link href="/client-stories/" className="inline-block py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline">
-                    All client stories
-                  </Link>
+                  <Link href="/client-stories/">All client stories</Link>
                 </figcaption>
               </figure>
             )}
@@ -215,20 +197,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       )}
 
       {/* PROCESS */}
-      <section className="border-t border-line bg-base">
-        <div className={sectionPad}>
-          <SectionHead
-            index="Process"
-            title="Four steps, priced in writing."
-            lead="You watch the build on a staging URL, with a written changelog every week."
+      <section className="ip-sec ip-navy dark">
+        <div className="wrap">
+          <IpHead
+            kicker="Process"
+            title={<>Four steps, <b className="g">priced in writing.</b></>}
+            sub="You watch the build on a staging URL, with a written changelog every week."
           />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="ip-grid ip-g4" style={{ listStyle: "none" }}>
             {process.map((p, i) => (
-              <li key={p.stage} className="reveal bg-base-2 p-6 sm:p-8">
-                <span className="font-display text-4xl text-cyan">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display mt-5 text-xl text-text">{p.stage}</h3>
-                <p className="mt-1 text-sm text-dim">{p.when}</p>
-                <p className="mt-4 leading-relaxed text-muted">{p.detail}</p>
+              <li key={p.stage} className="ip-dcard cut rv">
+                <span className="num g">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{p.stage}</h3>
+                <p className="when">{p.when}</p>
+                <p>{p.detail}</p>
               </li>
             ))}
           </ol>
@@ -236,33 +218,27 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-line bg-base-2">
-        <div className={sectionPad}>
-          <SectionHead
-            index="Questions"
-            title={`Questions about ${service.name.toLowerCase()}.`}
-            lead="The three that come up most for this service. The rest are answered on the first call."
+      <section className="ip-sec ip-pale">
+        <div className="wrap ip-2col faq">
+          <IpHead
+            kicker="Questions"
+            title={<>Questions about <b className="g">{service.name.toLowerCase()}.</b></>}
+            sub="The three that come up most for this service. The rest are answered on the first call."
           />
-          <div className="mt-12 max-w-4xl">
-            <FaqList faqs={serviceFaqs} />
-          </div>
+          <IpFaq faqs={serviceFaqs} />
         </div>
       </section>
 
       {/* OTHER SERVICES */}
-      <section className="border-t border-line bg-base">
-        <div className={sectionPad}>
-          <SectionHead index="Keep looking" title="Other services." lead="Most projects borrow from two." />
-          <div className="mt-12 overflow-hidden rounded-xl border border-line">
-            {others.map((s, i) => (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}/`}
-                className={`group grid items-center gap-2 bg-base-2 px-5 py-5 transition-colors hover:bg-panel sm:grid-cols-12 sm:gap-6 sm:px-7 ${i > 0 ? "border-t border-line" : ""}`}
-              >
-                <span className="font-display text-xl text-text sm:col-span-4">{s.name}</span>
-                <span className="leading-relaxed text-muted sm:col-span-6">{s.outcome}</span>
-                <span className="font-semibold text-primary group-hover:text-cyan sm:col-span-2 sm:justify-self-end">
+      <section className="ip-sec ip-white" style={{ paddingBottom: 120 }}>
+        <div className="wrap">
+          <IpHead kicker="Keep looking" title={<>Other <b className="g">services.</b></>} sub="Most projects borrow from two." />
+          <div className="ip-wrapcut cut rv" style={{ marginTop: 48 }}>
+            {others.map((s) => (
+              <Link key={s.slug} href={`/services/${s.slug}/`} className="ip-orow">
+                <b>{s.name}</b>
+                <span>{s.outcome}</span>
+                <span>
                   From {s.priceFrom} <span aria-hidden="true">→</span>
                 </span>
               </Link>
@@ -271,10 +247,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <CtaBand
+      <IpCta
+        guarantees={false}
         title={`Start ${service.name.toLowerCase()} with a fixed price.`}
         lead="Tell us the problem in a few lines. We reply within one working day with a written scope, a fixed price, or an honest no."
       />
-    </>
+    </V4Page>
   );
 }

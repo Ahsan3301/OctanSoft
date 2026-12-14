@@ -28,9 +28,9 @@ const nextSteps = [
   },
 ];
 
-const link = "font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline";
-const direct = "inline-block py-1.5 text-lg font-semibold text-text underline decoration-line-2 decoration-2 underline-offset-4 hover:text-cyan hover:decoration-cyan";
-const label = "text-sm text-dim";
+const link = "font-semibold text-[#1a4fb0] underline-offset-4 hover:text-navy hover:underline";
+const direct = "inline-block py-1.5 text-lg font-semibold text-white underline decoration-line-2 decoration-2 underline-offset-4 hover:text-cyan hover:decoration-cyan";
+const label = "text-sm text-steel";
 
 export default function ContactPage() {
   return (
@@ -48,25 +48,22 @@ export default function ContactPage() {
       />
 
       {/* HERO + FORM */}
-      <section className="relative overflow-hidden bg-base">
-        <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-32 sm:px-10 sm:pb-28 sm:pt-40">
-          <p className="rise text-sm font-semibold text-primary">Contact</p>
-          <h1 className="font-display rise rise-1 mt-4 max-w-5xl text-h1 text-text">
-            Tell us what you are{" "}
-            <span className="underline decoration-cyan decoration-[0.07em] underline-offset-[0.14em]">
-              building.
-            </span>
+      <section className="relative overflow-hidden bg-hero">
+        <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-20" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+          <p className="rise kicker">Contact</p>
+          <h1 className="font-display rise rise-1 mt-5 max-w-5xl text-h1 font-semibold tracking-[-0.03em] text-white">
+            Tell us what you are <span className="g">building.</span>
           </h1>
-          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-muted">
+          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-[#c6d2e6]">
             A few lines is enough. We reply within one working day with next steps, or an honest no
             if we are not the right fit. NDA first if you want it.
           </p>
 
           <div className="rise rise-3 mt-12 grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             <ContactForm />
-            <aside className="rounded-2xl border border-line bg-base-2 p-6 sm:p-9">
-              <h2 className="font-display text-h3 text-text">Direct lines</h2>
+            <aside className="cut bg-deep p-6 [--cut:28px] sm:p-9">
+              <h2 className="font-display text-h3 font-semibold text-white">Direct lines</h2>
               <ul className="mt-6 space-y-5">
                 <li>
                   <p className={label}>Email</p>
@@ -85,14 +82,14 @@ export default function ContactPage() {
                 ))}
                 <li>
                   <p className={label}>Studio</p>
-                  <p className="text-lg font-semibold text-text">{site.address}</p>
+                  <p className="text-lg font-semibold text-white">{site.address}</p>
                   <p className="text-sm text-muted">Hours overlap Europe, the Gulf and US mornings.</p>
                 </li>
                 <li>
                   <p className={label}>Elsewhere</p>
                   <p className="flex flex-wrap gap-x-5 gap-y-1">
                     {site.socials.map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={`${link} inline-flex items-center gap-1.5 py-2`}>
+                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-2 font-semibold text-blue underline-offset-4 hover:text-cyan hover:underline">
                         <SocialIcon label={s.label} className="h-4 w-4 shrink-0" />
                         {s.label}
                       </a>
@@ -114,19 +111,20 @@ export default function ContactPage() {
       </section>
 
       {/* WHAT HAPPENS NEXT */}
-      <section className="border-t border-line bg-base-2">
-        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28">
-          <h2 className="reveal font-display max-w-3xl text-h2 text-text">What happens next.</h2>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+      <section className="bg-pale">
+        <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-[120px]">
+          <p className="reveal kicker">Next</p>
+          <h2 className="reveal font-display mt-4 max-w-3xl text-h2 font-semibold tracking-[-0.025em] text-[#27272b]">What happens next.</h2>
+          <ol className="mt-12 grid gap-4 md:grid-cols-3">
             {nextSteps.map((s, i) => (
-              <li key={s.title} className="reveal bg-base-2 p-6 sm:p-9">
-                <span className="font-display text-4xl text-cyan">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display mt-5 text-xl text-text">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+              <li key={s.title} className="reveal cut bg-white p-6 [--cut:20px] sm:p-9">
+                <span className="font-display text-4xl font-semibold text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display mt-5 text-xl font-semibold text-[#27272b]">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-[#5d5c68]">{s.body}</p>
               </li>
             ))}
           </ol>
-          <p className="reveal mt-10 max-w-3xl leading-relaxed text-muted">
+          <p className="reveal mt-10 max-w-3xl leading-relaxed text-[#5d5c68]">
             Still deciding? Read the{" "}
             <Link href="/client-stories/" className={`${link} inline-block py-2`}>client stories</Link>{" "}
             or check{" "}

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { CtaBand, FaqList, SectionHead } from "@/components/ui";
+import { IpCta, IpFaq, IpHead, IpHero, V4Page } from "@/components/v4/svc-parts";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 import { PricingCards } from "@/components/PricingCards";
@@ -31,8 +30,6 @@ const pricingFaqs = [
   faqs[1],
 ];
 
-const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
-
 const comparison: [string, string, string, string, string][] = [
   ["Price known before work starts", "Fixed in writing", "Salary, open-ended", "Sometimes", "Rarely"],
   ["Design and build in one team", "Yes", "If you hire both", "Rarely", "Yes, at agency rates"],
@@ -44,7 +41,7 @@ const comparison: [string, string, string, string, string][] = [
 
 export default function PricingPage() {
   return (
-    <>
+    <V4Page>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -58,38 +55,26 @@ export default function PricingPage() {
         }}
       />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-line bg-base">
-        <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-32 sm:px-10 sm:pb-24 sm:pt-40">
-          <p className="rise text-sm font-semibold text-primary">Pricing</p>
-          <h1 className="font-display rise rise-1 mt-4 max-w-5xl text-h1 text-text">
-            Starting points,{" "}
-            <span className="underline decoration-cyan decoration-[0.07em] underline-offset-[0.14em]">
-              not surprises.
-            </span>
-          </h1>
-          <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-muted">
-            Figures below are where projects start. Your number comes after a scoping call, in
-            writing, fixed before anyone writes code. If we are not the right fit at that price, we
-            will say so on the call.
-          </p>
-          <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
-            <Link href="/contact/" className="btn-primary rounded-lg px-7 py-4 text-base">
-              Get a fixed price
-            </Link>
-            <Link href="/process/" className="btn-secondary rounded-lg px-7 py-4 text-base">
-              How a build runs
-            </Link>
-          </div>
+      <IpHero
+        kicker="Pricing"
+        title="Starting points,"
+        accent="not surprises."
+        lead="Figures below are where projects start. Your number comes after a scoping call, in writing, fixed before anyone writes code. If we are not the right fit at that price, we will say so on the call."
+      >
+        <div className="ctas">
+          <Link href="/contact/" className="btn btn-grad cut">
+            Get a fixed price <span className="arr">→</span>
+          </Link>
+          <Link href="/process/" className="btn btn-white cut">
+            How a build runs
+          </Link>
         </div>
-      </section>
+      </IpHero>
 
-      {/* PLANS */}
-      <section className="bg-base">
-        <div className={sectionPad}>
+      <section className="ip-sec ip-pale">
+        <div className="wrap">
           <PricingCards />
-          <p className="reveal mt-8 max-w-3xl text-sm leading-relaxed text-muted">
+          <p className="ip-note-sm rv">
             Starting points assume the scope described. A six-page site with standard integrations
             lands at the Launch figure. Custom product work is scoped per build. Either way, the
             price you sign is the price you pay for that scope.
@@ -97,56 +82,51 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* INCLUDED */}
-      <section className="border-t border-line bg-base-2">
-        <div className={`${sectionPad} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20`}>
-          <SectionHead
-            index="Every engagement"
-            title="Included no matter which plan you pick."
-            lead="The boring guarantees that make a project survivable. These are not upsells."
+      <section className="ip-sec ip-navy dark">
+        <div className="wrap ip-2col">
+          <IpHead
+            kicker="Every engagement"
+            title={<>Included no matter which plan <b className="g">you pick.</b></>}
+            sub="The boring guarantees that make a project survivable. These are not upsells."
           />
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="ip-tick ip-dark rv" style={{ marginTop: 8 }}>
             {[
               ...site.guarantees,
               "Staging URL and weekly demos from the first build week",
               "Code, designs and repository owned by you from the first commit",
             ].map((g) => (
-              <li key={g} className="reveal flex items-baseline gap-4 py-4">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
-                <span className="text-lg text-text">{g}</span>
-              </li>
+              <li key={g}>{g}</li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* COMPARISON */}
-      <section className="border-t border-line bg-base">
-        <div className={sectionPad}>
-          <SectionHead
-            index="Compare honestly"
-            title="What the alternatives actually cost you."
-            lead="Hiring, freelancing and big agencies all win somewhere. Here is where each option is strongest, including the rows where we lose."
+      <section className="ip-sec ip-pale">
+        <div className="wrap">
+          <IpHead
+            kicker="Compare honestly"
+            title={<>What the alternatives <b className="g">actually cost you.</b></>}
+            sub="Hiring, freelancing and big agencies all win somewhere. Here is where each option is strongest, including the rows where we lose."
           />
-          <div className="reveal mt-12 overflow-x-auto rounded-xl border border-line">
-            <table className="w-full min-w-[720px] border-collapse bg-base-2 text-left">
+          <div className="ip-table-wrap cut rv">
+            <table className="ip-table">
               <thead>
-                <tr className="border-b border-line-2">
-                  <th scope="col" className="p-4 sm:px-6"><span className="sr-only">Criteria</span></th>
-                  <th scope="col" className="p-4 font-display text-lg text-cyan">OctanSoft</th>
-                  <th scope="col" className="p-4 font-medium text-muted">In-house team</th>
-                  <th scope="col" className="p-4 font-medium text-muted">Freelancer</th>
-                  <th scope="col" className="p-4 font-medium text-muted">Large agency</th>
+                <tr>
+                  <th scope="col"><span className="sr-only">Criteria</span></th>
+                  <th scope="col" className="us">OctanSoft</th>
+                  <th scope="col">In-house team</th>
+                  <th scope="col">Freelancer</th>
+                  <th scope="col">Large agency</th>
                 </tr>
               </thead>
               <tbody>
                 {comparison.map((row) => (
-                  <tr key={row[0]} className="border-b border-line last:border-b-0">
-                    <th scope="row" className="p-4 font-medium text-text sm:px-6">{row[0]}</th>
-                    <td className="p-4 font-semibold text-text">{row[1]}</td>
-                    <td className="p-4 text-muted">{row[2]}</td>
-                    <td className="p-4 text-muted">{row[3]}</td>
-                    <td className="p-4 text-muted">{row[4]}</td>
+                  <tr key={row[0]}>
+                    <th scope="row">{row[0]}</th>
+                    <td className="us">{row[1]}</td>
+                    <td>{row[2]}</td>
+                    <td>{row[3]}</td>
+                    <td>{row[4]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -155,22 +135,22 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="border-t border-line bg-base-2">
-        <div className={`${sectionPad} grid gap-12 lg:grid-cols-[1fr_1.8fr] lg:gap-20`}>
-          <SectionHead
-            index="Pricing questions"
-            title="Money questions, answered straight."
-            lead="Anything else, ask on the contact page. We reply within one working day."
+      <section className="ip-sec ip-white" style={{ paddingBottom: 120 }}>
+        <div className="wrap ip-2col faq">
+          <IpHead
+            kicker="Pricing questions"
+            title={<>Money questions, <b className="g">answered straight.</b></>}
+            sub="Anything else, ask on the contact page. We reply within one working day."
           />
-          <FaqList faqs={pricingFaqs} />
+          <IpFaq faqs={pricingFaqs} />
         </div>
       </section>
 
-      <CtaBand
+      <IpCta
+        guarantees={false}
         title="Get your fixed price in week one."
         lead="One scoping call, one written scope, one number. No obligation to proceed, and the scope document is yours either way."
       />
-    </>
+    </V4Page>
   );
 }

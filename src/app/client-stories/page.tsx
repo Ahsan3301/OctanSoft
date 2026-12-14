@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FilmFacade, Stars } from "@/components/FilmFacade";
-import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import { Reveal } from "@/components/home/Reveal";
+import { V4Cta, V4Head, V4Hero } from "@/components/v4/work-parts";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata, videoSchema } from "@/lib/seo";
 import { clientStories, featuredStorySlug } from "@/content/testimonials";
@@ -14,8 +15,6 @@ export const metadata = pageMetadata({
     "Hear it from the people who paid us. Client stories with named founders, plus named five-star Google reviews shown in full.",
   path: "/client-stories/",
 });
-
-const sectionPad = "mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-28";
 
 const featured = clientStories.find((s) => s.slug === featuredStorySlug) ?? clientStories[0];
 const filmStories = clientStories.filter((s) => s.video);
@@ -72,57 +71,61 @@ export default function ClientStoriesPage() {
         }}
       />
 
-      <PageHero
-        index="Client stories"
-        title="Hear it from the people who paid us."
+      <Reveal />
+      <div className="v4">
+      <V4Hero
+        kicker="Client stories"
+        title={<>Hear it from the people <span className="g">who paid us.</span></>}
         lead="Two kinds of proof, kept apart because they come from different places: stories clients recorded for us, and written Google reviews. Each one is labelled for what it is."
       >
-        <p className="rise rise-3 mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-          <Stars />
+        <p className="rv mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" style={{ color: "#c6d2e6" }}>
+          <span style={{ ["--tw-text-opacity" as string]: 1 }}><Stars /></span>
           <span>
-            <span className="font-semibold text-text">{googleReviews.length} five-star</span> named Google reviews,
+            <span className="font-semibold text-white">{googleReviews.length} five-star</span> named Google reviews,
             quoted exactly as written
           </span>
         </p>
-      </PageHero>
+      </V4Hero>
 
-      <section className="cv-auto cv-stories border-b border-line bg-base">
-        <div className={sectionPad}>
-          <SectionHead
-            index="Client stories"
-            title="On camera, in their own words."
+      <section className="cv-auto cv-stories dark" style={{ background: "var(--deep)", padding: "120px 0" }}>
+        <div className="wrap">
+          <V4Head
+            dark
+            kicker="Client stories"
+            title={<>On camera, <b>in their own words.</b></>}
             lead="Recorded by the clients themselves, with captions and a full transcript on every story. Open any story to watch it."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {orderedFilms.map((s) => (
-              <div key={s.slug} id={s.slug} className="reveal mx-auto w-full max-w-[340px]">
+              <div key={s.slug} id={s.slug} className="rv mx-auto w-full max-w-[340px]">
                 <FilmFacade story={s} />
-                <p className="mt-1 text-sm text-muted">{serviceName(s.service)}</p>
+                <p className="mt-1 text-sm" style={{ color: "#9fb2d0" }}>{serviceName(s.service)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="google-reviews" className="cv-auto cv-story-reviews scroll-mt-28 bg-base-2">
-        <div className={sectionPad}>
-          <SectionHead
-            index="Google reviews"
-            title="The words, exactly as written."
+      <section id="google-reviews" className="cv-auto cv-story-reviews scroll-mt-28" style={{ background: "var(--pale)", padding: "120px 0" }}>
+        <div className="wrap">
+          <V4Head
+            kicker="Google reviews"
+            title={<>The words, <b>exactly as written.</b></>}
             lead="A different source from the stories above: written reviews left on Google, shown in full with their screenshots, including the short ones. Short and true beats long and polished."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {googleReviews.map((s) => (
               <article
                 key={s.slug}
                 id={s.slug}
-                className="reveal flex scroll-mt-28 flex-col rounded-2xl border border-line bg-base p-6 sm:p-8"
+                className="rv cut flex scroll-mt-28 flex-col bg-white p-6 sm:p-8"
+                style={{ ["--cut" as string]: "26px" }}
               >
-                <Stars />
-                <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-text">“{s.quote}”</blockquote>
-                <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
+                <span className="text-blue"><Stars /></span>
+                <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-graphite">“{s.quote}”</blockquote>
+                <div className="mt-6 flex items-center gap-4 pt-5" style={{ borderTop: "1px solid var(--line-l)" }}>
                   {reviewImages[s.slug] && (
-                    <span className="relative block h-14 w-20 shrink-0 overflow-hidden rounded-md border border-line">
+                    <span className="cut relative block h-14 w-20 shrink-0 overflow-hidden" style={{ ["--cut"as string]: "8px" }}>
                       <Image
                         src={reviewImages[s.slug]}
                         alt={`Google review screenshot from ${s.name}`}
@@ -133,17 +136,14 @@ export default function ClientStoriesPage() {
                     </span>
                   )}
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg text-text">{s.name}</h3>
-                    <p className="text-sm text-muted">
+                    <h3 className="text-lg font-semibold text-graphite" style={{ fontSize: 18 }}>{s.name}</h3>
+                    <p className="text-sm text-body">
                       {[s.role, s.country].filter(Boolean).join(" · ")}
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 text-sm text-dim">{s.source}</p>
-                <Link
-                  href={`/services/${s.service}/`}
-                  className="mt-1 inline-block self-start py-2 font-semibold text-primary underline-offset-4 hover:text-cyan hover:underline"
-                >
+                <p className="mt-4 text-sm text-body">{s.source}</p>
+                <Link href={`/services/${s.service}/`} className="tlink mt-3 self-start">
                   See {serviceName(s.service).toLowerCase()} <span aria-hidden="true">→</span>
                 </Link>
               </article>
@@ -152,29 +152,29 @@ export default function ClientStoriesPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-base">
-        <div className={`${sectionPad} grid gap-px`}>
-          <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-2">
-            <div className="bg-base-2 p-6 sm:p-10">
-              <h2 className="font-display text-h3 text-text">Want to check these reviews yourself?</h2>
-              <p className="mt-4 leading-relaxed text-muted">
+      <section style={{ background: "#fff", padding: "120px 0" }}>
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rv cut bg-pale p-6 sm:p-10" style={{ ["--cut" as string]: "30px" }}>
+              <h2 style={{ fontSize: "clamp(26px,2.8vw,34px)" }}>Want to check these reviews <b>yourself?</b></h2>
+              <p className="mt-4 leading-relaxed text-body">
                 These reviews live on Google under our business profile. Search OctanSoft on Google Maps, or
                 ask us and we will point you to the exact reviews and, with permission, introduce you to a
                 past client for a reference call.
               </p>
-              <Link href="/contact/" className="btn-secondary mt-6 inline-block rounded-lg px-6 py-3.5 text-base">
-                Ask us for references
+              <Link href="/contact/" className="btn btn-navy cut mt-6">
+                Ask us for references <span className="arr">→</span>
               </Link>
             </div>
-            <div className="bg-base-2 p-6 sm:p-10">
-              <h2 className="font-display text-h3 text-text">How the stories get recorded</h2>
-              <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-muted marker:text-cyan">
+            <div className="rv cut p-6 sm:p-10" style={{ background: "var(--navy)", ["--cut" as string]: "30px" }}>
+              <h2 style={{ fontSize: "clamp(26px,2.8vw,34px)", color: "#fff" }}>How the stories get <b>recorded</b></h2>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed marker:text-cyan" style={{ color: "#c6d2e6" }}>
                 <li>After launch, we ask. No pressure, no script handed down.</li>
                 <li>We send a one-page recording guide: phone camera, daylight, three questions.</li>
                 <li>The client records a couple of minutes and approves the final version before anything goes live.</li>
                 <li>We publish the story with captions and a full transcript on this page.</li>
               </ol>
-              <p className="mt-4 leading-relaxed text-muted">
+              <p className="mt-4 leading-relaxed" style={{ color: "#c6d2e6" }}>
                 Not every client wants to be on camera, and that is fine. Their Google review stands on its
                 own above.
               </p>
@@ -183,10 +183,11 @@ export default function ClientStoriesPage() {
         </div>
       </section>
 
-      <CtaBand
-        title="Your story could be the next one here."
+      <V4Cta
+        title={<>Your story could be<br />the next one here.</>}
         lead="Tell us what you are building. We reply within one working day, and we will happily connect you with a past client before you commit to anything."
       />
+      </div>
     </>
   );
 }

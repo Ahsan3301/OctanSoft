@@ -25,13 +25,13 @@ const toc = [
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="font-display mt-12 scroll-mt-28 border-t border-line pt-8 text-h3 text-text first:mt-0 first:border-0 first:pt-0">
+    <h2 id={id} className="font-display mt-12 scroll-mt-28 border-t border-[#d3dae5] pt-8 text-h3 text-[#27272b] first:mt-0 first:border-0 first:pt-0">
       {children}
     </h2>
   );
 }
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 text-[1.0625rem] leading-[1.75] text-muted">{children}</p>;
+  return <p className="mt-4 text-[1.0625rem] leading-[1.75] text-[#5d5c68]">{children}</p>;
 }
 
 export default function TermsPage() {
@@ -53,14 +53,14 @@ export default function TermsPage() {
         title="The rules for this website."
         lead="Plain terms for browsing this site and starting a conversation with us. Project work itself is governed by the written scope we agree with each client."
       />
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+      <div className="bg-pale"><div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 sm:px-8 sm:py-[120px] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav aria-label="On this page">
-            <p className="text-sm font-semibold text-text">On this page</p>
-            <ol className="mt-3 flex flex-col border-l border-line">
+            <p className="text-sm font-semibold text-[#27272b]">On this page</p>
+            <ol className="mt-3 flex flex-col border-l border-[#d3dae5]">
               {toc.map(([id, label]) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted hover:border-primary hover:text-text">
+                  <a href={`#${id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-[#5d5c68] hover:border-[#3d9bff] hover:text-[#27272b]">
                     {label}
                   </a>
                 </li>
@@ -69,7 +69,7 @@ export default function TermsPage() {
           </nav>
         </aside>
       <article className="max-w-[68ch]">
-        <p className="text-sm text-dim">Last updated: 12 December 2026</p>
+        <p className="text-sm text-[#5d5c68]">Last updated: 12 December 2026</p>
 
         <H2 id="using-this-site">Using this site</H2>
         <P>
@@ -145,15 +145,15 @@ export default function TermsPage() {
         <H2 id="contact">Contact</H2>
         <P>
           Questions about these terms:{" "}
-          <a href={`mailto:${site.email}`} className="font-medium text-primary underline underline-offset-4 hover:text-cyan">{site.email}</a>{" "}
+          <a href={`mailto:${site.email}`} className="font-medium text-[#1a4fb0] underline underline-offset-4 hover:text-[#00174d]">{site.email}</a>{" "}
           or the{" "}
-          <Link href="/contact/" className="font-medium text-primary underline underline-offset-4 hover:text-cyan">
+          <Link href="/contact/" className="font-medium text-[#1a4fb0] underline underline-offset-4 hover:text-[#00174d]">
             contact page
           </Link>
           .
         </P>
       </article>
-      </div>
+      </div></div>
     </>
   );
 }

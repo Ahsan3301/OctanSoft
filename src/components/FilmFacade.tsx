@@ -261,7 +261,7 @@ export function StoryDialog({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="rounded-[14px] border border-line bg-base-2 m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
+      className="border border-line bg-card m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
       aria-label={`Client story: ${story.name}`}
     >
       {mounted && (
@@ -351,7 +351,7 @@ export function FilmFacade({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="film-card group block w-full rounded-[14px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        className="film-card group block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         aria-haspopup="dialog"
         aria-label={
           hasFilm
@@ -359,7 +359,7 @@ export function FilmFacade({
             : `Read the full review from ${story.name}`
         }
       >
-        <span className="relative block aspect-[9/16] overflow-hidden rounded-[14px] border border-line bg-panel transition-colors duration-200 group-hover:border-primary">
+        <span className="cut relative block aspect-[9/16] overflow-hidden bg-card transition-transform duration-300 group-hover:-translate-y-1" style={{ ["--cut" as string]: "26px" }}>
           {hasFilm ? (
             <>
               <Image
@@ -373,7 +373,7 @@ export function FilmFacade({
               <span className="absolute inset-0 flex items-center justify-center">
                 <span
                   aria-hidden="true"
-                  className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-base shadow-lg transition-colors duration-200 group-hover:bg-[#6cb4ff]"
+                  className="cut flex h-16 w-16 items-center justify-center bg-white text-navy shadow-lg transition-transform duration-200 group-hover:scale-105"
                 >
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5">
                     <path d="M7 4.5v15l13-7.5-13-7.5z" />
@@ -398,8 +398,8 @@ export function FilmFacade({
           )}
         </span>
         <span className="mt-3 block">
-          <span className="block text-[15px] font-semibold leading-snug text-text">{story.name}</span>
-          <span className="mt-0.5 block text-sm leading-snug text-muted">
+          <span className="block text-[15px] font-semibold leading-snug text-white">{story.name}</span>
+          <span className="mt-0.5 block text-sm leading-snug text-steel">
             {storyMeta(story) || "Google review"}
           </span>
         </span>
