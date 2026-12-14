@@ -164,18 +164,56 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Skip rendering work for heavy below-fold sections until they near
+   the viewport. The `auto` intrinsic size remembers the real height
+   after first render, so the scrollbar stays honest. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+/* Per-section intrinsic sizes (measured) so the page height is
+   honest before first render — no scrollbar growth mid-scroll. */
+.cv-theatre { contain-intrinsic-size: auto 2300px; }
+.cv-pains { contain-intrinsic-size: auto 1900px; }
+.cv-services { contain-intrinsic-size: auto 3800px; }
+.cv-reviews { contain-intrinsic-size: auto 2250px; }
+.cv-pricing { contain-intrinsic-size: auto 1900px; }
+.cv-faq { contain-intrinsic-size: auto 950px; }
+.cv-work-rows { contain-intrinsic-size: auto 4400px; }
+.cv-work-grid { contain-intrinsic-size: auto 5450px; }
+.cv-stories { contain-intrinsic-size: auto 3000px; }
+.cv-story-reviews { contain-intrinsic-size: auto 3460px; }
+@media (min-width: 768px) {
+  .cv-services { contain-intrinsic-size: auto 3000px; }
+  .cv-reviews { contain-intrinsic-size: auto 1450px; }
+  .cv-work-grid { contain-intrinsic-size: auto 2900px; }
+  .cv-stories { contain-intrinsic-size: auto 1600px; }
+  .cv-story-reviews { contain-intrinsic-size: auto 2200px; }
+}
+@media (min-width: 1024px) {
+  .cv-theatre { contain-intrinsic-size: auto 1250px; }
+  .cv-pains { contain-intrinsic-size: auto 950px; }
+  .cv-services { contain-intrinsic-size: auto 1600px; }
+  .cv-reviews { contain-intrinsic-size: auto 1100px; }
+  .cv-pricing { contain-intrinsic-size: auto 950px; }
+  .cv-faq { contain-intrinsic-size: auto 800px; }
+  .cv-work-rows { contain-intrinsic-size: auto 3050px; }
+  .cv-work-grid { contain-intrinsic-size: auto 3800px; }
+  .cv-stories { contain-intrinsic-size: auto 900px; }
+  .cv-story-reviews { contain-intrinsic-size: auto 1700px; }
+}
+
 /* ---- Scrolling live-site previews ---- */
 @keyframes shot-scroll {
-  0%, 10% { transform: translateY(0); }
-  50%, 60% { transform: translateY(var(--shot-dist, 0px)); }
+  0%, 3% { transform: translateY(0); }
+  45%, 53% { transform: translateY(var(--shot-dist, 0px)); }
   100% { transform: translateY(0); }
 }
 .shot-img {
-  animation: shot-scroll var(--shot-dur, 18s) ease-in-out infinite;
+  animation: shot-scroll var(--shot-dur, 14s) ease-in-out infinite;
   animation-play-state: paused;
-  will-change: transform;
 }
-.shot-frame.is-live.shot-ready .shot-img { animation-play-state: running; }
+.shot-frame.is-live.shot-ready .shot-img { animation-play-state: running; will-change: transform; }
 @media (hover: hover) and (pointer: fine) {
   .shot-frame:hover .shot-img { animation-play-state: paused; }
 }
@@ -240,18 +278,16 @@ html {
 .aurora-blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(60px);
   pointer-events: none;
-  will-change: transform;
 }
 .aurora-blob-a {
-  width: 520px; height: 520px; right: -120px; top: -180px;
-  background: radial-gradient(circle, rgba(108, 99, 245, 0.38) 0%, transparent 65%);
+  width: 620px; height: 620px; right: -160px; top: -230px;
+  background: radial-gradient(circle, rgba(108, 99, 245, 0.38) 0%, rgba(108, 99, 245, 0.16) 42%, transparent 72%);
   animation: aurora-drift-a 16s ease-in-out infinite alternate;
 }
 .aurora-blob-b {
-  width: 440px; height: 440px; left: -140px; bottom: -200px;
-  background: radial-gradient(circle, rgba(227, 179, 65, 0.22) 0%, transparent 65%);
+  width: 530px; height: 530px; left: -180px; bottom: -250px;
+  background: radial-gradient(circle, rgba(227, 179, 65, 0.22) 0%, rgba(227, 179, 65, 0.09) 42%, transparent 72%);
   animation: aurora-drift-b 20s ease-in-out infinite alternate;
 }
 @keyframes aurora-drift-a {
@@ -297,8 +333,8 @@ html {
   background-position: -180px 60%;
 }
 .aurora-blob-c {
-  width: 380px; height: 380px; left: 34%; top: -160px;
-  background: radial-gradient(circle, rgba(194, 190, 253, 0.5) 0%, transparent 65%);
+  width: 460px; height: 460px; left: 32%; top: -200px;
+  background: radial-gradient(circle, rgba(194, 190, 253, 0.5) 0%, rgba(194, 190, 253, 0.2) 42%, transparent 72%);
   animation: aurora-drift-b 24s ease-in-out infinite alternate;
 }
 
@@ -313,13 +349,13 @@ html {
     linear-gradient(100deg, #010e36 0%, #00174d 48%, #05286b 100%);
 }
 .aurora-blob-dark-a {
-  width: 560px; height: 560px; right: -160px; top: -220px;
-  background: radial-gradient(circle, rgba(108, 99, 245, 0.34) 0%, transparent 65%);
+  width: 670px; height: 670px; right: -210px; top: -275px;
+  background: radial-gradient(circle, rgba(108, 99, 245, 0.34) 0%, rgba(108, 99, 245, 0.14) 42%, transparent 72%);
   animation: aurora-drift-a 18s ease-in-out infinite alternate;
 }
 .aurora-blob-dark-b {
-  width: 460px; height: 460px; left: -160px; bottom: -240px;
-  background: radial-gradient(circle, rgba(227, 179, 65, 0.16) 0%, transparent 65%);
+  width: 550px; height: 550px; left: -205px; bottom: -290px;
+  background: radial-gradient(circle, rgba(227, 179, 65, 0.16) 0%, rgba(227, 179, 65, 0.07) 42%, transparent 72%);
   animation: aurora-drift-b 22s ease-in-out infinite alternate;
 }
 .work-rail { scrollbar-width: none; }
@@ -492,11 +528,42 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
 }
 
 /* Scroll-driven reveal for inner pages (CSS view timeline, no JS). */
+@keyframes clip-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0% 0); }
+}
+
+/* Heading word-rise + gold tick, driven by CSS transitions so the
+   entrance costs no animation-runtime work per word. */
+.title-word {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.title-word-in { transform: translateY(0); }
+.grow-tick {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.grow-tick-in { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .title-word, .grow-tick { transform: none; transition: none; }
+}
+/* Without JS the entrance trigger never runs; show headings plainly. */
+@media (scripting: none) {
+  .title-word, .grow-tick { transform: none; transition: none; }
+}
 @supports (animation-timeline: view()) {
   .reveal {
     animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
+  }
+  .reveal-clip {
+    animation: clip-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
   }
 }
 

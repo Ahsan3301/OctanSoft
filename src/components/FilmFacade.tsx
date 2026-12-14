@@ -102,7 +102,7 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
         ref={videoRef}
         src={video.src}
         poster={video.poster}
-        preload="metadata"
+        preload="none"
         playsInline
         muted={muted}
         className="absolute inset-0 h-full w-full object-contain"
@@ -241,6 +241,12 @@ export function StoryDialog({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  // Dialog content (player, transcript) mounts on first open only,
+  // so closed dialogs cost nothing at page load. Latch during render
+  // so the first open mounts content in the same commit.
+  const [mounted, setMounted] = useState(false);
+  if (open && !mounted) setMounted(true);
+
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
@@ -258,6 +264,7 @@ export function StoryDialog({
       className="oct-cut contour-field aurora-dark m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
       aria-label={`Client story: ${story.name}`}
     >
+      {mounted && (
       <div className="relative p-6 sm:p-9">
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -319,6 +326,7 @@ export function StoryDialog({
           </div>
         )}
       </div>
+      )}
     </dialog>
   );
 }
@@ -358,6 +366,7 @@ export function FilmFacade({
                 src={story.video!.poster}
                 alt=""
                 fill
+                priority={size === "feature"}
                 sizes="(max-width: 768px) 80vw, 400px"
                 className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
               />

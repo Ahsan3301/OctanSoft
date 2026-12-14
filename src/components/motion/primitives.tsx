@@ -14,16 +14,44 @@ import {
  * it, e.g. the user scrolled past before hydration). Plain IO with an
  * already-passed check, so an entrance can never stay stuck hidden.
  */
+// One passive scroll listener serves every useShowOnce subscriber;
+// checks run in a single rAF batch instead of one listener per element.
+const scrollSubscribers = new Set<() => boolean>();
+let scrollRaf = 0;
+function runScrollChecks() {
+  scrollRaf = 0;
+  for (const check of [...scrollSubscribers]) {
+    if (check()) scrollSubscribers.delete(check);
+  }
+  if (scrollSubscribers.size === 0) {
+    window.removeEventListener("scroll", onSharedScroll);
+  }
+}
+function onSharedScroll() {
+  if (!scrollRaf) scrollRaf = requestAnimationFrame(runScrollChecks);
+}
+function subscribeScrollCheck(check: () => boolean) {
+  if (scrollSubscribers.size === 0) {
+    window.addEventListener("scroll", onSharedScroll, { passive: true });
+  }
+  scrollSubscribers.add(check);
+  return () => {
+    scrollSubscribers.delete(check);
+    if (scrollSubscribers.size === 0) {
+      window.removeEventListener("scroll", onSharedScroll);
+    }
+  };
+}
+
 function useShowOnce<T extends HTMLElement>(ref: React.RefObject<T | null>) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let raf = 0;
+    let unsubscribe = () => {};
     const cleanup = () => {
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
+      unsubscribe();
     };
     const check = () => {
       const r = el.getBoundingClientRect();
@@ -35,12 +63,8 @@ function useShowOnce<T extends HTMLElement>(ref: React.RefObject<T | null>) {
       return false;
     };
     // IO alone can miss an element that crosses the viewport between
-    // sampling frames during a fast glide; the scroll listener is the
-    // safety net so an entrance can never stay stuck hidden.
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(check);
-    };
+    // sampling frames during a fast glide; the shared scroll check is
+    // the safety net so an entrance can never stay stuck hidden.
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -54,12 +78,12 @@ function useShowOnce<T extends HTMLElement>(ref: React.RefObject<T | null>) {
     );
     if (check()) return;
     io.observe(el);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    unsubscribe = subscribeScrollCheck(check);
     return cleanup;
   }, [ref]);
   return show;
 }
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -124,22 +148,30 @@ export function RevealItem({
 
 /** Scroll-linked parallax. Inner content should be scaled ~1.12 so edges never show. */
 /** Coarse pointers get gentler parallax: small screens, thumb scrolling. */
+const COARSE_QUERY = "(pointer: coarse)";
+function subscribeCoarse(onStoreChange: () => void) {
+  const mq = window.matchMedia(COARSE_QUERY);
+  mq.addEventListener("change", onStoreChange);
+  return () => mq.removeEventListener("change", onStoreChange);
+}
+function getCoarseSnapshot() {
+  return window.matchMedia(COARSE_QUERY).matches;
+}
+function getCoarseServerSnapshot() {
+  return false;
+}
 function useCoarsePointer() {
-  const [coarse, setCoarse] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: coarse)");
-    setCoarse(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setCoarse(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return coarse;
+  return useSyncExternalStore(
+    subscribeCoarse,
+    getCoarseSnapshot,
+    getCoarseServerSnapshot,
+  );
 }
 
 /**
  * Scroll-linked parallax. Positive distance = foreground (moves up
  * faster than the page); negative = background (lags behind).
- * Transform-only, spring-smoothed, off under reduced motion,
+ * Transform-only, direct scroll-linked (no spring lag), off under reduced motion,
  * halved on coarse pointers.
  */
 export function Parallax({
@@ -163,11 +195,10 @@ export function Parallax({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const raw = useTransform(scrollYProgress, [0, 1], [effective, -effective]);
-  const y = useSpring(raw, { stiffness: 110, damping: 30, mass: 0.4 });
+  const y = useTransform(scrollYProgress, [0, 1], [effective, -effective]);
   return (
     <div ref={ref} className={`${clip ? "overflow-hidden" : ""} ${className ?? ""}`}>
-      <m.div style={{ y: reduce ? 0 : y }} className="h-full w-full will-change-transform">
+      <m.div style={{ y: reduce ? 0 : y }} className="h-full w-full">
         {children}
       </m.div>
     </div>
@@ -196,11 +227,10 @@ export function ParallaxLayer({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const raw = useTransform(scrollYProgress, [0, 1], [effective, -effective]);
-  const y = useSpring(raw, { stiffness: 110, damping: 30, mass: 0.4 });
+  const y = useTransform(scrollYProgress, [0, 1], [effective, -effective]);
   return (
     <div ref={ref} className={className} aria-hidden="true">
-      <m.div style={{ y: reduce ? 0 : y }} className="relative h-full w-full will-change-transform">
+      <m.div style={{ y: reduce ? 0 : y }} className="relative h-full w-full">
         {children}
       </m.div>
     </div>
@@ -345,23 +375,28 @@ export function AnimatedTitle({
   // overflow-hidden mask has an empty intersection rect, so whileInView
   // on the word itself never fires and the title stays hidden.
   const inView = useShowOnce(ref);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const r = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(r);
+  }, []);
   if (reduce) return <span className={className}>{text}</span>;
   const words = text.split(" ");
-  const show = immediate || inView;
+  const show = immediate ? mounted : inView;
   return (
     <span ref={ref} className={className} aria-label={text} role="text">
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
-          <m.span
-            className={`inline-block will-change-transform ${sheen ? `word-sheen word-sheen-${sheen}` : ""}`}
-            style={sheen ? { animationDelay: `${i * 0.45}s` } : undefined}
-            initial={{ y: "115%" }}
-            animate={{ y: show ? "0%" : "115%" }}
-            transition={{ duration: 0.75, ease: EASE, delay: 0.06 + i * 0.055 }}
+          <span
+            className={`title-word ${show ? "title-word-in" : ""} ${sheen ? `word-sheen word-sheen-${sheen}` : ""}`}
+            style={{
+              transitionDelay: `${0.06 + i * 0.055}s`,
+              ...(sheen ? { animationDelay: `${i * 0.45}s` } : {}),
+            }}
           >
             {word}
             {i < words.length - 1 ? "\u00A0" : ""}
-          </m.span>
+          </span>
         </span>
       ))}
     </span>
@@ -375,13 +410,10 @@ export function GrowTick({ className = "h-[3px] w-12 bg-gold" }: { className?: s
   const show = useShowOnce(ref);
   if (reduce) return <span className={`block ${className}`} aria-hidden="true" />;
   return (
-    <m.span
+    <span
       ref={ref}
-      className={`block origin-left ${className}`}
+      className={`grow-tick block ${show ? "grow-tick-in" : ""} ${className}`}
       aria-hidden="true"
-      initial={{ scaleX: 0 }}
-      animate={{ scaleX: show ? 1 : 0 }}
-      transition={{ duration: 0.7, ease: EASE }}
     />
   );
 }

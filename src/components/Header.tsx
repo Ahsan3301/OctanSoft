@@ -83,7 +83,7 @@ export function Header() {
         }`}
       >
         <div
-          className={`oct-cut mx-auto flex h-16 max-w-[1180px] items-center justify-center px-4 ring-1 ring-lavender-mid backdrop-blur-xl transition-all duration-500 sm:px-6 lg:justify-between ${
+          className={`oct-cut mx-auto flex h-16 max-w-[1180px] items-center justify-center px-4 ring-1 ring-lavender-mid backdrop-blur-md transition-all duration-500 lg:backdrop-blur-xl sm:px-6 lg:justify-between ${
             scrolled
               ? "bg-white/90 shadow-[0_24px_50px_-20px_rgba(0,23,77,0.45)]"
               : "bg-white/72 shadow-[0_16px_40px_-22px_rgba(0,23,77,0.35)]"

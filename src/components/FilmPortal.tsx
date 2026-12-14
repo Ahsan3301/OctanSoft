@@ -153,8 +153,8 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
         <div className="relative w-full">
           <m.span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-10 rounded-full opacity-70 blur-3xl"
-            style={{ background: "radial-gradient(circle, rgba(108,99,245,0.4) 0%, rgba(227,179,65,0.14) 55%, transparent 72%)" }}
+            className="pointer-events-none absolute -inset-10 rounded-full opacity-70"
+            style={{ background: "radial-gradient(circle, rgba(108,99,245,0.38) 0%, rgba(227,179,65,0.13) 52%, transparent 78%)" }}
             animate={{ x: active % 2 === 0 ? -14 : 14, y: active % 2 === 0 ? 8 : -8 }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           />
@@ -265,9 +265,9 @@ export function FilmPortal({ stories }: { stories: ClientStory[] }) {
                   {i === active && (
                     <m.span
                       key={`${active}-${cycle}`}
-                      className="absolute inset-y-0 left-0 bg-gold"
-                      initial={{ width: "0%" }}
-                      animate={{ width: "100%" }}
+                      className="absolute inset-0 origin-left bg-gold"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
                       transition={{ duration: held || open ? 0.3 : ADVANCE_MS / 1000, ease: "linear" }}
                     />
                   )}

@@ -34,7 +34,7 @@ export function ScrollingShot({
       const dist = img.offsetHeight - view.offsetHeight;
       if (dist > 40) {
         img.style.setProperty("--shot-dist", `${-dist}px`);
-        img.style.setProperty("--shot-dur", `${Math.min(26, Math.max(10, dist / 55))}s`);
+        img.style.setProperty("--shot-dur", `${Math.min(16, Math.max(7, dist / 85))}s`);
         frame.classList.add("shot-ready");
       } else {
         frame.classList.remove("shot-ready");
@@ -49,7 +49,7 @@ export function ScrollingShot({
       (entries) => {
         for (const e of entries) frame.classList.toggle("is-live", e.isIntersecting);
       },
-      { threshold: 0.3 },
+      { threshold: 0.02, rootMargin: "0px 0px 12% 0px" },
     );
     io.observe(frame);
 

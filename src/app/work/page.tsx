@@ -54,7 +54,7 @@ export default function WorkPage() {
       </PageHero>
 
       {/* ---------- Featured case studies ---------- */}
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
+      <section className="cv-auto cv-work-rows mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
         <SectionHead
           index="case studies"
           title="Builds, told straight"
@@ -150,7 +150,7 @@ export default function WorkPage() {
       </section>
 
       {/* ---------- Full project grid ---------- */}
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
+      <section className="cv-auto cv-work-grid mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
         <SectionHead
           index="all projects"
           title="The full shelf"

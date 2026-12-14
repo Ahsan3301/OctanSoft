@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ParallaxLayer, Reveal, RevealItem } from "./motion/primitives";
+import { ParallaxLayer } from "./motion/primitives";
 
 export type Pain = {
   n: string;
@@ -19,10 +19,14 @@ export type Pain = {
  */
 export function PainsList({ pains }: { pains: Pain[] }) {
   return (
-    <Reveal className="mt-14">
+    <div className="mt-14">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {pains.map((p) => (
-          <RevealItem key={p.n} className="h-full">
+        {pains.map((p, i) => (
+          <div
+            key={p.n}
+            className="reveal h-full"
+            style={{ animationRange: `entry ${i * 6}% entry ${55 + i * 6}%` }}
+          >
             <article className="group relative flex h-full flex-col overflow-hidden bg-white p-7 ring-1 ring-lavender-mid transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_60px_-32px_rgba(0,23,77,0.45)] sm:p-8">
               <ParallaxLayer className="pointer-events-none absolute -right-2 -top-5" distance={-8}>
                 <span
@@ -61,9 +65,9 @@ export function PainsList({ pains }: { pains: Pain[] }) {
                 </Link>
               </p>
             </article>
-          </RevealItem>
+          </div>
         ))}
       </div>
-    </Reveal>
+    </div>
   );
 }

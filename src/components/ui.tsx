@@ -1,12 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AnimatedTitle, GrowTick, Magnetic, MaskedLines, ParallaxLayer, Reveal, RevealItem } from "./motion/primitives";
+import { AnimatedTitle, GrowTick, Magnetic, MaskedLines, ParallaxLayer } from "./motion/primitives";
 import { ScrollingShot } from "./ScrollingShot";
 import { site } from "@/content/site";
 import { caseStudies, type Project } from "@/content/work";
 
 const caseSlugs = new Set(caseStudies.map((c) => c.slug));
+
+/** Stagger for CSS scroll-driven reveals: later items start later in
+ *  their entry range, cascading like the old JS stagger. */
+const rng = (i: number) => ({
+  animationRange: `entry ${i * 6}% entry ${55 + i * 6}%`,
+});
 
 /** Small condensed index label (successor to the v1 mono kicker). */
 export function Kicker({ children, light = false }: { children: ReactNode; light?: boolean }) {
@@ -36,55 +42,53 @@ export function SectionHead({
 }) {
   if (stack) {
     return (
-      <Reveal>
-        <RevealItem>
+      <div>
+        <div className="reveal" style={rng(0)}>
           <p>
             <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm leading-snug ${light ? "chip-signal" : "chip-ink"}`}>
               {index}
             </span>
           </p>
-        </RevealItem>
-        <RevealItem>
+        </div>
+        <div className="reveal" style={rng(1)}>
           <GrowTick className="mt-6 h-[3px] w-12 bg-gold" />
           <h2 className={`font-display mt-4 text-h2 ${light ? "text-cream" : "text-coal"}`}>
             {typeof title === "string" ? <AnimatedTitle text={title} sheen={light ? "light" : "dark"} /> : title}
           </h2>
-        </RevealItem>
+        </div>
         {lead && (
-          <RevealItem>
+          <div className="reveal" style={rng(2)}>
             <p className={`mt-4 text-lead leading-relaxed ${light ? "text-cream/65" : "text-slate"}`}>{lead}</p>
-          </RevealItem>
+          </div>
         )}
-      </Reveal>
+      </div>
     );
   }
   return (
-    <Reveal>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
-        <RevealItem className="min-w-0">
-          <p>
-            <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm leading-snug ${light ? "chip-signal" : "chip-ink"}`}>
-              {index}
-            </span>
-          </p>
-        </RevealItem>
-        <div className="min-w-0">
-          <RevealItem>
-            <GrowTick />
-            <h2 className={`font-display mt-4 max-w-2xl text-h2 ${light ? "text-cream" : "text-coal"}`}>
-              {typeof title === "string" ? <AnimatedTitle text={title} sheen={light ? "light" : "dark"} /> : title}
-            </h2>
-          </RevealItem>
-          {lead && (
-            <RevealItem>
-              <p className={`mt-4 max-w-2xl text-lead leading-relaxed ${light ? "text-cream/65" : "text-slate"}`}>
-                {lead}
-              </p>
-            </RevealItem>
-          )}
-        </div>
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
+      <div className="reveal min-w-0" style={rng(0)}>
+        <p>
+          <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm leading-snug ${light ? "chip-signal" : "chip-ink"}`}>
+            {index}
+          </span>
+        </p>
       </div>
-    </Reveal>
+      <div className="min-w-0">
+        <div className="reveal" style={rng(1)}>
+          <GrowTick />
+          <h2 className={`font-display mt-4 max-w-2xl text-h2 ${light ? "text-cream" : "text-coal"}`}>
+            {typeof title === "string" ? <AnimatedTitle text={title} sheen={light ? "light" : "dark"} /> : title}
+          </h2>
+        </div>
+        {lead && (
+          <div className="reveal" style={rng(2)}>
+            <p className={`mt-4 max-w-2xl text-lead leading-relaxed ${light ? "text-cream/65" : "text-slate"}`}>
+              {lead}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -103,18 +107,18 @@ export function CtaBand({
         <div className="oct-cut relative overflow-hidden bg-white px-6 py-12 shadow-[0_30px_60px_-30px_rgba(0,23,77,0.35)] ring-1 ring-lavender-mid sm:px-12">
           <ParallaxLayer className="pointer-events-none absolute inset-0" distance={-10}><div className="contour-light absolute inset-0 opacity-60" /></ParallaxLayer>
           <div className="relative">
-        <Reveal>
-          <RevealItem>
+        <div>
+          <div className="reveal" style={rng(0)}>
             <p><span className="index-word chip-signal oct-cut-sm inline-flex px-3 py-1.5 text-sm">Free scoping call</span></p>
-          </RevealItem>
-          <RevealItem>
+          </div>
+          <div className="reveal" style={rng(1)}>
             <span className="mt-6 block h-[3px] w-12 bg-gold" aria-hidden="true" />
             <h2 className="font-display mt-4 max-w-4xl text-display text-coal">{typeof title === "string" ? <AnimatedTitle text={title} sheen="dark" /> : title}</h2>
-          </RevealItem>
-          <RevealItem>
+          </div>
+          <div className="reveal" style={rng(2)}>
             <p className="mt-5 max-w-2xl text-lead leading-relaxed text-slate">{lead}</p>
-          </RevealItem>
-          <RevealItem>
+          </div>
+          <div className="reveal" style={rng(3)}>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Magnetic>
                 <Link
@@ -135,15 +139,15 @@ export function CtaBand({
                 </a>
               </Magnetic>
             </div>
-          </RevealItem>
-          <RevealItem>
+          </div>
+          <div className="reveal" style={rng(4)}>
             <ul className="data-mono mt-10 flex flex-wrap gap-x-7 gap-y-2 text-slate">
               {site.guarantees.map((g) => (
                 <li key={g}><span className="text-gold-deep">—</span> {g.toUpperCase()}</li>
               ))}
             </ul>
-          </RevealItem>
-        </Reveal>
+          </div>
+        </div>
           </div>
         </div>
       </div>

@@ -118,7 +118,7 @@ export default function ClientStoriesPage() {
         </div>
       </PageHero>
 
-      <section className="grain aurora-dark relative overflow-hidden text-white">
+      <section className="cv-auto cv-stories grain aurora-dark relative overflow-hidden text-white">
         <ParallaxLayer className="absolute inset-0" distance={-22}><div className="aurora-blob aurora-blob-dark-b" /></ParallaxLayer>
         <div className="aurora-beam-dark" aria-hidden="true" />
         <div className="aurora-edge" aria-hidden="true" />
@@ -143,7 +143,7 @@ export default function ClientStoriesPage() {
         </div>
       </section>
 
-      <section id="google-reviews" className="mx-auto max-w-[1440px] scroll-mt-28 px-5 py-20 sm:px-10">
+      <section id="google-reviews" className="cv-auto cv-story-reviews mx-auto max-w-[1440px] scroll-mt-28 px-5 py-20 sm:px-10">
         <SectionHead
           index="Google reviews"
           title="The words, exactly as written"
