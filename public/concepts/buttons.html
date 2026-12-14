@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctanSoft: button options</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.5 "Instrument Sans",system-ui,sans-serif;background:#f4f6fa;color:#27272b;padding:40px 24px 80px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.02em;max-width:1100px;margin:0 auto 6px}
+.intro{max-width:1100px;margin:0 auto 32px;color:#5d5c68}
+.opt{max-width:1100px;margin:0 auto 28px;border:1px solid #dfe5ee;border-radius:16px;overflow:hidden;background:#fff}
+.opt-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 24px;border-bottom:1px solid #e8edf4}
+.opt-h b{font-size:17px}
+.opt-h span{color:#5d5c68;font-size:14px}
+.rows{display:grid;grid-template-columns:1fr 1fr}
+.row{padding:40px 32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.row.dark{background:#03194b}
+.row.light{background:#fff}
+a{text-decoration:none;cursor:pointer}
+@media(max-width:760px){.rows{grid-template-columns:1fr}}
+
+/* A: Pill + arrow chip */
+.a{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 6px 0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
+.a i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-style:normal;transition:transform .25s cubic-bezier(.2,.7,.1,1)}
+.a:hover i{transform:rotate(-45deg)}
+.a.p1{background:#fff;color:#00174d}.a.p1 i{background:#00174d;color:#fff}
+.a.p2{background:#00174d;color:#fff}.a.p2 i{background:#3d9bff;color:#00091f}
+.a.s{background:transparent;padding:0 24px;border:1px solid rgba(134,165,207,.45);color:#fff}
+.light .a.s{color:#00174d;border-color:#c9d3e2}
+
+/* B: Sharp, engineered */
+.b{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:4px;font-weight:500;font-size:15px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.b.p1{background:#fff;color:#00091f}.b.p1:hover{background:#e8edf4}
+.b.p2{background:#00174d;color:#fff}.b.p2:hover{background:#0b2d7a}
+.b.s{border-color:rgba(255,255,255,.3);color:#fff}.b.s:hover{border-color:#fff}
+.light .b.s{border-color:#27272b;color:#27272b}
+.b kbd{font:500 12px ui-monospace,monospace;opacity:.55}
+
+/* C: Split button */
+.c{display:inline-flex;align-items:stretch;height:50px;border-radius:8px;overflow:hidden;font-weight:600;font-size:15px}
+.c span{display:flex;align-items:center;padding:0 20px}
+.c i{display:flex;align-items:center;justify-content:center;width:50px;font-style:normal;transition:background .2s}
+.c.p1 span{background:#fff;color:#00174d}.c.p1 i{background:#3d9bff;color:#00091f}
+.c.p1:hover i{background:#6eb8ff}
+.c.p2 span{background:#00174d;color:#fff}.c.p2 i{background:#0b2d7a;color:#fff}
+.c.s{border:1px solid rgba(134,165,207,.45)}.c.s span{color:#fff}
+.light .c.s{border-color:#c9d3e2}.light .c.s span{color:#00174d}
+
+/* D: Quiet text-first */
+.d{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;transition:background .15s}
+.d.p1{background:#fff;color:#00091f}.d.p1:hover{background:#e8edf4}
+.d.p2{background:#00091f;color:#fff}.d.p2:hover{background:#00174d}
+.d.t{padding:0;height:auto;color:#fff;border-radius:0;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;padding-bottom:2px;transition:background-size .25s}
+.d.t:hover{background-size:100% 1px}
+.light .d.t{color:#00174d}
+</style>
+</head>
+<body>
+<h1>Button directions</h1>
+<p class="intro">Four directions, each shown on the navy hero and on a white section. Hover them. Pick one (or say which parts to combine), and I'll apply it site-wide.</p>
+
+<section class="opt">
+  <div class="opt-h"><b>A. Pill with arrow chip</b><span>Rounded pill, arrow sits in its own circle and turns on hover. Common on premium studio sites.</span></div>
+  <div class="rows">
+    <div class="row dark"><a class="a p1">See our work <i>→</i></a><a class="a s">Get a fixed quote</a></div>
+    <div class="row light"><a class="a p2">Book a free call <i>→</i></a><a class="a s">WhatsApp us</a></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="opt-h"><b>B. Sharp and engineered</b><span>Near-square corners, medium weight, high contrast. Reads like a software product (Vercel, Linear).</span></div>
+  <div class="rows">
+    <div class="row dark"><a class="b p1">See our work →</a><a class="b s">Get a fixed quote</a></div>
+    <div class="row light"><a class="b p2">Book a free call →</a><a class="b s">WhatsApp us</a></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="opt-h"><b>C. Split button</b><span>Label and arrow in two blocks of brand colour. Distinctive, ties to the angular logo.</span></div>
+  <div class="rows">
+    <div class="row dark"><a class="c p1"><span>See our work</span><i>→</i></a><a class="c s"><span>Get a fixed quote</span></a></div>
+    <div class="row light"><a class="c p2"><span>Book a free call</span><i>→</i></a><a class="c s"><span>WhatsApp us</span></a></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="opt-h"><b>D. Quiet, text-first</b><span>Soft pill for the one main action, plain underlined text for the second. Calm, editorial.</span></div>
+  <div class="rows">
+    <div class="row dark"><a class="d p1">See our work</a><a class="d t">Get a fixed quote →</a></div>
+    <div class="row light"><a class="d p2">Book a free call</a><a class="d t">WhatsApp us →</a></div>
+  </div>
+</section>
+</body>
+</html>
