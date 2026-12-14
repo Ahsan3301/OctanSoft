@@ -25,7 +25,33 @@ export function Reveal() {
       if (el.closest(".hero")) el.style.transitionDelay = `${i * 0.08}s`;
       io.observe(el);
     });
-    return () => io.disconnect();
+    // Watch for .rv elements rendered later (filters, client islands).
+    const scan = () =>
+      document
+        .querySelectorAll<HTMLElement>(".rv:not(.in)")
+        .forEach((el) => io.observe(el));
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    // Fallback: anything already scrolled into or past view gets shown.
+    let raf = 0;
+    const sweep = () => {
+      raf = 0;
+      const limit = window.innerHeight * 0.94;
+      document.querySelectorAll<HTMLElement>(".rv:not(.in)").forEach((el) => {
+        if (el.getBoundingClientRect().top < limit) show(el);
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(sweep);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    sweep();
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
   return null;
 }

@@ -652,3 +652,6 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
   .v4 .mq-item { width: 250px; }
   .v4 .panel .tagx { display: none; }
 }
+
+/* Reveal can't observe inside content-visibility sections; show those items directly. */
+.cv-auto .rv{opacity:1;transform:none}
