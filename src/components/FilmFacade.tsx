@@ -75,13 +75,32 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
     else v.pause();
   };
 
-  const seek = (e: React.MouseEvent<HTMLDivElement>) => {
+  const scrubbing = useRef(false);
+  const seekTo = (el: HTMLElement, clientX: number) => {
     const v = videoRef.current;
-    if (!v || !duration) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    v.currentTime = ratio * duration;
+    const d = duration || v?.duration || 0;
+    if (!v || !d) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    v.currentTime = ratio * d;
     setTime(v.currentTime);
+  };
+  const onBarDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    scrubbing.current = true;
+    seekTo(e.currentTarget, e.clientX);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* capture unavailable: move events still arrive while over the bar */
+    }
+  };
+  const onBarMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubbing.current) seekTo(e.currentTarget, e.clientX);
+  };
+  const onBarUp = () => {
+    scrubbing.current = false;
   };
 
   const toggleFullscreen = () => {
@@ -157,14 +176,19 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(time)}
           tabIndex={0}
-          onClick={seek}
+          onPointerDown={onBarDown}
+          onPointerMove={onBarMove}
+          onPointerUp={onBarUp}
+          onPointerCancel={onBarUp}
+          onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => {
             const v = videoRef.current;
             if (!v) return;
             if (e.key === "ArrowRight") v.currentTime = Math.min(duration, v.currentTime + 5);
             if (e.key === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5);
+            setTime(v.currentTime);
           }}
-          className="group/bar relative h-5 cursor-pointer"
+          className="group/bar relative h-6 cursor-pointer touch-none select-none"
         >
           <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-cream/25" />
           <span
@@ -172,7 +196,7 @@ function FilmPlayer({ story, active }: { story: ClientStory; active: boolean }) 
             style={{ width: `${progress}%` }}
           />
           <span
-            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cream opacity-0 transition-opacity group-hover/bar:opacity-100"
+            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cream shadow transition-transform group-hover/bar:scale-125"
             style={{ left: `${progress}%` }}
           />
         </div>
