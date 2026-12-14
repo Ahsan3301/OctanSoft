@@ -107,7 +107,7 @@ export default function ClientStoriesPage() {
                 Ask us for references
               </Link>
             </div>
-            <div className="reveal oct-cut-sm mt-4 bg-white p-6 ring-1 ring-lavender-mid">
+            <div className="reveal oct-cut-sm mt-4 bg-panel p-6 ring-1 ring-lavender-mid">
               <Kicker>featured verdict</Kicker>
               <p className="client-voice mt-3 text-xl leading-relaxed text-coal">“{featured.pullQuote}”</p>
               <p className="mt-3 text-sm text-slate">
@@ -172,10 +172,10 @@ export default function ClientStoriesPage() {
                   </span>
                 )}
               </div>
-              <blockquote className="client-voice mt-4 text-lg leading-relaxed text-ink">“{s.quote}”</blockquote>
+              <blockquote className="client-voice mt-4 text-lg leading-relaxed text-cream">“{s.quote}”</blockquote>
               <p className="mt-3 text-sm text-slate">{s.source}</p>
               <p className="mt-2">
-                <Link href={`/services/${s.service}/`} className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                <Link href={`/services/${s.service}/`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                   See {serviceName(s.service).toLowerCase()}
                 </Link>
               </p>
@@ -183,7 +183,7 @@ export default function ClientStoriesPage() {
           ))}
         </div>
 
-        <div className="reveal mt-14 grid grid-cols-1 gap-8 border border-line bg-white/60 p-6 sm:p-8 lg:grid-cols-2">
+        <div className="reveal mt-14 grid grid-cols-1 gap-8 border border-line bg-panel/60 p-6 sm:p-8 lg:grid-cols-2">
           <div>
             <h3 className="font-display text-h3 font-bold">Want to check these reviews yourself?</h3>
             <p className="mt-3 leading-relaxed text-slate">
@@ -192,7 +192,7 @@ export default function ClientStoriesPage() {
               exact reviews and, with permission, introduce you to a past
               client for a reference call.
             </p>
-            <Link href="/contact/" className="mt-2 inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+            <Link href="/contact/" className="mt-2 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               Ask us for references
             </Link>
           </div>

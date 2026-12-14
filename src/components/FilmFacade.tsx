@@ -6,7 +6,7 @@ import type { ClientStory } from "@/content/testimonials";
 
 export function Stars({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <span className="inline-flex shrink-0 gap-0.5 text-gold" role="img" aria-label="Rated 5 out of 5">
+    <span className="inline-flex shrink-0 gap-0.5 text-cyan" role="img" aria-label="Rated 5 out of 5">
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} viewBox="0 0 20 20" fill="currentColor" className={className} aria-hidden="true">
           <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
@@ -261,7 +261,7 @@ export function StoryDialog({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="oct-cut contour-field aurora-dark m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
+      className="oct-cut bg-base-2 ring-1 ring-line-2 m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-y-auto p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
       aria-label={`Client story: ${story.name}`}
     >
       {mounted && (
@@ -459,7 +459,7 @@ export function ReviewCard({ story }: { story: ClientStory }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="oct-cut group flex h-full w-full flex-col bg-white p-6 text-left ring-1 ring-lavender-mid transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-26px_rgba(0,23,77,0.45)]"
+        className="oct-cut group flex h-full w-full flex-col bg-panel p-6 text-left ring-1 ring-lavender-mid transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-26px_rgba(0,23,77,0.45)]"
         aria-haspopup="dialog"
       >
         <span className="flex items-center justify-between gap-3">
@@ -474,7 +474,7 @@ export function ReviewCard({ story }: { story: ClientStory }) {
           <span className="data-mono mt-1 block text-slate">
             {[story.role, story.country].filter(Boolean).join(" · ").toUpperCase()}
           </span>
-          <span className="mt-3 inline-block font-condensed text-base font-bold uppercase tracking-wide text-signal-deep underline decoration-gold decoration-2 underline-offset-4 group-hover:text-ink-2">
+          <span className="mt-3 inline-block font-condensed text-base font-bold uppercase tracking-wide text-signal-deep underline decoration-gold decoration-2 underline-offset-4 group-hover:text-cream">
             Read the full review →
           </span>
         </span>

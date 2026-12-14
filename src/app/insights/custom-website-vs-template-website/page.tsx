@@ -242,15 +242,15 @@ export default function ArticlePage() {
 
         <p className="mt-12 border-t border-line pt-6 leading-relaxed text-slate">
           Related:{" "}
-          <Link href="/services/website-development/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/services/website-development/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             website development
           </Link>
           ,{" "}
-          <Link href="/pricing/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/pricing/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             pricing
           </Link>{" "}
           and{" "}
-          <Link href="/work/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/work/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             live client work
           </Link>
           .

@@ -75,7 +75,7 @@ export default function ServicesPage() {
             ))}
           </div>
           <p className="reveal mt-10">
-            <Link href="/work/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+            <Link href="/work/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               See the live sites behind each sector
             </Link>
           </p>
@@ -92,7 +92,7 @@ export default function ServicesPage() {
               title="Four stages. You always know which one you are in."
               lead="The process does not change with the service. Only the length of the build stage does."
             />
-            <Link href="/process/" className="inline-block shrink-0 py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+            <Link href="/process/" className="inline-block shrink-0 py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               The full process
             </Link>
           </div>

@@ -102,7 +102,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <dt className="text-slate">service</dt>
                 <dd className="text-right">
                   {service ? (
-                    <Link href={`/services/${service.slug}/`} className="inline-block py-2 font-semibold text-signal-deep underline decoration-gold decoration-2 underline-offset-4 hover:text-ink-2">
+                    <Link href={`/services/${service.slug}/`} className="inline-block py-2 font-semibold text-signal-deep underline decoration-gold decoration-2 underline-offset-4 hover:text-cream">
                       {service.name}
                     </Link>
                   ) : (
@@ -164,7 +164,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <div className="reveal">
               <Kicker>the problem</Kicker>
               <h2 className="font-display mt-3 text-h2 font-bold">What was in the way</h2>
-              <p className="mt-4 max-w-3xl text-lead leading-relaxed text-ink">{study.problem}</p>
+              <p className="mt-4 max-w-3xl text-lead leading-relaxed text-cream">{study.problem}</p>
             </div>
 
             <div className="reveal mt-14">
@@ -176,10 +176,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     key={step}
                     className="grid gap-2 border-t border-line py-6 sm:grid-cols-12 sm:gap-6"
                   >
-                    <span className="font-mono text-sm text-ink-2 sm:col-span-2">
+                    <span className="font-mono text-sm text-cream sm:col-span-2">
                       step {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="max-w-2xl leading-relaxed text-ink sm:col-span-10">{step}</span>
+                    <span className="max-w-2xl leading-relaxed text-cream sm:col-span-10">{step}</span>
                   </li>
                 ))}
               </ol>
@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <div className="reveal mt-14 border-t-2 border-ink pt-8">
               <Kicker>what shipped</Kicker>
               <h2 className="font-display mt-3 text-h2 font-bold">Where it landed</h2>
-              <p className="mt-4 max-w-3xl text-lead leading-relaxed text-ink">{study.outcome}</p>
+              <p className="mt-4 max-w-3xl text-lead leading-relaxed text-cream">{study.outcome}</p>
               <p className="mt-4 max-w-3xl leading-relaxed text-slate">
                 {project.liveUrl
                   ? "The site is live today. Judge it the way customers do: open it, try to book, buy or enquire, and count the taps it takes."
@@ -200,7 +200,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="oct-cut-sm bg-ink px-6 py-3.5 font-semibold text-white transition-transform hover:-translate-y-px"
+                    className="oct-cut-sm btn-gold px-6 py-3.5 transition-transform hover:-translate-y-px"
                   >
                     Visit {project.name}
                   </a>
@@ -208,7 +208,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 {service && (
                   <Link
                     href={`/services/${service.slug}/`}
-                    className="oct-cut-sm border border-line px-6 py-3.5 font-semibold text-ink hover:border-ink-2"
+                    className="oct-cut-sm border border-line px-6 py-3.5 font-semibold text-cream hover:border-primary"
                   >
                     The {service.name.toLowerCase()} service
                   </Link>
@@ -219,12 +219,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           <aside className="lg:col-span-4">
             <div className="grid grid-cols-1 gap-8 lg:sticky lg:top-28">
-              <div className="reveal border border-line bg-white/60 p-6">
+              <div className="reveal border border-line bg-panel/60 p-6">
                 <Kicker>build facts</Kicker>
                 <dl className="mt-4 grid gap-3.5 text-[15px]">
                   <div>
                     <dt className="font-mono text-xs text-slate">delivered as</dt>
-                    <dd className="mt-1 font-medium text-ink">{project.category}</dd>
+                    <dd className="mt-1 font-medium text-cream">{project.category}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-xs text-slate">built with</dt>
@@ -232,7 +232,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       {study.stack.map((t) => (
                         <span
                           key={t}
-                          className="oct-cut-sm border border-line px-2.5 py-1 font-mono text-[13px] text-ink"
+                          className="oct-cut-sm border border-line px-2.5 py-1 font-mono text-[13px] text-cream"
                         >
                           {t}
                         </span>
@@ -247,7 +247,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block break-all py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+                          className="inline-block break-all py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
                         >
                           {project.liveUrl.replace("https://", "").replace(/\/$/, "")}
                         </a>
@@ -318,14 +318,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </span>
             )}
             <span className="lg:col-span-7">
-              <span className="kicker block text-ink-2">
+              <span className="kicker block text-cream">
                 case study — {next.sector}
               </span>
-              <span className="font-display mt-2 block text-h2 font-bold leading-tight text-ink group-hover:text-ink">
+              <span className="font-display mt-2 block text-h2 font-bold leading-tight text-cream group-hover:text-white">
                 {next.title}
               </span>
               <span className="mt-3 block max-w-2xl leading-relaxed text-slate">{next.outcome}</span>
-              <span className="mt-4 block font-semibold text-ink-2">Read the case study</span>
+              <span className="mt-4 block font-semibold text-cream">Read the case study</span>
             </span>
           </Link>
         </div>

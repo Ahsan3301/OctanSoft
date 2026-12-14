@@ -114,9 +114,9 @@ export default function TermsPage() {
         <H2>Contact</H2>
         <P>
           Questions about these terms:{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">{site.email}</a>{" "}
+          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>{" "}
           or the{" "}
-          <Link href="/contact/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/contact/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             contact page
           </Link>
           .

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -19,22 +19,7 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
-  display: "swap",
-});
-
-export const viewport = { themeColor: "#00174d", viewportFit: "cover" as const };
+export const viewport = { themeColor: "#041024", viewportFit: "cover" as const };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -66,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${plexMono.variable} ${instrument.variable} h-full antialiased`}
+      className={`${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema] }} />

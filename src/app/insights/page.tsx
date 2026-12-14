@@ -43,17 +43,17 @@ export default function InsightsPage() {
       <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10">
         <div className="grid gap-6 md:grid-cols-2">
           {articles.map((a) => (
-            <article key={a.slug} className="reveal oct-cut-sm border border-line bg-white/60 p-7">
+            <article key={a.slug} className="reveal oct-cut-sm border border-line bg-panel/60 p-7">
               <p className="font-mono text-xs text-slate">
                 {a.date} · {a.readingTime}
               </p>
               <h2 className="font-display mt-3 text-h3 font-bold leading-snug">
-                <Link href={`/insights/${a.slug}/`} className="hover:text-ink hover:underline">
+                <Link href={`/insights/${a.slug}/`} className="hover:text-white hover:underline">
                   {a.title}
                 </Link>
               </h2>
               <p className="mt-3 leading-relaxed text-slate">{a.excerpt}</p>
-              <Link href={`/insights/${a.slug}/`} className="mt-3 inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+              <Link href={`/insights/${a.slug}/`} className="mt-3 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                 Read the guide
               </Link>
             </article>
@@ -62,11 +62,11 @@ export default function InsightsPage() {
         <p className="reveal mt-10 max-w-2xl leading-relaxed text-slate">
           More guides are in the works, each one tied to a build we shipped.
           In the meantime, the{" "}
-          <Link href="/client-stories/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/client-stories/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             client stories
           </Link>{" "}
           and{" "}
-          <Link href="/work/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/work/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             live work
           </Link>{" "}
           show the same lessons in practice.

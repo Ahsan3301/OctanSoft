@@ -44,23 +44,23 @@ export default function PrivacyPage() {
         <P>
           OctanSoft is a software and design studio based in {site.address}.
           For privacy questions, write to{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">{site.email}</a>.
+          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>.
         </P>
 
         <H2>What we collect</H2>
         <P>
-          <strong className="text-ink">Contact form.</strong> When you use the
+          <strong className="text-cream">Contact form.</strong> When you use the
           contact form we receive your name, email address, company (if you
           provide it), project type, budget range and message. We use this only
           to reply to your enquiry and, if we work together, to run the project.
         </P>
         <P>
-          <strong className="text-ink">Email and WhatsApp.</strong> Messages you
+          <strong className="text-cream">Email and WhatsApp.</strong> Messages you
           send us directly are stored in our mailbox and chat history so we can
           answer and keep a record of agreed work.
         </P>
         <P>
-          <strong className="text-ink">Technical logs.</strong> Our hosting
+          <strong className="text-cream">Technical logs.</strong> Our hosting
           provider (Cloudflare) records standard request logs such as IP
           address, browser type and pages requested, for security and
           reliability. Form submissions may record the country of the request
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
         <P>
           You may ask what personal data we hold about you, ask for corrections,
           and ask for deletion. Write to{" "}
-          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">{site.email}</a>{" "}
+          <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">{site.email}</a>{" "}
           and we will respond within 30 days. If you are in the UK or EU and
           believe we have mishandled your data, you may complain to your local
           data protection authority, though we would appreciate the chance to
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
 
         <p className="mt-12 border-t border-line pt-6 leading-relaxed text-slate">
           Questions about this policy?{" "}
-          <Link href="/contact/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+          <Link href="/contact/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
             Contact us
           </Link>
           .

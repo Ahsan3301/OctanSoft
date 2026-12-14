@@ -154,7 +154,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="reveal mt-16 grid grid-cols-1 gap-8 border border-line bg-white/60 p-6 sm:p-8 lg:grid-cols-12">
+        <div className="reveal mt-16 grid grid-cols-1 gap-8 border border-line bg-panel/60 p-6 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h3 className="font-display text-h3 font-bold">Who you will actually talk to</h3>
             <p className="mt-3 leading-relaxed text-slate">
@@ -166,13 +166,13 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="lg:col-span-7">
-            <blockquote className="client-voice text-xl leading-relaxed text-ink">
+            <blockquote className="client-voice text-xl leading-relaxed text-cream">
               “From the start, both Fuad and Huzaifah have been professional,
               responsive, and committed to bringing my vision to life.”
             </blockquote>
             <p className="mt-3 text-sm text-slate">
               DJ Tee — Google review (5-star). Read all six reviews on the{" "}
-              <Link href="/client-stories/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+              <Link href="/client-stories/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                 client stories page
               </Link>
               .
@@ -204,11 +204,11 @@ export default function AboutPage() {
           <p className="reveal mt-12 max-w-3xl leading-relaxed text-slate">
             Based in {site.address}. Working hours overlap Europe, the Gulf
             and US mornings. Reach us at{" "}
-            <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+            <a href={`mailto:${site.email}`} className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               {site.email}
             </a>{" "}
             or see the{" "}
-            <Link href="/work/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+            <Link href="/work/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
               live work
             </Link>{" "}
             before you write.

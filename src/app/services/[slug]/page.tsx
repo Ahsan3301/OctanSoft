@@ -85,7 +85,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           ))}
           <Link
             href="/pricing/"
-            className="ml-1 inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+            className="ml-1 inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
           >
             See starting prices
           </Link>
@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="min-w-0 lg:col-span-7">
             <div className="reveal">
               <Kicker>what this covers</Kicker>
-              <p className="mt-4 text-lead leading-relaxed text-ink">{service.description}</p>
+              <p className="mt-4 text-lead leading-relaxed text-cream">{service.description}</p>
             </div>
 
             <div className="reveal mt-12">
@@ -120,7 +120,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                         />
                       </svg>
                     </span>
-                    <span className="leading-relaxed text-ink">{item}</span>
+                    <span className="leading-relaxed text-cream">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 Every engagement runs the same way: written scope and fixed price
                 in week one, staging URL from the first build, weekly demo, and a
                 30-day fix window after launch.{" "}
-                <Link href="/process/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                <Link href="/process/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                   Read the process
                 </Link>
                 .
@@ -144,13 +144,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <ul className="mt-5 divide-y divide-line border-y border-line">
                   {liveWork.map((p) => (
                     <li key={p.slug} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5">
-                      <span className="font-semibold text-ink">{p.name}</span>
+                      <span className="font-semibold text-cream">{p.name}</span>
                       <span className="font-mono text-sm text-slate">{p.sector}</span>
                       <a
                         href={p.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+                        className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
                       >
                         Visit live site
                       </a>
@@ -171,7 +171,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </div>
                   <p className="mt-3 text-sm text-slate">
                     {story.name} · {story.source}.{" "}
-                    <Link href="/client-stories/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                    <Link href="/client-stories/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                       All client stories
                     </Link>
                   </p>
@@ -181,7 +181,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {caseStudy && caseProject && (
                 <Link
                   href={`/work/${caseStudy.slug}/`}
-                  className="group reveal block border border-line bg-white/60 p-5 hover:border-ink-2"
+                  className="group reveal block border border-line bg-panel/60 p-5 hover:border-primary"
                 >
                   {caseProject.imageFull ? (
                     <Parallax clip={false} distance={12}>
@@ -203,16 +203,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                       />
                     </span>
                   )}
-                  <span className="kicker mt-4 block text-ink-2">
+                  <span className="kicker mt-4 block text-cream">
                     case study — {caseStudy.sector}
                   </span>
-                  <span className="font-display mt-2 block text-xl font-bold leading-snug text-ink">
+                  <span className="font-display mt-2 block text-xl font-bold leading-snug text-cream">
                     {caseStudy.title}
                   </span>
                   <span className="mt-2 block text-[15px] leading-relaxed text-slate">
                     {caseStudy.outcome}
                   </span>
-                  <span className="mt-3 block font-medium text-ink-2">Read the case study</span>
+                  <span className="mt-3 block font-medium text-cream">Read the case study</span>
                 </Link>
               )}
 
@@ -275,10 +275,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 href={`/services/${s.slug}/`}
                 className="service-row group grid items-center gap-2 border-b border-line px-2 py-5 sm:grid-cols-12 sm:gap-6"
               >
-                <span className="font-display text-h3 font-bold text-ink sm:col-span-4">{s.name}</span>
+                <span className="font-display text-h3 font-bold text-cream sm:col-span-4">{s.name}</span>
                 <span className="leading-relaxed text-slate sm:col-span-5">{s.outcome}</span>
                 <span className="font-mono text-sm text-slate sm:col-span-2">{s.stack.join(" · ")}</span>
-                <span className="service-arrow justify-self-end text-2xl text-ink-2 sm:col-span-1" aria-hidden="true">
+                <span className="service-arrow justify-self-end text-2xl text-cream sm:col-span-1" aria-hidden="true">
                   →
                 </span>
               </Link>

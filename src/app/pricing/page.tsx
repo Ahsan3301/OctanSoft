@@ -82,16 +82,16 @@ export default function PricingPage() {
             <ul className="divide-y divide-line border-y border-line">
               {site.guarantees.map((g) => (
                 <li key={g} className="reveal flex items-baseline gap-4 py-4">
-                  <span className="font-mono text-ink-2" aria-hidden="true">—</span>
+                  <span className="font-mono text-cream" aria-hidden="true">—</span>
                   <span className="text-lg font-medium">{g}</span>
                 </li>
               ))}
               <li className="reveal flex items-baseline gap-4 py-4">
-                <span className="font-mono text-ink-2" aria-hidden="true">—</span>
+                <span className="font-mono text-cream" aria-hidden="true">—</span>
                 <span className="text-lg font-medium">Staging URL and weekly demos from the first build week</span>
               </li>
               <li className="reveal flex items-baseline gap-4 py-4">
-                <span className="font-mono text-ink-2" aria-hidden="true">—</span>
+                <span className="font-mono text-cream" aria-hidden="true">—</span>
                 <span className="text-lg font-medium">Code, designs and repository owned by you from the first commit</span>
               </li>
             </ul>
@@ -121,7 +121,7 @@ export default function PricingPage() {
                 {comparison.map((row) => (
                   <tr key={row[0]} className="border-b border-line">
                     <th scope="row" className="py-3.5 pr-4 font-medium">{row[0]}</th>
-                    <td className="py-3.5 pr-4 font-semibold text-ink-2">{row[1]}</td>
+                    <td className="py-3.5 pr-4 font-semibold text-cream">{row[1]}</td>
                     <td className="py-3.5 pr-4 text-slate">{row[2]}</td>
                     <td className="py-3.5 pr-4 text-slate">{row[3]}</td>
                     <td className="py-3.5 text-slate">{row[4]}</td>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ParallaxLayer } from "./motion/primitives";
 import { useState } from "react";
 import { pricing } from "@/content/work";
 
@@ -33,7 +32,7 @@ export function PricingCards() {
             className={`oct-cut-sm px-4 py-2.5 font-condensed text-sm font-bold uppercase tracking-wide transition ${
               active === f.id
                 ? "btn-gold"
-                : "border border-line text-ink hover:bg-paper-2"
+                : "border border-line text-cream hover:bg-panel"
             }`}
           >
             {f.label}
@@ -50,13 +49,10 @@ export function PricingCards() {
               key={plan.name}
               className={`oct-cut relative flex flex-col p-7 transition-all duration-300 sm:p-8 ${
                 ("featured" in plan && plan.featured)
-                  ? "grain aurora-dark text-cream"
-                  : "bg-white text-coal ring-1 ring-lavender-mid"
-              } ${selected ? "ring-2 ring-gold lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
+                  ? "bg-base-2 text-cream ring-1 ring-primary"
+                  : "bg-panel text-coal ring-1 ring-lavender-mid"
+              } ${selected ? "ring-2 ring-cyan lg:-translate-y-2" : ""} ${dimmed ? "opacity-55" : ""}`}
             >
-              {("featured" in plan && plan.featured) ? (
-                <ParallaxLayer className="pointer-events-none absolute inset-0" distance={-10}><span className="contour-field absolute inset-0 opacity-40" /></ParallaxLayer>
-              ) : null}
               <p className="relative">
                 <span className={`index-word oct-cut-sm inline-flex px-3 py-1.5 text-sm ${("featured" in plan && plan.featured) ? "chip-gold" : "chip-ink"}`}>
                   {plan.name}
@@ -82,7 +78,7 @@ export function PricingCards() {
               <Link
                 href="/contact/"
                 className={`oct-cut-sm relative mt-8 block px-5 py-3.5 text-center font-condensed text-base font-bold uppercase tracking-wide transition-transform hover:-translate-y-px ${
-                  ("featured" in plan && plan.featured) ? "btn-gold" : "bg-ink text-cream"
+                  ("featured" in plan && plan.featured) ? "btn-gold" : "bg-base-2 text-cream ring-1 ring-line-2 hover:ring-primary"
                 }`}
               >
                 {plan.cta}

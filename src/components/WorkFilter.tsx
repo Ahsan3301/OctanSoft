@@ -26,7 +26,7 @@ export function WorkFilter() {
             aria-selected={active === s}
             onClick={() => setActive(s)}
             className={`oct-cut-sm px-4 py-2.5 font-condensed text-sm font-bold uppercase tracking-wide transition ${
-              active === s ? "btn-gold" : "border border-line text-ink hover:bg-paper-2"
+              active === s ? "btn-gold" : "border border-line text-ink hover:bg-panel"
             }`}
           >
             {s}

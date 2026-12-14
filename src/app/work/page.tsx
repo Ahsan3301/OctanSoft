@@ -102,14 +102,14 @@ export default function WorkPage() {
                     case study — {c.sector} · {serviceName(c.service)}
                   </Kicker>
                   <h3 className="font-display mt-3 text-h2 font-bold leading-tight">
-                    <Link href={`/work/${c.slug}/`} className="inline-block py-1.5 hover:text-ink">
+                    <Link href={`/work/${c.slug}/`} className="inline-block py-1.5 hover:text-white">
                       {c.title}
                     </Link>
                   </h3>
                   <p className="mt-4 leading-relaxed text-slate">{c.problem}</p>
-                  <p className="mt-3 leading-relaxed text-ink">{c.outcome}</p>
+                  <p className="mt-3 leading-relaxed text-cream">{c.outcome}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <Link href={`/work/${c.slug}/`} className="inline-block py-2 font-semibold text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                    <Link href={`/work/${c.slug}/`} className="inline-block py-2 font-semibold text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                       Read the case study
                     </Link>
                     {project.liveUrl && (
@@ -117,7 +117,7 @@ export default function WorkPage() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block py-2 font-mono text-sm text-slate underline decoration-signal decoration-2 underline-offset-4 hover:text-ink"
+                        className="inline-block py-2 font-mono text-sm text-slate underline decoration-signal decoration-2 underline-offset-4 hover:text-white"
                       >
                         {project.name} — live site
                       </a>

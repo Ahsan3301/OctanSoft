@@ -51,8 +51,8 @@ export default function CareersPage() {
       />
 
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10">
-        <div className="reveal oct-cut-sm border border-line bg-white/60 p-7 sm:p-9">
-          <p className="kicker text-ink-2">open roles</p>
+        <div className="reveal oct-cut-sm border border-line bg-panel/60 p-7 sm:p-9">
+          <p className="kicker text-cream">open roles</p>
           <h2 className="font-display mt-3 text-h2 font-bold">No open roles listed right now.</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate">
             We hire when client work demands it, not to fill a page. Rather
@@ -62,7 +62,7 @@ export default function CareersPage() {
           </p>
           <a
             href={`mailto:${site.email}?subject=${encodeURIComponent("Speculative application — OctanSoft")}`}
-            className="oct-cut-sm mt-6 inline-block bg-ink px-6 py-3.5 font-semibold text-white hover:bg-ink-2"
+            className="oct-cut-sm mt-6 inline-block btn-gold px-6 py-3.5"
           >
             Apply speculatively
           </a>
@@ -101,7 +101,7 @@ export default function CareersPage() {
                 "Client hours across Europe, the Gulf and US mornings",
               ].map((x) => (
                 <li key={x} className="flex gap-2.5 leading-relaxed text-slate">
-                  <span className="text-ink-2" aria-hidden="true">—</span>
+                  <span className="text-cream" aria-hidden="true">—</span>
                   <span>{x}</span>
                 </li>
               ))}

@@ -62,7 +62,7 @@ export default function ProcessPage() {
           {process.map((p, i) => (
             <article key={p.stage} className="reveal grid grid-cols-1 gap-6 border-t-2 border-ink pt-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="font-mono text-sm text-ink-2">
+                <p className="font-mono text-sm text-cream">
                   {String(i + 1).padStart(2, "0")} — {p.when}
                 </p>
                 <h2 className="font-display mt-2 text-h2 font-bold">{p.stage}</h2>
@@ -71,11 +71,11 @@ export default function ProcessPage() {
                 <p className="text-lead leading-relaxed text-slate">{p.detail}</p>
               </div>
               <div className="lg:col-span-3">
-                <p className="kicker text-ink-2">you receive</p>
+                <p className="kicker text-cream">you receive</p>
                 <ul className="mt-3 space-y-2.5">
                   {(deliverables[p.stage] ?? []).map((d) => (
                     <li key={d} className="flex gap-2.5 leading-relaxed text-slate">
-                      <span className="text-ink-2" aria-hidden="true">—</span>
+                      <span className="text-cream" aria-hidden="true">—</span>
                       <span>{d}</span>
                     </li>
                   ))}
@@ -143,7 +143,7 @@ export default function ProcessPage() {
                 "Lahore hours overlap Europe and the Gulf, and mornings with the US east coast",
               ].map((x) => (
                 <li key={x} className="flex gap-2.5 leading-relaxed text-slate">
-                  <span className="text-ink-2" aria-hidden="true">—</span>
+                  <span className="text-cream" aria-hidden="true">—</span>
                   <span>{x}</span>
                 </li>
               ))}
@@ -162,7 +162,7 @@ export default function ProcessPage() {
             </ul>
             <p className="mt-5 leading-relaxed text-slate">
               Hear how that felt from the client side on the{" "}
-              <Link href="/client-stories/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+              <Link href="/client-stories/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                 client stories page
               </Link>
               .

@@ -55,18 +55,18 @@ export default function ContactPage() {
             <ContactForm />
           </div>
           <aside className="lg:col-span-5">
-            <div className="reveal border border-line bg-white/60 p-6 sm:p-7">
+            <div className="reveal border border-line bg-panel/60 p-6 sm:p-7">
               <Kicker>direct lines</Kicker>
               <ul className="mt-4 space-y-4">
                 <li>
                   <p className="font-mono text-xs text-slate">email</p>
-                  <a href={`mailto:${site.email}`} className="inline-block py-2 text-lg font-semibold text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                  <a href={`mailto:${site.email}`} className="inline-block py-2 text-lg font-semibold text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                     {site.email}
                   </a>
                 </li>
                 <li>
                   <p className="font-mono text-xs text-slate">whatsapp</p>
-                  <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2 text-lg font-semibold text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                  <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2 text-lg font-semibold text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                     Chat on WhatsApp
                   </a>
                   <p className="text-sm text-slate">Fastest for a quick question.</p>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                 {site.phones.map((p) => (
                   <li key={p.href}>
                     <p className="font-mono text-xs text-slate">phone</p>
-                    <a href={p.href} className="inline-block py-2 text-lg font-semibold text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                    <a href={p.href} className="inline-block py-2 text-lg font-semibold text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                       {p.label}
                     </a>
                   </li>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                   <p className="font-mono text-xs text-slate">elsewhere</p>
                   <p className="flex flex-wrap gap-x-4 gap-y-1">
                     {site.socials.map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                         <SocialIcon label={s.label} className="h-4 w-4 shrink-0" />
                         {s.label}
                       </a>
@@ -122,11 +122,11 @@ export default function ContactPage() {
               </ol>
               <p className="mt-6 leading-relaxed text-slate">
                 Still deciding? Read the{" "}
-                <Link href="/client-stories/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                <Link href="/client-stories/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                   client stories
                 </Link>{" "}
                 or check{" "}
-                <Link href="/pricing/" className="inline-block py-2 font-medium text-ink-2 underline decoration-signal decoration-2 underline-offset-4 hover:text-ink">
+                <Link href="/pricing/" className="inline-block py-2 font-medium text-cream underline decoration-signal decoration-2 underline-offset-4 hover:text-white">
                   pricing
                 </Link>{" "}
                 first. Both are written to answer the questions people ask on

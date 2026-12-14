@@ -104,7 +104,7 @@ export function ServiceIndex() {
 
 function ServiceCard({ service: s, index }: { service: Service; index: number }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden bg-white p-7 ring-1 ring-lavender-mid transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_60px_-32px_rgba(0,23,77,0.45)] sm:p-8">
+    <article className="group relative flex h-full flex-col overflow-hidden bg-panel p-7 ring-1 ring-lavender-mid transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_60px_-32px_rgba(0,23,77,0.45)] sm:p-8">
       <span className="oct-cut-sm relative block h-[3px] w-full overflow-hidden bg-lavender-pale" aria-hidden="true">
         <span className="block h-full w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-x-100" />
       </span>
@@ -131,7 +131,7 @@ function ServiceCard({ service: s, index }: { service: Service; index: number })
         <Link
           href={`/services/${s.slug}/`}
           aria-label={`Explore ${s.name}`}
-          className="oct-cut-sm flex h-11 w-11 shrink-0 items-center justify-center bg-ink-2 text-cream transition-all duration-300 group-hover:bg-gold group-hover:text-ink"
+          className="oct-cut-sm flex h-11 w-11 shrink-0 items-center justify-center bg-ink-2 text-cream transition-all duration-300 group-hover:bg-gold group-hover:text-white"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
