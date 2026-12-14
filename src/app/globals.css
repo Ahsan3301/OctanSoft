@@ -239,22 +239,6 @@ body {
 .clip-reveal { animation: clip-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* ---- Film cards (client stories) ---- */
-.play-ring::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: 9999px;
-  border: 1px solid rgba(110, 231, 255, 0.6);
-  animation: play-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-@keyframes play-pulse {
-  0% { transform: scale(0.82); opacity: 0.9; }
-  70% { transform: scale(1.25); opacity: 0; }
-  100% { transform: scale(1.25); opacity: 0; }
-}
-.film-card .film-zoom { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-.film-card:hover .film-zoom { transform: scale(1.03); }
-.film-card .film-sheen { display: none; }
 .film-rail { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .film-rail::-webkit-scrollbar { display: none; }
 
@@ -352,10 +336,10 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .line-mask-inner, .clip-reveal, .marquee-track, .ticker-track, .play-ring::before {
+  .rise, .line-mask-inner, .clip-reveal, .marquee-track, .ticker-track {
     animation: none !important;
   }
   .line-mask-inner { transform: none; }
-  .film-card .film-zoom, .work-img { transition: none; }
+  .work-img { transition: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }

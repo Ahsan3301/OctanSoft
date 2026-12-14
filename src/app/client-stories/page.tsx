@@ -97,10 +97,7 @@ export default function ClientStoriesPage() {
             {orderedFilms.map((s) => (
               <div key={s.slug} id={s.slug} className="reveal mx-auto w-full max-w-[340px]">
                 <FilmFacade story={s} />
-                <p className="mt-3 text-sm text-muted">
-                  <span className="font-semibold text-text">{s.name}</span>
-                  {s.company ? `, ${s.company}` : ""}. {serviceName(s.service)}.
-                </p>
+                <p className="mt-1 text-sm text-muted">{serviceName(s.service)}</p>
               </div>
             ))}
           </div>

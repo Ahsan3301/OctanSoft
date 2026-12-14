@@ -63,24 +63,15 @@ export function ScrollingShot({
   return (
     <span
       ref={frameRef}
-      className={`shot-frame oct-cut relative flex ${aspect} w-full max-w-full flex-col overflow-hidden bg-ink-2 ring-1 ring-ink-line transition-shadow duration-300 group-hover:ring-gold/70`}
+      className={`shot-frame relative flex ${aspect} w-full max-w-full flex-col overflow-hidden rounded-[14px] border border-line bg-panel transition-colors duration-200 group-hover:border-primary`}
     >
-      <span className="flex h-9 shrink-0 items-center gap-3 border-b border-ink-line bg-ink px-3.5">
+      <span className="flex h-8 shrink-0 items-center gap-3 border-b border-line bg-base-2 px-3.5">
         <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-cream/25" />
-          <span className="h-2 w-2 rounded-full bg-cream/25" />
-          <span className="h-2 w-2 rounded-full bg-signal" />
+          <span className="h-2 w-2 rounded-full bg-dim/60" />
+          <span className="h-2 w-2 rounded-full bg-dim/60" />
+          <span className="h-2 w-2 rounded-full bg-dim/60" />
         </span>
-        <span className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] tracking-wide text-cream/60">
-          <svg width="9" height="11" viewBox="0 0 9 11" fill="none" aria-hidden="true">
-            <path d="M1.5 4.5V3a3 3 0 0 1 6 0v1.5M1 4.5h7V10H1z" stroke="currentColor" strokeWidth="1.1" />
-          </svg>
-          <span className="truncate">{domain}</span>
-        </span>
-        <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-cream/70">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-          Live
-        </span>
+        <span className="min-w-0 truncate text-[11px] text-muted">{domain}</span>
       </span>
       <span ref={viewRef} className="relative flex min-h-0 flex-1 items-start justify-center overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -93,10 +84,6 @@ export function ScrollingShot({
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           className="shot-img h-auto w-[min(100%,1024px)] shrink-0"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-ink/30 to-transparent"
         />
       </span>
     </span>
