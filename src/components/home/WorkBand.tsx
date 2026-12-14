@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/content/work";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 
 // v4 marquee labels (short sector tags), keyed by project slug.
 const marquee: [string, string][] = [
@@ -53,7 +53,7 @@ export function WorkBand() {
               aria-hidden={copy === 1 ? true : undefined}
               tabIndex={copy === 1 ? -1 : undefined}
             >
-              <Image className="cut" src={`/images/work/${it.slug}.webp`} alt={copy === 0 ? it.name : ""} width={1280} height={1600} sizes="340px" />
+              <SiteFrame slug={it.slug} />
               <span>{it.name}<em>{it.label}</em></span>
             </Link>
           )),
@@ -63,7 +63,7 @@ export function WorkBand() {
         <div className="cases">
           {cases.map((c) => (
             <Link key={c.slug} className="case cut rv" href={`/work/${c.slug}/`}>
-              <div className="im"><Image src={`/images/work/${c.slug}.webp`} alt="" width={1280} height={800} sizes="(max-width: 1024px) 90vw, 400px" /></div>
+              <div className="im"><SiteFrame slug={c.slug} /></div>
               <div className="bd">
                 <span className="sec">{c.sec}</span>
                 <h3>{c.name}</h3>

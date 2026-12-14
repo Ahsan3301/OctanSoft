@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteFrame } from "@/components/v4/SiteFrame";
+import { ScrollVar } from "./ScrollVar";
 
 const chips = [
   { cls: "c1", slug: "gobi-overland", name: "Gobi Overland" },
@@ -41,20 +43,12 @@ export function Hero() {
           </div>
         </div>
         <div className="stage">
+          <ScrollVar selector=".hero .stage" />
           <div className="orbit" />
           {chips.map((c, i) => (
-            <figure key={c.slug} className={`chip ${c.cls} cut`}>
-              <Image
-                className="cut"
-                src={`/images/work/${c.slug}.webp`}
-                alt=""
-                width={1280}
-                height={800}
-                sizes="(max-width: 1024px) 40vw, 240px"
-                priority={i < 2}
-              />
-              <span>{c.name}</span>
-            </figure>
+            <div key={c.slug} className={`chip ${c.cls}`}>
+              <SiteFrame slug={c.slug} priority={i < 2} />
+            </div>
           ))}
           <div className="mark">
             <Image

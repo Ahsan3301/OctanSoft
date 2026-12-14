@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CountUp } from "./CountUp";
 import { clientStories } from "@/content/testimonials";
 import { projects } from "@/content/work";
 
@@ -23,7 +24,7 @@ export function Numbers() {
       <div className="wrap ngrid">
         {stats.map((s) => (
           <div key={s.h} className="n rv">
-            <strong>{s.grad ? <span className="g">{s.v}</span> : s.v}</strong>
+            <strong>{s.grad ? <span className="g"><CountUp value={s.v} /></span> : <CountUp value={s.v} />}</strong>
             <h3>{s.h}</h3>
             <p>{s.p}</p>
             <Link className="tlink" href={s.href}>{s.cta}</Link>

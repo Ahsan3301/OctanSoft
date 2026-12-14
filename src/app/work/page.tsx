@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 import { Reveal } from "@/components/home/Reveal";
 import { V4Cta, V4Head, V4Hero } from "@/components/v4/work-parts";
 import { WorkFilter } from "@/components/WorkFilter";
@@ -66,17 +66,7 @@ export default function WorkPage() {
                   className="group rv cut block bg-pale p-4 transition-transform duration-300 hover:-translate-y-1 sm:p-5"
                   style={{ ["--cut" as string]: "26px" }}
                 >
-                  <div className="cut overflow-hidden" style={{ ["--cut" as string]: "16px" }}>
-                    <Image
-                      src={project.image}
-                      alt={`${project.name} website homepage`}
-                      width={1280}
-                      height={610}
-                      priority={i < 2}
-                      sizes="(max-width: 768px) 100vw, 600px"
-                      className="aspect-[16/10] w-full object-cover object-top"
-                    />
-                  </div>
+                  <SiteFrame slug={project.slug} tone="light" priority={i < 2} />
                   <div className="px-1 pb-2 pt-5">
                     <p className="text-sm font-semibold text-body">
                       {project.name} · {c.sector} · {serviceName(c.service)}

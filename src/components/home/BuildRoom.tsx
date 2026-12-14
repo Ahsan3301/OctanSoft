@@ -1,12 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BuildLog } from "./BuildLog";
 
-const log = [
-  ["Week 1", "Wireframes and content map signed off", "DONE", "done"],
-  ["Week 2", "Homepage and product pages on staging", "DONE", "done"],
-  ["Week 3", "Checkout, shipping rules, analytics", "IN BUILD", "now"],
-  ["Week 4", "Speed pass, SEO, handover call", "NEXT", "next"],
-] as const;
 
 export function BuildRoom() {
   return (
@@ -21,11 +16,7 @@ export function BuildRoom() {
               <span className="live">Staging live</span>
             </div>
             <div className="ui-url"><span>staging.yourbrand.com</span><b>Open ↗</b></div>
-            <div className="log">
-              {log.map(([wk, tx, s, cls]) => (
-                <div key={wk}><span className="wk">{wk}</span><span className="tx">{tx}</span><span className={`s ${cls}`}>{s}</span></div>
-              ))}
-            </div>
+            <BuildLog />
             <div className="ui-foot"><span>Fixed price <b>Agreed</b></span><span>Change requests <b>$0.00</b></span></div>
           </div>
           <div>

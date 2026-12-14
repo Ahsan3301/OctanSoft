@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 import { notFound } from "next/navigation";
 import { IpCta, IpFaq, IpHead, IpHero, V4Page } from "@/components/v4/svc-parts";
 import { JsonLd } from "@/components/JsonLd";
@@ -87,16 +87,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         title={service.name}
         lead={service.outcome}
         aside={
-          <div className="ip-shot cut">
-            <Image
-              className="cut"
-              src={service.image}
-              alt={`${service.name}: example client site`}
-              width={1280}
-              height={610}
-              priority
-              sizes="(max-width: 1024px) 100vw, 560px"
-            />
+          <div className="ip-shot">
+            <SiteFrame slug={service.image.split("/").pop()!.replace(".webp", "")} mode="view" priority />
           </div>
         }
       >
@@ -148,13 +140,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 const body = (
                   <>
                     <div className="im">
-                      <Image
-                        src={p.image}
-                        alt={`${p.name} website homepage`}
-                        width={1280}
-                        height={610}
-                        sizes="(max-width: 768px) 100vw, 400px"
-                      />
+                      <SiteFrame slug={p.slug} tone="light" />
                     </div>
                     <div className="bd">
                       <span className="meta">{p.sector}</span>

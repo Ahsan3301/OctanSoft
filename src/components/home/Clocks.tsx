@@ -9,6 +9,23 @@ const zones = [
   { tz: "Asia/Dubai", city: "Dubai", home: false },
 ];
 
+function offsetHours(tz: string, now: Date) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now);
+  const h = +(parts.find((p) => p.type === "hour")?.value ?? 0);
+  const m = +(parts.find((p) => p.type === "minute")?.value ?? 0);
+  let off = h + m / 60 - (now.getUTCHours() + now.getUTCMinutes() / 60);
+  if (off > 14) off -= 24;
+  if (off < -12) off += 24;
+  return off;
+}
+
+/** Local [start, end) hours mapped onto a 24h UTC strip, split if they wrap. */
+function band(start: number, end: number, off: number): [number, number][] {
+  const a = (((start - off) % 24) + 24) % 24;
+  const len = end - start;
+  return a + len <= 24 ? [[a, a + len]] : [[a, 24], [0, a + len - 24]];
+}
+
 type Reading = { time: string; abbr: string; status: string };
 
 function read(tz: string, home: boolean, now: Date): Reading {
@@ -32,7 +49,12 @@ export function Clocks() {
     return () => clearInterval(id);
   }, []);
 
+  const utcNow = now ? now.getUTCHours() + now.getUTCMinutes() / 60 : 12;
+  const studio = now ? band(10, 23, offsetHours("Asia/Karachi", now)) : [];
+  const pct = (h: number) => `${(h / 24) * 100}%`;
+
   return (
+    <>
     <div className="clocks cut rv" id="clocks">
       {zones.map((z) => {
         const r = now ? read(z.tz, z.home, now) : null;
@@ -46,5 +68,35 @@ export function Clocks() {
         );
       })}
     </div>
+    <div className="daylight rv" aria-label="Working hours across timezones, with the hours the studio overlaps highlighted">
+      <div className="dl-head"><span>Working hours, side by side</span><span className="dl-key"><i className="k-you" />Your work day<i className="k-us" />Studio online<i className="k-both" />Overlap</span></div>
+      {zones.map((z) => {
+        const off = now ? offsetHours(z.tz, now) : 0;
+        const mine = now ? (z.home ? studio : band(9, 18, off)) : [];
+        return (
+          <div key={z.tz} className={`dl-row${z.home ? " is-home" : ""}`}>
+            <span className="dl-city">{z.city}</span>
+            <span className="dl-track">
+              {!z.home &&
+                studio.map(([a, b], i) => <span key={`s${i}`} className="dl-us" style={{ left: pct(a), width: pct(b - a) }} />)}
+              {mine.map(([a, b], i) => (
+                <span key={i} className={z.home ? "dl-us dl-solid" : "dl-you"} style={{ left: pct(a), width: pct(b - a) }} />
+              ))}
+              {!z.home &&
+                mine.flatMap(([a, b], i) =>
+                  studio.map(([c, d], j) => {
+                    const lo = Math.max(a, c), hi = Math.min(b, d);
+                    return hi > lo ? <span key={`o${i}${j}`} className="dl-both" style={{ left: pct(lo), width: pct(hi - lo) }} /> : null;
+                  }),
+                )}
+            </span>
+          </div>
+        );
+      })}
+      <span className="dl-now" style={{ left: `calc(var(--dl-pad) + var(--dl-city) + (100% - var(--dl-city) - 2 * var(--dl-pad)) * ${utcNow / 24})` }} suppressHydrationWarning>
+        <em>Now</em>
+      </span>
+    </div>
+    </>
   );
 }

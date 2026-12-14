@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 import { services } from "@/content/services";
 
 /** Services grid: one cut-corner card per service with image, outcome, price and timeline. */
@@ -9,15 +9,7 @@ export function ServiceIndex() {
       {services.map((s) => (
         <Link key={s.slug} href={`/services/${s.slug}/`} className="ip-card cut rv">
           <div className="im">
-            <Image
-              src={s.image}
-              alt=""
-              width={1280}
-              height={610}
-              loading="lazy"
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
-              aria-hidden="true"
-            />
+            <SiteFrame slug={s.image.split("/").pop()!.replace(".webp", "")} tone="light" />
           </div>
           <div className="bd">
             <h3>{s.name}</h3>

@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { caseStudies, projects } from "@/content/work";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 
 const caseSlugs = new Set(caseStudies.map((c) => c.slug));
 
@@ -43,16 +43,7 @@ export function WorkFilter() {
           const href = hasCase ? `/work/${p.slug}/` : p.liveUrl;
           const body = (
             <>
-              <span className="cut block overflow-hidden" style={{ ["--cut" as string]: "16px" }}>
-                <Image
-                  src={p.image}
-                  alt={`${p.name} website homepage`}
-                  width={1280}
-                  height={610}
-                  sizes="(max-width: 640px) 100vw, 680px"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </span>
+              <SiteFrame slug={p.slug} tone="light" />
               <span className="mt-5 block px-1">
                 <span className="block text-sm font-semibold text-body">{p.sector}</span>
                 <span className="mt-1.5 block text-[26px] font-medium text-graphite">{p.name}</span>

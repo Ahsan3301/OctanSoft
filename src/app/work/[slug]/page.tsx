@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/home/Reveal";
 import { V4Cta, V4Head } from "@/components/v4/work-parts";
@@ -272,16 +273,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             style={{ ["--cut" as string]: "30px" }}
           >
             {nextProject && (
-              <span className="cut block overflow-hidden" style={{ ["--cut" as string]: "18px" }}>
-                <Image
-                  src={nextProject.image}
-                  alt={`${nextProject.name} website homepage`}
-                  width={1280}
-                  height={610}
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </span>
+              <SiteFrame slug={nextProject.slug} tone="light" />
             )}
             <span className="block px-1 pb-2 lg:pr-8">
               <span className="block text-sm font-semibold text-body">{next.sector}</span>

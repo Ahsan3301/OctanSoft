@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { SiteFrame } from "@/components/v4/SiteFrame";
 
 export type TabItem = {
   id: string;
@@ -86,8 +86,8 @@ export function ServiceTabs({ items }: { items: TabItem[] }) {
               </span>
             </div>
           </div>
-          <div className="shot cut">
-            <Image className="cut" src={t.image} alt={t.alt} width={1280} height={880} sizes="(max-width: 1024px) 90vw, 560px" />
+          <div className="shot">
+            <SiteFrame slug={t.image.split("/").pop()!.replace(".webp", "")} mode="view" aspect="16 / 11" />
           </div>
         </div>
       ))}

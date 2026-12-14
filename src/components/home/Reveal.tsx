@@ -23,6 +23,12 @@ export function Reveal() {
     );
     els.forEach((el, i) => {
       if (el.closest(".hero")) el.style.transitionDelay = `${i * 0.08}s`;
+      else {
+        // Stagger siblings in grids and rows so cards arrive one after another.
+        const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains("rv")) : [];
+        const idx = sibs.indexOf(el);
+        if (sibs.length > 1 && idx > 0) el.style.transitionDelay = `${Math.min(idx, 5) * 0.08}s`;
+      }
       io.observe(el);
     });
     // Watch for .rv elements rendered later (filters, client islands).
