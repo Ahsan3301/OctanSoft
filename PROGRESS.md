@@ -8,7 +8,7 @@
 ## Deploying v5 again
 ```
 npm run build
-mkdir -p out/assets-v2 && cp -r out/_next out/assets-v2/
+rm -rf out/assets-v2 && mkdir -p out/assets-v2 && cp -r out/_next out/assets-v2/
 npx wrangler pages deploy out --project-name octansoft-v5 --branch main --commit-dirty=true
 ```
 The copy step is needed because `next.config.ts` sets `assetPrefix: "/assets-v2"`.
