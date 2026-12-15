@@ -2,7 +2,8 @@ import Image from "next/image";
 import { Horizon } from "@/components/v5/Horizon";
 import { Reach } from "@/components/v5/Reach";
 import Link from "next/link";
-import { CtaBand, SectionHead } from "@/components/ui";
+import { SectionHead } from "@/components/ui";
+import { Dawn } from "@/components/v5/Dawn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { industries } from "@/content/work";
@@ -225,7 +226,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <Dawn title="Tell us what you are building." lead="A few lines is enough. We reply within one working day with next steps, or an honest no if we are not the right fit." />
     </>
   );
 }

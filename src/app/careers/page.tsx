@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Horizon } from "@/components/v5/Horizon";
-import { CtaBand, SectionHead } from "@/components/ui";
+import { SectionHead } from "@/components/ui";
+import { Dawn } from "@/components/v5/Dawn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
@@ -152,7 +153,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <CtaBand
+      <Dawn
         title="No listing, still interested?"
         lead="Send live work links and two sentences on your hardest shipped fix. We read every serious application and reply either way."
       />
