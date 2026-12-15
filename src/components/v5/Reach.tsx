@@ -10,12 +10,12 @@ import { useEffect, useRef, useState } from "react";
  * (landmark error about 10px). New York sits behind the horizon, so its pin
  * marks the western limb in the direction of the US.
  */
-const hub = { name: "Lahore", tz: "Asia/Karachi", x: 61.03, y: 71.14 };
+const hub = { name: "Lahore", tz: "Asia/Karachi", x: 61.03, y: 71.14, lat: 31.55, lon: 74.34 };
 const places = [
-  { name: "Gulf", city: "Dubai", tz: "Asia/Dubai", x: 51.24, y: 77.79 },
-  { name: "Europe", city: "Prague", tz: "Europe/Prague", x: 37.25, y: 55.29 },
-  { name: "UK", city: "London", tz: "Europe/London", x: 34.27, y: 53.83, flip: true },
-  { name: "US", city: "New York", tz: "America/New_York", x: 26, y: 62, edge: true, flip: true },
+  { name: "Gulf", city: "Dubai", tz: "Asia/Dubai", lat: 25.2, lon: 55.27, x: 51.24, y: 77.79 },
+  { name: "Europe", city: "Prague", tz: "Europe/Prague", lat: 50.08, lon: 14.44, x: 37.25, y: 55.29 },
+  { name: "UK", city: "London", tz: "Europe/London", lat: 51.5, lon: -0.13, x: 34.27, y: 53.83, flip: true },
+  { name: "US", city: "New York", tz: "America/New_York", lat: 40.7, lon: -74.0, x: 26, y: 62, edge: true, flip: true },
 ];
 
 const facts = [
@@ -32,6 +32,55 @@ export function Reach() {
   const ref = useRef<HTMLElement>(null);
   const [now, setNow] = useState<Date | null>(null);
   const [on, setOn] = useState(false);
+  const [is3d, setIs3d] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelRefs = useRef(new Map<string, HTMLElement>());
+
+  // Real 3D globe (three.js), loaded only when the section is near, on capable
+  // desktop browsers with motion allowed. The image version stays as fallback.
+  useEffect(() => {
+    const host = hostRef.current, canvas = canvasRef.current, section = ref.current;
+    if (!host || !canvas || !section) return;
+    const ok =
+      window.matchMedia("(min-width: 900px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !!document.createElement("canvas").getContext("webgl2");
+    if (!ok) return;
+    let handle: { setScroll: (p: number) => void; dispose: () => void } | null = null;
+    let dead = false;
+    const onScroll = () => {
+      const r = section.getBoundingClientRect();
+      handle?.setScroll((window.innerHeight - r.top) / (window.innerHeight + r.height) - 0.5);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || handle) return;
+        io.disconnect();
+        import("./globe-scene").then(({ createGlobe }) => {
+          if (dead) return;
+          handle = createGlobe({
+            canvas,
+            host,
+            texture: "/images/v5/earth-night.webp",
+            labels: labelRefs.current,
+            cities: [{ key: "hub", lat: hub.lat, lon: hub.lon, hub: true }, ...places.map((p) => ({ key: p.name, lat: p.lat, lon: p.lon }))],
+            onReady: () => !dead && setIs3d(true),
+          });
+          onScroll();
+        });
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(section);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      dead = true;
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      handle?.dispose();
+    };
+  }, []);
 
   useEffect(() => {
     setNow(new Date());
@@ -47,7 +96,18 @@ export function Reach() {
 
   return (
     <section ref={ref} className={`reach dark${on ? " is-on" : ""}`} id="reach">
-      <div className="reach-globe" data-speed="0.12">
+      <div className={`reach-globe${is3d ? " is-3d" : ""}`} data-speed="0.12" ref={hostRef}>
+        <canvas ref={canvasRef} className="reach-canvas" aria-hidden="true" />
+        <ul className="reach-labels" aria-hidden="true">
+          {[{ key: "hub", city: "Lahore studio", tz: hub.tz }, ...places.map((p) => ({ key: p.name, city: p.city, tz: p.tz }))].map((l) => (
+            <li key={l.key} ref={(el) => { if (el) labelRefs.current.set(l.key, el); }} className={l.key === "hub" ? "hub" : ""} data-k={l.key}>
+              <span>
+                <b>{l.city}</b>
+                <em suppressHydrationWarning>{now ? time(l.tz, now) : "--:--"}</em>
+              </span>
+            </li>
+          ))}
+        </ul>
         <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
           {places.map((p, i) => {
             const mx = (hub.x + p.x) / 2;

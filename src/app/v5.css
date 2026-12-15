@@ -382,3 +382,25 @@
 .v5 .proc-stages > li.is-on .proc-n { background: var(--signal); color: #fff; border-color: var(--signal); box-shadow: 0 0 0 8px rgba(47, 123, 255, 0.12); }
 .v5 .proc-stages > li.proc-more { padding-left: 84px; }
 @media (max-width: 1023px) { .v5 .proc-stages::before { display: none; } .v5 .proc-stages > li.proc-more { padding-left: 0; } }
+
+/* ---------- Reach: three.js globe ---------- */
+.v5 .reach-canvas { position: absolute; inset: -8% -4%; width: 108%; height: 116%; opacity: 0; transition: opacity 1.2s var(--out); cursor: grab; touch-action: pan-y; }
+.v5 .reach-globe.is-drag .reach-canvas { cursor: grabbing; }
+.v5 .reach-globe.is-3d { background-image: none !important; }
+.v5 .reach-globe.is-3d .reach-canvas { opacity: 1; }
+.v5 .reach-globe.is-3d > svg, .v5 .reach-globe.is-3d .reach-pins { display: none; }
+.v5 .reach-labels { position: absolute; inset: -8% -4%; list-style: none; margin: 0; padding: 0; pointer-events: none; display: none; }
+.v5 .reach-globe.is-3d .reach-labels { display: block; }
+.v5 .reach-labels li { position: absolute; left: 0; top: 0; will-change: transform, opacity; opacity: 0; }
+.v5 .reach-labels span { position: absolute; left: 12px; top: -18px; display: grid; padding: 6px 10px; border-radius: 10px; white-space: nowrap; background: rgba(0, 9, 31, 0.72); border: 1px solid rgba(207, 227, 255, 0.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.v5 .reach-labels b { font-size: 13px; color: #fff; font-weight: 600; }
+.v5 .reach-labels em { font-style: normal; font-size: 12px; color: #9fb3d4; font-variant-numeric: tabular-nums; }
+.v5 .reach-labels li.hub span { border-color: rgba(110, 231, 255, 0.5); box-shadow: 0 0 24px rgba(110, 231, 255, 0.25); }
+.v5 .reach-labels li[data-k="Europe"] span { top: 8px; }
+.v5 .reach-labels li[data-k="UK"] span { left: auto; right: 12px; }
+
+/* ---------- Hero: three.js planet ---------- */
+.v5 .h5-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; opacity: 0; transition: opacity 1.6s var(--out); }
+.v5 .h5.has-3d .h5-gl { opacity: 1; }
+.v5 .h5.has-3d .h5-planet { opacity: 0; transition: opacity 1.6s var(--out); }
+.v5 .h5.has-3d .h5-sky { -webkit-mask: linear-gradient(to bottom, #000 55%, transparent 80%); mask: linear-gradient(to bottom, #000 55%, transparent 80%); }

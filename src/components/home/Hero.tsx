@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroPlanet } from "@/components/v5/HeroPlanet";
 import { SiteFrame } from "@/components/v4/SiteFrame";
 import { ScrollVar } from "./ScrollVar";
 
@@ -19,6 +20,7 @@ export function Hero() {
       <ScrollVar selector=".h5" />
       <div className="h5-sky" aria-hidden="true" />
       <div className="h5-planet" aria-hidden="true" />
+      <HeroPlanet />
       <div className="h5-rim" aria-hidden="true" />
       <div className="h5-stars-a" aria-hidden="true" />
       <div className="h5-stars-b" aria-hidden="true" />
