@@ -15,7 +15,7 @@ const places = [
   { name: "Gulf", city: "Dubai", tz: "Asia/Dubai", x: 51.24, y: 77.79 },
   { name: "Europe", city: "Prague", tz: "Europe/Prague", x: 37.25, y: 55.29 },
   { name: "UK", city: "London", tz: "Europe/London", x: 34.27, y: 53.83, flip: true },
-  { name: "US", city: "New York", tz: "America/New_York", x: 19.5, y: 66, edge: true, flip: true },
+  { name: "US", city: "New York", tz: "America/New_York", x: 26, y: 62, edge: true, flip: true },
 ];
 
 const facts = [

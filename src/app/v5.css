@@ -370,3 +370,15 @@
 .v5 .hm-faq { padding-bottom: clamp(64px, 7vw, 92px) !important; }
 .v5 .ins { padding-top: clamp(64px, 7vw, 92px) !important; }
 .v5 .services + .process, .v5 .sstack { padding-bottom: clamp(56px, 6vw, 80px); }
+
+/* ---------- Fixes: dark tick lists, process rhythm ---------- */
+.v4 .dark .ip-tick li, .v4 .ip-tick.ip-dark li { color: #e6eefc; }
+
+/* Process: stages joined by a track, tighter spacing, numbers in rings */
+.v5 .proc-stages { position: relative; padding-top: 4vh; }
+.v5 .proc-stages::before { content: ""; position: absolute; left: 27px; top: calc(4vh + 56px); bottom: 90px; width: 1px; background: linear-gradient(to bottom, rgba(47, 123, 255, 0.5), rgba(47, 123, 255, 0.12)); }
+.v5 .proc-stages > li { min-height: 30vh; opacity: 0.45; gap: 28px; }
+.v5 .proc-n { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 24px; background: var(--paper); border: 1px solid rgba(47, 123, 255, 0.35); transition: background-color 0.4s, color 0.4s, box-shadow 0.4s; }
+.v5 .proc-stages > li.is-on .proc-n { background: var(--signal); color: #fff; border-color: var(--signal); box-shadow: 0 0 0 8px rgba(47, 123, 255, 0.12); }
+.v5 .proc-stages > li.proc-more { padding-left: 84px; }
+@media (max-width: 1023px) { .v5 .proc-stages::before { display: none; } .v5 .proc-stages > li.proc-more { padding-left: 0; } }
