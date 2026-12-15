@@ -27,3 +27,10 @@ frontend-design (Anthropic), emil-* animation skills (Emil Kowalski), impeccable
 - Client feedback on v5.
 - Inner pages still use the v4 look; only the homepage and the dock are v5.
 - Pending from client: founder quote/photo, banner line, prices, "12 products"/"4 markets" figures.
+
+## v5.2 (2026-12-15)
+- three.js: `src/components/v5/globe-scene.ts` (Reach globe) and `hero-planet.ts` (hero), both lazy-loaded, desktop + WebGL2 only; image fallback otherwise. Texture: `public/images/v5/earth-night.webp` (NASA night Earth).
+- Device mockups: `src/components/v5/Devices.tsx`; `SiteFrame` renders it for any project with `shots`.
+- Captures: raw in `public/images/v5/shots/`, optimised by `node scripts/optimize-shots.mjs` into `public/images/v5/dev/`. Showcase order and captured list in `src/content/work.ts`.
+- Blocked by bot checks (not bypassed): Ironclad desktop, PVS mobile. Callvix capture has a promo popup, so it is not used.
+- New projects: DJ Hub Network, Plethora Farms, PVS Consult, Casameza (case-study copy written from their live sites; client should confirm).
