@@ -10,10 +10,10 @@ import { industries } from "@/content/work";
  */
 const proof: Record<string, string> = {
   Automotive: "arlington-auto-care",
-  "Healthcare & care": "camille-cares",
+  "Healthcare & care": "allexir-365-health",
   "E-commerce & industrial": "ironclad-cases",
-  "Platforms & SaaS": "gobi-overland",
-  "Home services": "summerland-pools",
+  "Platforms & SaaS": "djhub-network",
+  "Home services": "eaglesight-foundations",
 };
 
 export function Industries() {

@@ -9,9 +9,9 @@ import { ScrollVar } from "./ScrollVar";
  * own depths. The same curve returns later as the globe in the Reach section.
  */
 const sites = [
-  { slug: "gobi-overland", cls: "d1" },
-  { slug: "arlington-auto-care", cls: "d2" },
-  { slug: "summerland-pools", cls: "d3" },
+  { slug: "djhub-network", cls: "d1" },
+  { slug: "casameza", cls: "d2" },
+  { slug: "plethora-farms", cls: "d3" },
 ];
 
 export function Hero() {

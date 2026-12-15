@@ -16,7 +16,7 @@ const cards = [
     points: ["Live in 3 to 5 weeks", "Designed for your brand, no themes", "Local SEO and Core Web Vitals included"],
     href: "/services/website-development/",
     price: price("website-development"),
-    site: "summerland-pools",
+    site: "plethora-farms",
     tone: "s1",
   },
   {
@@ -25,7 +25,7 @@ const cards = [
     points: ["6 to 12 weeks, shipped in weekly slices", "Auth, billing and admin done properly", "Code and infrastructure in your name"],
     href: "/services/custom-web-apps/",
     price: price("custom-web-apps"),
-    site: "gobi-overland",
+    site: "djhub-network",
     tone: "s2",
   },
   {

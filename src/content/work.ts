@@ -444,7 +444,7 @@ export const industries = [
   {
     name: "Platforms & SaaS",
     detail:
-      "Network and product sites with onboarding, auth and app access. Gobi Overland runs its operator network through the site we built.",
+      "Platforms with profiles, onboarding, bookings and app access. DJ Hub Network and Gobi Overland run on what we built.",
   },
   {
     name: "Home services",

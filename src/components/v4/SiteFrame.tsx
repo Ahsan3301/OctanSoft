@@ -26,7 +26,7 @@ function SiteFrameInner({
   className?: string;
 }) {
   const p = projects.find((x) => x.slug === slug);
-  const src = p?.imageFull ?? p?.image ?? `/images/work/${slug}.webp`;
+  const src = p?.shots?.d ?? p?.imageFull ?? p?.image ?? `/images/work/${slug}.webp`;
   const domain = p?.liveUrl ? p.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${slug}.com`;
 
   const frameRef = useRef<HTMLDivElement>(null);
