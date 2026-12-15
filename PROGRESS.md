@@ -2,7 +2,7 @@
 
 ## Versions
 - **v4 (live site)**: branch `main`, pushed to GitHub. Deployed from `main` by the existing setup.
-- **v5 (client preview)**: branch `redesign/v5` (local, not pushed). Deployed by hand to Cloudflare Pages project
+- **v5 (client preview)**: branch `redesign/v5` on GitHub. Deployed by hand to Cloudflare Pages project
   `octansoft-v5` → https://octansoft-v5.pages.dev . Design plan in `DESIGN-v5.md`.
 
 ## Deploying v5 again
@@ -31,6 +31,6 @@ frontend-design (Anthropic), emil-* animation skills (Emil Kowalski), impeccable
 ## v5.2 (2026-12-15)
 - three.js: `src/components/v5/globe-scene.ts` (Reach globe) and `hero-planet.ts` (hero), both lazy-loaded, desktop + WebGL2 only; image fallback otherwise. Texture: `public/images/v5/earth-night.webp` (NASA night Earth).
 - Device mockups: `src/components/v5/Devices.tsx`; `SiteFrame` renders it for any project with `shots`.
-- Captures: raw in `public/images/v5/shots/`, optimised by `node scripts/optimize-shots.mjs` into `public/images/v5/dev/`. Showcase order and captured list in `src/content/work.ts`.
+- Captures: raw in `captures/` (gitignored, not published), optimised by `node scripts/optimize-shots.mjs` into `public/images/v5/dev/`. Showcase order and captured list in `src/content/work.ts`.
 - Blocked by bot checks (not bypassed): Ironclad desktop, PVS mobile. Callvix capture has a promo popup, so it is not used.
 - New projects: DJ Hub Network, Plethora Farms, PVS Consult, Casameza (case-study copy written from their live sites; client should confirm).

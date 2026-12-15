@@ -1,4 +1,4 @@
-// Turns raw full-page captures (public/images/v5/shots/<site>-desktop|mobile.jpg)
+// Turns raw full-page captures (captures/<site>-desktop|mobile.jpg)
 // into web-sized webp files for the device mockups: public/images/v5/dev/<slug>-d.webp / -m.webp.
 // Usage: node scripts/optimize-shots.mjs
 import sharp from "sharp";
@@ -21,7 +21,7 @@ const map = {
   "pvs-consult": "pvsconsult",
   casameza: "casamezamtl",
 };
-const src = "public/images/v5/shots/";
+const src = "captures/";
 const out = "public/images/v5/dev/";
 fs.mkdirSync(out, { recursive: true });
 
