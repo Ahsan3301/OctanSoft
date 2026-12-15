@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { SiteFrame } from "@/components/v4/SiteFrame";
-import { projects } from "@/content/work";
+import { Devices } from "@/components/v5/Devices";
+import { projects, showcase } from "@/content/work";
 
 /**
  * Selected work as a rail: the section pins while vertical scroll moves the
- * row of full, uncropped client sites sideways. On touch screens and under
+ * row of client sites (desktop + phone mockups) sideways. On touch screens and under
  * reduced motion it is a plain swipeable row.
  */
-const picks = ["arlington-auto-care", "ironclad-cases", "gobi-overland", "summerland-pools", "odeeo", "callvix", "camille-cares", "osobniasistent"];
+const picks = showcase.slice(0, 8);
 
 export function WorkRail() {
   const outer = useRef<HTMLElement>(null);
@@ -53,13 +53,13 @@ export function WorkRail() {
     <section ref={outer} className="rail" id="work">
       <div className="rail-pin">
         <div className="wrap rail-head">
-          <h2>Twelve products, all still live.</h2>
+          <h2>Built by us. Live right now.</h2>
           <Link className="tlink" href="/work/">All projects</Link>
         </div>
         <div ref={track} className="rail-track">
-          {items.map((p) => (
+          {items.map((p, i) => (
             <Link key={p.slug} href={`/work/${p.slug}/`} className="rail-item">
-              <SiteFrame slug={p.slug} />
+              <Devices slug={p.slug} priority={i === 0} />
               <span className="rail-cap">
                 <b>{p.name}</b>
                 <span>{p.sector}</span>

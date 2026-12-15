@@ -404,3 +404,29 @@
 .v5 .h5.has-3d .h5-gl { opacity: 1; }
 .v5 .h5.has-3d .h5-planet { opacity: 0; transition: opacity 1.6s var(--out); }
 .v5 .h5.has-3d .h5-sky { -webkit-mask: linear-gradient(to bottom, #000 55%, transparent 80%); mask: linear-gradient(to bottom, #000 55%, transparent 80%); }
+
+/* ---------- Device mockups: desktop browser + phone ---------- */
+.dv { position: relative; padding: 0 8% 7% 0; container-type: inline-size; }
+.dv-desk { position: relative; border-radius: 14px; overflow: hidden; background: #0b1530; box-shadow: 0 50px 90px -40px rgba(0, 9, 31, 0.85), 0 0 0 1px rgba(207, 227, 255, 0.12); }
+.dv-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: linear-gradient(#17233f, #111b34); border-bottom: 1px solid rgba(207, 227, 255, 0.08); }
+.dv-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2a3a5e; }
+.dv-bar i:first-child { background: #ff6b6b; } .dv-bar i:nth-child(2) { background: #ffc857; } .dv-bar i:nth-child(3) { background: #5be3a1; }
+.dv-bar span { flex: 1; margin: 0 40px 0 14px; height: 18px; border-radius: 6px; background: rgba(207, 227, 255, 0.07); color: #9fb3d4; font-size: 11px; line-height: 18px; text-align: center; overflow: hidden; white-space: nowrap; }
+.dv-desk .dv-view { aspect-ratio: 16 / 10; }
+.dv-view { position: relative; overflow: hidden; background: #fff; }
+.dv-view img { display: block; width: 100%; height: auto; transform: translate3d(0, 0, 0); transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1); will-change: transform; }
+.dv-phone { position: absolute; right: 0; bottom: 0; width: 23%; padding: 2.2%; border-radius: 13cqi / 13cqi; border-radius: 22px; background: linear-gradient(145deg, #2b3550, #0c1224); box-shadow: 0 40px 70px -24px rgba(0, 9, 31, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.dv-phone .dv-view { aspect-ratio: 9 / 19.5; border-radius: 16px; }
+.dv-phone::before { content: ""; position: absolute; z-index: 2; top: 3.6%; left: 50%; width: 30%; height: 2.4%; translate: -50% 0; border-radius: 99px; background: #05070f; }
+.dv-lg .dv-bar { height: 38px; } .dv-lg .dv-bar span { font-size: 13px; height: 22px; line-height: 22px; }
+.dv-lg .dv-phone { border-radius: 34px; } .dv-lg .dv-phone .dv-view { border-radius: 26px; }
+
+/* Scroll both screens on hover of the card (or in view on touch) */
+a:hover .dv .dv-view img, .dv:hover .dv-view img, .dv.dv-auto .dv-view img { transform: translate3d(0, var(--dist, 0), 0); transition-duration: var(--dur, 8s); transition-timing-function: linear; }
+.dv.dv-auto .dv-view img { transition-delay: 0.6s; }
+@media (prefers-reduced-motion: reduce) { .dv-view img { transition: none !important; transform: none !important; } }
+.v5 .rail-item { width: clamp(320px, 40vw, 640px); }
+.v5 .rail-item .dv { margin-bottom: 4px; }
+.case-stage { padding: clamp(64px, 8vw, 110px) 0; background: radial-gradient(70% 60% at 50% 20%, rgba(47, 123, 255, 0.22), transparent 70%), var(--ink); }
+.case-stage figcaption { color: #9fb3d4 !important; }
+.dv.dv-solo { padding: 0 0 2% 0; }

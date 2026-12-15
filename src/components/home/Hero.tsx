@@ -54,7 +54,7 @@ export function Hero() {
         <div className="h5-stage" aria-label="Client sites we built">
           {sites.map((s, i) => (
             <div key={s.slug} className={`h5-site ${s.cls}`}>
-              <SiteFrame slug={s.slug} priority={i === 0} />
+              <SiteFrame slug={s.slug} priority={i === 0} devices={false} />
             </div>
           ))}
         </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { projects } from "@/content/work";
+import { Devices } from "@/components/v5/Devices";
 
 /**
  * A client site shown as a live browser window: full width, never cropped
@@ -9,7 +10,7 @@ import { projects } from "@/content/work";
  * (mode "hover") or continuously while in view (mode "view"). On touch
  * screens hover mode falls back to in-view scrolling.
  */
-export function SiteFrame({
+function SiteFrameInner({
   slug,
   mode = "hover",
   aspect = "16 / 10",
@@ -81,4 +82,13 @@ export function SiteFrame({
       </div>
     </div>
   );
+}
+
+type Props = Parameters<typeof SiteFrameInner>[0] & { devices?: boolean };
+
+/** Projects with desktop + mobile captures render as device mockups unless `devices={false}`. */
+export function SiteFrame({ devices = true, ...props }: Props) {
+  const p = projects.find((x) => x.slug === props.slug);
+  if (devices && p?.shots) return <Devices slug={props.slug} priority={props.priority} />;
+  return <SiteFrameInner {...props} />;
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Devices } from "@/components/v5/Devices";
 import { Horizon } from "@/components/v5/Horizon";
 import Link from "next/link";
 import { SiteFrame } from "@/components/v4/SiteFrame";
@@ -99,10 +100,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
 
       {/* FULL-PAGE SCREENSHOT */}
-      <section style={{ background: "var(--pale)", padding: "96px 0" }}>
+      <section className={project.shots ? "case-stage" : undefined} style={project.shots ? undefined : { background: "var(--pale)", padding: "96px 0" }}>
         <div className="wrap">
           <figure className="m-0">
-            {project.imageFull ? (
+            {project.shots ? (
+              <div className="v5 mx-auto max-w-[1100px]">
+                <Devices slug={project.slug} size="lg" priority />
+              </div>
+            ) : project.imageFull ? (
               <div
                 tabIndex={0}
                 role="region"
@@ -134,7 +139,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             )}
             <figcaption className="mx-auto mt-5 max-w-[1100px] text-sm text-body">
-              {project.name}: {project.imageFull ? "the full page, scroll inside the frame." : project.liveUrl ? "live homepage." : "archived homepage, as delivered."}{" "}
+              {project.name}: {project.shots ? "desktop and phone, hover to scroll both." : project.imageFull ? "the full page, scroll inside the frame." : project.liveUrl ? "live homepage." : "archived homepage, as delivered."}{" "}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}

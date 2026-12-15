@@ -22,6 +22,8 @@ export type Project = {
   imageFull?: string;
   summary: string;
   featured?: boolean;
+  /** Full-length desktop and mobile captures for the device mockups. */
+  shots?: { d: string; m?: string };
 };
 
 export const projects: Project[] = [
@@ -170,7 +172,79 @@ export const projects: Project[] = [
     imageFull: "/images/work-full/allexir-365-health.webp",
     summary: "Advanced beauty science brand site for a health and biotech product line.",
   },
+  {
+    slug: "djhub-network",
+    name: "DJ Hub Network",
+    sector: "Music talent platform, UK",
+    category: "Platform + profiles",
+    service: "saas-mvp-development",
+    liveUrl: "https://djhubnetwork.co.uk/",
+    image: "/images/work/djhub-network.webp",
+    summary:
+      "A UK platform where professional DJs showcase their sound, take direct booking enquiries and manage their career, with no commission on bookings.",
+    featured: true,
+  },
+  {
+    slug: "plethora-farms",
+    name: "Plethora Farms",
+    sector: "Food infrastructure, Canada",
+    category: "Brand website",
+    service: "website-development",
+    liveUrl: "https://plethorafarms.com/",
+    image: "/images/work/plethora-farms.webp",
+    summary:
+      "Site for Canada's first hub-and-spoke food infrastructure: a central vertical farm in Calgary feeding growing units inside the kitchens that serve the food.",
+    featured: true,
+  },
+  {
+    slug: "pvs-consult",
+    name: "Precision Vector Solutions",
+    sector: "Food-safety assurance, GCC",
+    category: "Consultancy website",
+    service: "website-development",
+    liveUrl: "https://pvsconsult.com/",
+    image: "/images/work/pvs-consult.webp",
+    summary:
+      "Independent pest-management assurance for GCC food, flour and protein operations, with a maturity-model dashboard that explains the audit before the first call.",
+    featured: true,
+  },
+  {
+    slug: "casameza",
+    name: "Casameza",
+    sector: "Production sets, Montreal",
+    category: "Booking + collections",
+    service: "website-development",
+    liveUrl: "https://casamezamtl.com/",
+    image: "/images/work/casameza.webp",
+    summary:
+      "\"The museum of possibilities\": ready-made film and photo sets with character, bookable by creators, plus production design and memberships.",
+    featured: true,
+  },
 ];
+
+/** Phone capture blocked by a bot check on the client site. */
+const desktopOnly = ["pvs-consult"];
+
+/** Projects with full desktop + mobile captures (scripts/optimize-shots.mjs). */
+const captured = [
+  "djhub-network", "plethora-farms", "casameza", "pvs-consult", "gobi-overland", "odeeo", "osobniasistent",
+  "one-click-bookkeeping", "arlington-auto-care", "eaglesight-foundations", "allexir-365-health",
+  "summerland-pools", "camille-cares",
+];
+for (const p of projects) {
+  if (captured.includes(p.slug))
+    p.shots = { d: `/images/v5/dev/${p.slug}-d.webp`, m: desktopOnly.includes(p.slug) ? undefined : `/images/v5/dev/${p.slug}-m.webp` };
+}
+
+/** The showcase: the most distinctive builds, in display order. */
+export const showcase = [
+  "djhub-network", "plethora-farms", "casameza", "pvs-consult", "gobi-overland", "odeeo",
+  "osobniasistent", "one-click-bookkeeping", "arlington-auto-care", "eaglesight-foundations", "allexir-365-health",
+];
+
+// Lists across the site lead with the showcase order.
+const rank = (slug: string) => { const i = showcase.indexOf(slug); return i < 0 ? 99 : i; };
+projects.sort((a, b) => rank(a.slug) - rank(b.slug));
 
 export type CaseStudy = {
   slug: string;
@@ -269,6 +343,70 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       "A focused intake site for both sides of the staffing market. The engagement has since ended and the domain has lapsed, so this project is archived here as delivered work rather than a live site.",
     stack: ["Business website", "Candidate intake", "Client enquiry funnel"],
+    service: "website-development",
+  },
+  {
+    slug: "djhub-network",
+    project: "djhub-network",
+    sector: "Platforms",
+    title: "A home base for the UK's working DJs",
+    problem:
+      "Professional DJs get booked through scattered DMs, agency cuts and link-in-bio pages. Venues and promoters have no single place to compare sound, availability and reputation.",
+    approach: [
+      "DJ profiles built around the mix player, genres and verified reviews, so a promoter hears the set before reading the bio.",
+      "Direct booking enquiries with no commission, the platform's main promise, repeated at every decision point.",
+      "A dark, club-lit interface with violet accents that feels like the scene it serves.",
+    ],
+    outcome: "A live platform where DJs create profiles, showcase mixes and take bookings directly from venues and promoters across the UK.",
+    stack: ["Web platform", "User profiles", "Booking enquiries", "Media player"],
+    service: "saas-mvp-development",
+  },
+  {
+    slug: "plethora-farms",
+    project: "plethora-farms",
+    sector: "Food & agriculture",
+    title: "Explaining a new kind of food supply chain in one scroll",
+    problem:
+      "Plethora Farms is building something without a ready-made category: a central vertical farm plus growing units placed inside commercial kitchens. Partners need to understand the model before they will take a call.",
+    approach: [
+      "The hub-and-spoke model is shown, not described: the farm, the kitchen unit and the link between them in the first screen.",
+      "Separate paths for who it serves, food security and the technology, so investors, chefs and city partners each find their angle.",
+      "Deep green palette and real farm photography instead of stock produce shots.",
+    ],
+    outcome: "A live site that walks partners from the idea to a booked call, with the model clear in the first screen.",
+    stack: ["Brand website", "Partner enquiries", "Content structure"],
+    service: "website-development",
+  },
+  {
+    slug: "pvs-consult",
+    project: "pvs-consult",
+    sector: "Professional services",
+    title: "Making a technical audit feel concrete before the first call",
+    problem:
+      "Precision Vector Solutions sells independent pest-management assurance to GCC food manufacturers. Buyers are quality and compliance leads who distrust vague consultancy pages.",
+    approach: [
+      "A management-summary panel in the hero shows the scoring model the audit produces, so the deliverable is visible up front.",
+      "Copy written for compliance teams: contractor verification, audit readiness and BCE-led assessments.",
+      "Editorial serif headings on deep navy with an amber action colour, calm and credible rather than salesy.",
+    ],
+    outcome: "A live site that presents the IPM maturity model and turns visits into assessment requests.",
+    stack: ["Consultancy website", "Lead capture", "WhatsApp contact"],
+    service: "website-development",
+  },
+  {
+    slug: "casameza",
+    project: "casameza",
+    sector: "Creative studios",
+    title: "Selling film sets as worlds, not square metres",
+    problem:
+      "Casameza rents ready-made sets in Montreal to content creators and productions. Competing studios list floor space; Casameza needed to sell atmosphere.",
+    approach: [
+      "Cinematic full-bleed hero and a collections grid where every set reads like a room you could walk into.",
+      "Booking, collections, production design and memberships each get a clear path from the first screen.",
+      "Bilingual English and French, with a burgundy and gold palette taken from the sets themselves.",
+    ],
+    outcome: "A live site where creators browse set collections and book their world online.",
+    stack: ["Business website", "Online booking", "Bilingual EN/FR"],
     service: "website-development",
   },
 ];

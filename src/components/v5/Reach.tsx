@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { projects } from "@/content/work";
 
 /**
  * The globe returns: Lahore and the markets we ship to, with arcs drawn out
@@ -19,7 +20,7 @@ const places = [
 ];
 
 const facts = [
-  { v: "12", l: "Products shipped and live" },
+  { v: String(projects.filter((p) => p.liveUrl).length), l: "Products shipped and live" },
   { v: "4", l: "Markets, from Texas to Dubai" },
   { v: "5.0", l: "Google rating, every review public" },
 ];
