@@ -34,3 +34,7 @@ frontend-design (Anthropic), emil-* animation skills (Emil Kowalski), impeccable
 - Captures: raw in `captures/` (gitignored, not published), optimised by `node scripts/optimize-shots.mjs` into `public/images/v5/dev/`. Showcase order and captured list in `src/content/work.ts`.
 - Blocked by bot checks (not bypassed): Ironclad desktop, PVS mobile. Callvix capture has a promo popup, so it is not used.
 - New projects: DJ Hub Network, Plethora Farms, PVS Consult, Casameza (case-study copy written from their live sites; client should confirm).
+
+## v5 auto-deploy
+`.github/workflows/deploy-v5.yml`: every push to `redesign/v5` builds and deploys to `octansoft-v5` (same URL).
+Needs the repo secret `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit). Until it is set the workflow skips, and manual deploys (above) still work.
