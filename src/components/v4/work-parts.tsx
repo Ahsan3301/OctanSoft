@@ -1,7 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Dawn } from "@/components/v5/Dawn";
+import { Horizon } from "@/components/v5/Horizon";
 import type { ReactNode } from "react";
-import { site } from "@/content/site";
 
 /** v4 navy hero band for the work / stories / insights routes. Render inside `.v4`. */
 export function V4Hero({
@@ -16,7 +15,8 @@ export function V4Hero({
   children?: ReactNode;
 }) {
   return (
-    <section className="hero dark">
+    <section className="hero dark hz-host" data-hz="v4">
+      <Horizon id="v4" />
       <div className="wrap" style={{ maxWidth: 980 }}>
         {kicker && (
           <p className="kicker rv" style={{ color: "var(--cyan)" }}>
@@ -60,22 +60,5 @@ export function V4Head({
 
 /** Gradient CTA card, same as the homepage close. */
 export function V4Cta({ title, lead }: { title: ReactNode; lead: string }) {
-  return (
-    <section className="cta-wrap">
-      <div className="wrap">
-        <div className="cta cut rv">
-          <div>
-            <span className="badge"><span className="gl">G</span><span className="stars">★★★★★</span> 5.0 rating</span>
-            <h2>{title}</h2>
-            <p>{lead}</p>
-            <div className="row">
-              <Link className="btn btn-navy cut" href="/contact/">Book a call <span className="arr">→</span></Link>
-              <a className="btn btn-white cut" href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp us</a>
-            </div>
-          </div>
-          <Image className="mk cut" src="/images/mark/mark-onnavy-2.webp" alt="" width={760} height={760} sizes="380px" />
-        </div>
-      </div>
-    </section>
-  );
+  return <Dawn title={title} lead={lead} />;
 }

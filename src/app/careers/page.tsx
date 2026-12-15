@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Horizon } from "@/components/v5/Horizon";
 import { CtaBand, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
@@ -57,7 +58,8 @@ export default function CareersPage() {
       />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-hero">
+      <section className="relative overflow-hidden bg-hero hz-host" data-hz="careers">
+        <Horizon id="careers" />
         <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-20" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
           <p className="rise kicker">Careers</p>

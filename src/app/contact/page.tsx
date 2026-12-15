@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Horizon } from "@/components/v5/Horizon";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { SocialIcon } from "@/components/SocialIcon";
@@ -48,7 +49,8 @@ export default function ContactPage() {
       />
 
       {/* HERO + FORM */}
-      <section className="relative overflow-hidden bg-hero">
+      <section className="relative overflow-hidden bg-hero hz-host" data-hz="contact">
+        <Horizon id="contact" />
         <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-20" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
           <p className="rise kicker">Contact</p>

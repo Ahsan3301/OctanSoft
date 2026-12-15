@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Horizon } from "@/components/v5/Horizon";
 import Link from "next/link";
 import { SiteFrame } from "@/components/v4/SiteFrame";
 import { notFound } from "next/navigation";
@@ -69,7 +70,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <div className="v4">
 
       {/* HERO */}
-      <section className="hero dark">
+      <section className="hero dark hz-host" data-hz="case">
+        <Horizon id="case" />
         <div className="wrap">
           <nav aria-label="Breadcrumb" className="rv text-sm" style={{ color: "#9fb2d0" }}>
             <Link href="/work/" className="inline-block py-2 hover:text-white hover:underline">

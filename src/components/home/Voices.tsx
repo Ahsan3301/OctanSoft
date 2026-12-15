@@ -24,11 +24,13 @@ export function Voices() {
           <h2 style={{ marginTop: 16 }}>Founders, <b className="g">on camera.</b></h2>
         </div>
         <div className="vgrid">
-          {films.map((s) => (
-            <VoiceCard key={s.slug} story={s} line={founderLine[s.slug]} />
+          {films.map((s, i) => (
+            <div key={s.slug} className="vslot" data-speed={[0.04, -0.03, 0.06][i % 3]}>
+              <VoiceCard story={s} line={founderLine[s.slug]} />
+            </div>
           ))}
           {review && (
-            <div className="review cut rv">
+            <div className="review cut rv" data-speed="-0.05">
               <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
               <q>{review.quote}</q>
               <div className="by">

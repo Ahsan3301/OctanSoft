@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Familjen_Grotesk } from "next/font/google";
+import { Parallax } from "@/components/v5/Parallax";
 import { Dock } from "@/components/v5/Dock";
 import "./globals.css";
 import "./v5.css";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <MobileTabBar />
           <Header />
           <Dock />
+        <Parallax />
           <main className="flex-1">{children}</main>
           <Footer />
         </MotionProvider>

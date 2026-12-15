@@ -20,6 +20,13 @@ export function Hero() {
       <div className="h5-sky" aria-hidden="true" />
       <div className="h5-planet" aria-hidden="true" />
       <div className="h5-rim" aria-hidden="true" />
+      <div className="h5-stars-a" aria-hidden="true" />
+      <div className="h5-stars-b" aria-hidden="true" />
+      <svg className="h5-orbit" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <ellipse cx="800" cy="1180" rx="1150" ry="520" />
+        <ellipse cx="800" cy="1180" rx="1320" ry="640" className="o2" />
+        <circle r="4" className="sat"><animateMotion dur="38s" repeatCount="indefinite" path="M -350 1180 A 1150 520 0 0 1 1950 1180" /></circle>
+      </svg>
 
       <div className="wrap h5-grid">
         <div className="h5-copy">

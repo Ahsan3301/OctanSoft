@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Horizon } from "@/components/v5/Horizon";
+import { Reach } from "@/components/v5/Reach";
 import Link from "next/link";
 import { CtaBand, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,7 +64,8 @@ export default function AboutPage() {
       />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-hero">
+      <section className="relative overflow-hidden bg-hero hz-host" data-hz="about">
+        <Horizon id="about" />
         <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">
             <p className="rise kicker">About OctanSoft</p>
@@ -150,6 +153,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* REACH: the v5 globe */}
+      <div className="v5">
+        <Reach />
+      </div>
 
       {/* PEOPLE + QUOTE */}
       <section className="bg-white">

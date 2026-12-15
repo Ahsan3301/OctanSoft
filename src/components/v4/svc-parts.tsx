@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { Dawn } from "@/components/v5/Dawn";
+import { Horizon } from "@/components/v5/Horizon";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/home/Reveal";
-import { site } from "@/content/site";
 import "./svc-inner.css";
 
 /** Page shell: .v4 scope + reveal observer. */
@@ -44,7 +44,8 @@ export function IpHero({
     </div>
   );
   return (
-    <section className="ip-hero dark">
+    <section className="ip-hero dark hz-host" data-hz="ip">
+      <Horizon id="ip" />
       <div className="wrap">
         {aside ? (
           <div className="ip-split">
@@ -85,27 +86,5 @@ export function IpFaq({ faqs }: { faqs: readonly { q: string; a: string }[] }) {
 
 /** Gradient CTA block, same family as the homepage CTA. */
 export function IpCta({ title, lead, guarantees = true }: { title: string; lead: string; guarantees?: boolean }) {
-  return (
-    <section className="ip-cta-wrap">
-      <div className="wrap">
-        <div className="ip-cta cut rv">
-          <div>
-            <h2>{title}</h2>
-            <p>{lead}</p>
-          </div>
-          <div className="row">
-            <Link className="btn btn-navy cut" href="/contact/">Book a call <span className="arr">→</span></Link>
-            <a className="btn btn-white cut" href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp us instead</a>
-          </div>
-        </div>
-        {guarantees && (
-          <ul className="ip-guar rv">
-            {site.guarantees.map((g) => (
-              <li key={g}>{g}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
-  );
+  return <Dawn title={title} lead={lead} guarantees={guarantees} />;
 }

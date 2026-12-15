@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/home/Reveal";
 import { Hero } from "@/components/home/Hero";
-import { Services } from "@/components/home/Services";
+import { ServiceStack } from "@/components/v5/ServiceStack";
 import { WorkRail } from "@/components/v5/WorkRail";
 import { Process } from "@/components/v5/Process";
 import { Industries } from "@/components/v5/Industries";
@@ -26,15 +26,15 @@ export default function HomePage() {
       <Reveal />
       <Hero />
       <WorkRail />
-      <Services />
+      <ServiceStack />
       <Process />
       <Industries />
       <Reach />
       <Timezones />
       <Voices />
       <Faq />
-      <Cta />
       <Insights />
+      <Cta />
     </div>
   );
 }

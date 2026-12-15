@@ -5,95 +5,129 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Floating dock at the bottom of the screen (desktop). On the homepage it
- * tracks the section in view and slides a highlight to it; elsewhere it marks
- * the current page. It tucks into a slim bar while you scroll down and opens
- * again when you scroll up or stop.
+ * v5 top navigation: "the horizon bar" (desktop).
+ * - Over the hero it is a full-width transparent bar; once you scroll it
+ *   condenses into a floating glass capsule.
+ * - Its bottom edge is a thin horizon line that lights up with reading
+ *   progress, with a glowing point travelling along it.
+ * - The section (homepage) or page you are on gets a lit marker on that line.
+ * - A live clock shows the time in Lahore and whether the studio is online.
  */
 const items = [
   { id: "work", label: "Work", page: "/work/" },
   { id: "services", label: "Services", page: "/services/" },
   { id: "process", label: "Process", page: "/process/" },
-  { id: "reach", label: "Reach", page: "/about/" },
+  { id: "reach", label: "About", page: "/about/" },
   { id: "stories", label: "Stories", page: "/client-stories/" },
   { id: "pricing", label: "Pricing", page: "/pricing/" },
+  { id: "insights", label: "Insights", page: "/insights/" },
 ];
+
+function lahore(d: Date) {
+  const t = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit" }).format(d);
+  const h = +new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "numeric", hourCycle: "h23" }).format(d);
+  return { t, on: h >= 10 && h < 23 };
+}
 
 export function Dock() {
   const path = usePathname() || "/";
   const home = path === "/";
   const [active, setActive] = useState<string | null>(null);
-  const [tucked, setTucked] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [clock, setClock] = useState<{ t: string; on: boolean } | null>(null);
   const navRef = useRef<HTMLElement>(null);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const barRef = useRef<HTMLElement>(null);
+  const [mark, setMark] = useState<number | null>(null);
 
-  // Which section is in view (homepage only).
+  // Scroll: condense, progress, and (homepage) which section is in view.
   useEffect(() => {
-    if (!home) return;
     let raf = 0;
-    const pick = () => {
+    const ids = new Set(items.map((i) => i.id));
+    const tick = () => {
       raf = 0;
-      const line = window.innerHeight * 0.45;
-      let cur: string | null = null;
-      const ids = new Set(items.map((i) => i.id));
-      for (const el of document.querySelectorAll<HTMLElement>("main section")) {
-        const r = el.getBoundingClientRect();
-        if (r.top <= line && r.bottom > line) cur = ids.has(el.id) ? el.id : null;
+      const y = window.scrollY;
+      setSolid(y > 80);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      barRef.current?.style.setProperty("--prog", String(max > 0 ? Math.min(1, y / max) : 0));
+      if (home) {
+        const line = window.innerHeight * 0.45;
+        let cur: string | null = null;
+        for (const el of document.querySelectorAll<HTMLElement>("main section")) {
+          const r = el.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) cur = ids.has(el.id) ? el.id : null;
+        }
+        setActive(cur);
       }
-      setActive(cur);
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
-    pick();
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
     window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
     return () => {
       window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
       cancelAnimationFrame(raf);
     };
   }, [home]);
 
-  // Tuck while scrolling down, open on scroll up or when scrolling stops.
   useEffect(() => {
-    let last = window.scrollY;
-    let t: ReturnType<typeof setTimeout>;
-    const on = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) > 6) setTucked(y > last && y > 400);
-      last = y;
-      clearTimeout(t);
-      t = setTimeout(() => setTucked(false), 900);
-    };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", on);
-      clearTimeout(t);
-    };
+    const t = () => setClock(lahore(new Date()));
+    t();
+    const id = setInterval(t, 30000);
+    return () => clearInterval(id);
   }, []);
 
   const current = home ? active : items.find((i) => path.startsWith(i.page))?.id ?? null;
 
-  // Slide the highlight under the current item.
+  // Marker under the current item, measured against the horizon line.
   useEffect(() => {
-    const nav = navRef.current;
-    const el = nav?.querySelector<HTMLElement>(`[data-id="${current}"]`);
-    if (!nav || !el) return setPill(null);
-    setPill({ x: el.offsetLeft, w: el.offsetWidth });
-  }, [current, tucked]);
+    const measure = () => {
+      const el = navRef.current?.querySelector<HTMLElement>(`[data-id="${current}"]`);
+      const line = barRef.current?.querySelector<HTMLElement>(".hbar-line");
+      if (!el || !line) return setMark(null);
+      const lb = line.getBoundingClientRect(), eb = el.getBoundingClientRect();
+      setMark(eb.left - lb.left + eb.width / 2);
+    };
+    measure();
+    const t = setTimeout(measure, 650); // after the condense transition
+    return () => clearTimeout(t);
+  }, [current, solid]);
 
   return (
-    <nav ref={navRef} className={`dock${tucked ? " is-tucked" : ""}`} aria-label="Sections">
-      {pill && <span className="dock-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden="true" />}
-      {items.map((i) => (
-        <Link
-          key={i.id}
-          data-id={i.id}
-          href={home ? `#${i.id}` : i.page}
-          className={current === i.id ? "is-on" : undefined}
-          aria-current={current === i.id ? (home ? "location" : "page") : undefined}
-        >
-          {i.label}
+    <header ref={barRef} className={`hbar${solid ? " is-solid" : ""}`}>
+      <div className="hbar-in">
+        <Link href="/" className="hbar-logo" aria-label="OctanSoft home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/brand/logo-mark-transparent.webp" alt="" width={28} height={28} />
+          <span>octansoft</span>
         </Link>
-      ))}
-      <Link className="dock-cta" href="/contact/">Book a call</Link>
-    </nav>
+        <nav ref={navRef} className="hbar-nav" aria-label="Primary">
+          {items.map((i) => (
+            <Link
+              key={i.id}
+              data-id={i.id}
+              href={home ? `#${i.id}` : i.page}
+              className={current === i.id ? "is-on" : undefined}
+              aria-current={current === i.id ? (home ? "location" : "page") : undefined}
+            >
+              {i.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hbar-right">
+          <span className={`hbar-clock${clock?.on ? " on" : ""}`} suppressHydrationWarning>
+            <i aria-hidden="true" />
+            Lahore {clock?.t ?? "--:--"}
+            <em>{clock ? (clock.on ? "Studio online" : "Building overnight") : ""}</em>
+          </span>
+          <Link className="hbar-cta" href="/contact/">Book a call</Link>
+        </div>
+        <span className="hbar-line" aria-hidden="true">
+          <span className="hbar-fill" />
+          <span className="hbar-dot" />
+          {mark !== null && <span className="hbar-mark" style={{ transform: `translateX(${mark}px)` }} />}
+        </span>
+      </div>
+    </header>
   );
 }

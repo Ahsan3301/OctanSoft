@@ -5,14 +5,17 @@ import { useEffect, useRef, useState } from "react";
 /**
  * The globe returns: Lahore and the markets we ship to, with arcs drawn out
  * from the studio as the section scrolls into view. Local time for each place
- * updates live. Positions are percentages over the globe image.
+ * updates live. Positions are percentages over the globe image, computed from
+ * real latitude/longitude with an orthographic projection fitted to the image
+ * (landmark error about 10px). New York sits behind the horizon, so its pin
+ * marks the western limb in the direction of the US.
  */
-const hub = { name: "Lahore", tz: "Asia/Karachi", x: 57.5, y: 66 };
+const hub = { name: "Lahore", tz: "Asia/Karachi", x: 61.03, y: 71.14 };
 const places = [
-  { name: "Gulf", city: "Dubai", tz: "Asia/Dubai", x: 51, y: 76 },
-  { name: "Europe", city: "Prague", tz: "Europe/Prague", x: 46.5, y: 54 },
-  { name: "UK", city: "London", tz: "Europe/London", x: 42.5, y: 51, flip: true },
-  { name: "US", city: "New York", tz: "America/New_York", x: 30, y: 16, edge: true, flip: true },
+  { name: "Gulf", city: "Dubai", tz: "Asia/Dubai", x: 51.24, y: 77.79 },
+  { name: "Europe", city: "Prague", tz: "Europe/Prague", x: 37.25, y: 55.29 },
+  { name: "UK", city: "London", tz: "Europe/London", x: 34.27, y: 53.83, flip: true },
+  { name: "US", city: "New York", tz: "America/New_York", x: 19.5, y: 66, edge: true, flip: true },
 ];
 
 const facts = [
@@ -44,11 +47,11 @@ export function Reach() {
 
   return (
     <section ref={ref} className={`reach dark${on ? " is-on" : ""}`} id="reach">
-      <div className="reach-globe">
+      <div className="reach-globe" data-speed="0.12">
         <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
           {places.map((p, i) => {
             const mx = (hub.x + p.x) / 2;
-            const my = Math.min(hub.y, p.y) - (p.edge ? 22 : 9);
+            const my = Math.min(hub.y, p.y) - (p.edge ? 30 : 12);
             return (
               <path
                 key={p.name}
