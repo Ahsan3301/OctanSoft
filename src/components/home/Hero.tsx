@@ -1,65 +1,53 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SiteFrame } from "@/components/v4/SiteFrame";
 import { ScrollVar } from "./ScrollVar";
 
-const chips = [
-  { cls: "c1", slug: "gobi-overland", name: "Gobi Overland" },
-  { cls: "c2", slug: "arlington-auto-care", name: "Arlington Auto Care" },
-  { cls: "c3", slug: "summerland-pools", name: "Summerland Pools" },
-  { cls: "c4", slug: "ironclad-cases", name: "Ironclad Cases" },
+/**
+ * v5 hero: a night horizon in parallax layers. The sky drifts slowly, the
+ * planet surface rises faster, and three live client sites float at their
+ * own depths. The same curve returns later as the globe in the Reach section.
+ */
+const sites = [
+  { slug: "gobi-overland", cls: "d1" },
+  { slug: "arlington-auto-care", cls: "d2" },
+  { slug: "summerland-pools", cls: "d3" },
 ];
 
 export function Hero() {
   return (
-    <section className="hero dark">
-      <div className="wrap hero-grid">
-        <div>
-          <span className="badge rv">
-            <span className="gl">G</span>
-            <span className="stars">★★★★★</span> 5.0 from every Google review
-          </span>
-          <h1 className="rv">
-            Websites &amp; software
-            <br />
-            <span className="g">built to ship.</span>
-          </h1>
-          <p className="lead rv">
-            WordPress sites, custom web apps and SaaS for brands that outgrew templates, and the white-label team
-            behind agencies. One fixed price, written down before we start.
+    <section className="h5 dark">
+      <ScrollVar selector=".h5" />
+      <div className="h5-sky" aria-hidden="true" />
+      <div className="h5-planet" aria-hidden="true" />
+      <div className="h5-rim" aria-hidden="true" />
+
+      <div className="wrap h5-grid">
+        <div className="h5-copy">
+          <p className="h5-proof">
+            <span className="h5-stars" aria-hidden="true">★★★★★</span>
+            Rated 5.0 by every client on Google
           </p>
-          <div className="ctas rv">
-            <Link className="btn btn-grad cut" href="/work/">
-              See our work <span className="arr">→</span>
+          <h1>Websites and software that ship.</h1>
+          <p className="h5-lead">
+            A Lahore studio building WordPress sites, web apps and SaaS for brands in the US, UK, Europe and the Gulf,
+            and the quiet build team behind agencies. One fixed price, agreed in writing before we start.
+          </p>
+          <div className="h5-ctas">
+            <Link className="btn btn-grad" href="/contact/">
+              Get a fixed quote <span className="arr">→</span>
             </Link>
-            <Link className="btn btn-white cut" href="/contact/">
-              Get a fixed quote
+            <Link className="btn btn-white" href="/work/">
+              See the work
             </Link>
-          </div>
-          <div className="trust rv">
-            <span>Staging link from week 1</span>
-            <span>You own the code</span>
-            <span>Named project manager</span>
           </div>
         </div>
-        <div className="stage">
-          <ScrollVar selector=".hero .stage" />
-          <div className="orbit" />
-          {chips.map((c, i) => (
-            <div key={c.slug} className={`chip ${c.cls}`}>
-              <SiteFrame slug={c.slug} priority={i < 2} />
+
+        <div className="h5-stage" aria-label="Client sites we built">
+          {sites.map((s, i) => (
+            <div key={s.slug} className={`h5-site ${s.cls}`}>
+              <SiteFrame slug={s.slug} priority={i === 0} />
             </div>
           ))}
-          <div className="mark">
-            <Image
-              src="/images/mark/mark-onnavy-1.webp"
-              alt="The OctanSoft mark in navy anodised aluminium"
-              width={1200}
-              height={1200}
-              sizes="(max-width: 1024px) 460px, 600px"
-              priority
-            />
-          </div>
         </div>
       </div>
     </section>

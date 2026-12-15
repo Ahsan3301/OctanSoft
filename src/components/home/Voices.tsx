@@ -17,7 +17,7 @@ export function Voices() {
   });
   const review = clientStories.find((c) => c.slug === "ahmed-asim");
   return (
-    <section className="voices dark">
+    <section className="voices dark" id="stories">
       <div className="wrap">
         <div className="center rv">
           <span className="kicker">Client stories</span>

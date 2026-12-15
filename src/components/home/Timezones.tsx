@@ -17,7 +17,7 @@ const rows = [
 
 export function Timezones() {
   return (
-    <section className="cmp dark" id="process">
+    <section className="cmp dark" id="pricing">
       <div className="wrap">
         <div className="cmp-head rv">
           <div>

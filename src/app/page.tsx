@@ -2,12 +2,12 @@ import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/home/Reveal";
 import { Hero } from "@/components/home/Hero";
 import { Services } from "@/components/home/Services";
-import { WorkBand } from "@/components/home/WorkBand";
+import { WorkRail } from "@/components/v5/WorkRail";
+import { Process } from "@/components/v5/Process";
+import { Industries } from "@/components/v5/Industries";
+import { Reach } from "@/components/v5/Reach";
 import { Timezones } from "@/components/home/Timezones";
-import { BuildRoom } from "@/components/home/BuildRoom";
 import { Voices } from "@/components/home/Voices";
-import { Audiences } from "@/components/home/Audiences";
-import { Numbers } from "@/components/home/Numbers";
 import { Faq } from "@/components/home/Faq";
 import { Cta } from "@/components/home/Cta";
 import { Insights } from "@/components/home/Insights";
@@ -19,19 +19,19 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-// v4 homepage: twelve sections, ported from public/concepts/v4-home.html.
+// v5 homepage: see DESIGN-v5.md.
 export default function HomePage() {
   return (
-    <div className="v4">
+    <div className="v4 v5">
       <Reveal />
       <Hero />
+      <WorkRail />
       <Services />
-      <WorkBand />
+      <Process />
+      <Industries />
+      <Reach />
       <Timezones />
-      <BuildRoom />
       <Voices />
-      <Audiences />
-      <Numbers />
       <Faq />
       <Cta />
       <Insights />

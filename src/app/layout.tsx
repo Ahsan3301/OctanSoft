@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Familjen_Grotesk } from "next/font/google";
+import { Dock } from "@/components/v5/Dock";
 import "./globals.css";
+import "./v5.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -16,6 +18,13 @@ const instrument = Instrument_Sans({
   variable: "--font-instrument",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const familjen = Familjen_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -51,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrument.variable} h-full antialiased`}
+      className={`${instrument.variable} ${familjen.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema] }} />
@@ -61,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <BackToTop />
           <MobileTabBar />
           <Header />
+          <Dock />
           <main className="flex-1">{children}</main>
           <Footer />
         </MotionProvider>
