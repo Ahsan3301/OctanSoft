@@ -352,3 +352,9 @@
 @media (max-width: 760px) { .v5 .ins .post .tlink { grid-row: auto; grid-column: auto; } }
 .v5 .dawn-guar { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; padding: 0; margin: 40px auto 0; color: #b9c8e2; font-size: 14.5px; }
 .v5 .dawn-guar li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px var(--glow); translate: 0 -2px; }
+.hbar-cta { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hbar-in { gap: 16px; }
+  .hbar-nav a { padding: 8px 9px; font-size: 14px; }
+  .hbar-clock em { display: none; }
+}
