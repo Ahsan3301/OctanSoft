@@ -358,3 +358,15 @@
   .hbar-nav a { padding: 8px 9px; font-size: 14px; }
   .hbar-clock em { display: none; }
 }
+
+/* ---------- Spacing rhythm: tighter, even gaps between sections ---------- */
+.v4 .ip-sec { padding: clamp(64px, 7vw, 92px) 0; }
+.v4 .ip-hero + .ip-sec { padding-top: clamp(56px, 6vw, 80px); }
+.v4 .ip-sec.ip-pale + .ip-sec.ip-pale, .v4 .ip-sec.ip-white + .ip-sec.ip-white { padding-top: 0; }
+.v5 .dawn { padding: clamp(96px, 11vw, 150px) 0 clamp(120px, 14vw, 190px); }
+.v5 .proc { padding-bottom: clamp(56px, 6vw, 80px) !important; }
+.v5 .ind { padding-top: clamp(64px, 7vw, 92px) !important; }
+.v5 .ins { padding-bottom: clamp(40px, 5vw, 64px) !important; }
+.v5 .hm-faq { padding-bottom: clamp(64px, 7vw, 92px) !important; }
+.v5 .ins { padding-top: clamp(64px, 7vw, 92px) !important; }
+.v5 .services + .process, .v5 .sstack { padding-bottom: clamp(56px, 6vw, 80px); }
