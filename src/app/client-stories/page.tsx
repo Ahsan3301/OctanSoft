@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GoogleReview } from "@/components/GoogleReview";
+import { GoogleReviewsWall } from "@/components/GoogleReview";
 import { FilmFacade, Stars } from "@/components/FilmFacade";
 import { Reveal } from "@/components/home/Reveal";
 import { V4Cta, V4Head, V4Hero } from "@/components/v4/work-parts";
@@ -97,22 +97,18 @@ export default function ClientStoriesPage() {
         </div>
       </section>
 
-      <section id="google-reviews" className="cv-auto cv-story-reviews scroll-mt-28" style={{ background: "var(--pale)", padding: "120px 0" }}>
+      <section id="google-reviews" className="gr-sec scroll-mt-28">
         <div className="wrap">
           <V4Head
             kicker="Google reviews"
             title={<>The words, <b>exactly as written.</b></>}
             lead="A different source from the stories above: written reviews left on Google, shown in full, including the short ones. Short and true beats long and polished."
           />
-          <div className="mt-14 gap-6 md:columns-2 lg:columns-3">
-            {googleReviews.map((s) => (
-              <GoogleReview key={s.slug} story={s} />
-            ))}
-          </div>
+          <GoogleReviewsWall reviews={googleReviews} />
         </div>
       </section>
 
-      <section style={{ background: "#fff", padding: "120px 0" }}>
+      <section id="verify" className="scroll-mt-28" style={{ background: "#fff", padding: "120px 0" }}>
         <div className="wrap">
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rv cut bg-pale p-6 sm:p-10" style={{ ["--cut" as string]: "30px" }}>

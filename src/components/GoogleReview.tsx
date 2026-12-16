@@ -76,3 +76,54 @@ export function GoogleReview({ story }: { story: ClientStory }) {
     </article>
   );
 }
+
+/**
+ * The Google reviews wall (client stories page).
+ * Left: the rating summary, pinned on desktop. Right: the longest review as a feature,
+ * then the rest. Every review is shown in full; short ones get larger type so they hold their space.
+ */
+export function GoogleReviewsWall({ reviews }: { reviews: ClientStory[] }) {
+  const sorted = [...reviews].sort((a, b) => b.quote.length - a.quote.length);
+  const [lead, ...rest] = sorted;
+  if (!lead) return null;
+  const meta = (s: ClientStory) => [s.role, s.company ?? s.country].filter(Boolean).join(", ");
+  const Who = ({ s }: { s: ClientStory }) => (
+    <footer className="gr-who">
+      <ReviewAvatar name={s.name} size={40} />
+      <span className="gr-id">
+        <b>{s.name}</b>
+        {meta(s) && <span>{meta(s)}</span>}
+      </span>
+      <span className="gr-src"><GoogleMark size={16} /> Google</span>
+    </footer>
+  );
+  return (
+    <div className="gr-wall">
+      <aside className="gr-sum">
+        <GoogleMark size={30} />
+        <p className="gr-score">5.0</p>
+        <StarRow />
+        <p className="gr-count">{reviews.length} reviews on Google. Every one five stars.</p>
+        <p className="gr-note">Shown in full, exactly as written, including the short ones.</p>
+        <a className="gr-ask" href="#verify">How to check them yourself <span aria-hidden="true">↓</span></a>
+      </aside>
+      <div className="gr-list">
+        <article id={lead.slug} className="gr-card gr-lead">
+          <StarRow />
+          <p className="gr-pull">“{lead.pullQuote}”</p>
+          <blockquote>{lead.quote}</blockquote>
+          <Who s={lead} />
+        </article>
+        <div className="gr-grid">
+          {rest.map((s) => (
+            <article key={s.slug} id={s.slug} className={`gr-card${s.quote.length < 140 ? " gr-short" : ""}`}>
+              <StarRow />
+              <blockquote>“{s.quote}”</blockquote>
+              <Who s={s} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
