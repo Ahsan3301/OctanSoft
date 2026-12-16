@@ -123,10 +123,10 @@ export default function PricingPage() {
                 {comparison.map((row) => (
                   <tr key={row[0]}>
                     <th scope="row">{row[0]}</th>
-                    <td className="us">{row[1]}</td>
-                    <td>{row[2]}</td>
-                    <td>{row[3]}</td>
-                    <td>{row[4]}</td>
+                    <td className="us" data-l="OctanSoft">{row[1]}</td>
+                    <td data-l="In-house team">{row[2]}</td>
+                    <td data-l="Freelancer">{row[3]}</td>
+                    <td data-l="Large agency">{row[4]}</td>
                   </tr>
                 ))}
               </tbody>

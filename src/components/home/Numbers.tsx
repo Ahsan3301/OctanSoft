@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CountUp } from "./CountUp";
 import { clientStories } from "@/content/testimonials";
-import { projects } from "@/content/work";
 
 // TODO(client): confirm and keep in step with the books.
 const REVENUE = "$250K+";
@@ -13,7 +12,7 @@ const avgRating = (googleReviews.reduce((sum, s) => sum + s.rating, 0) / googleR
 
 const stats = [
   { v: REVENUE, grad: true, h: "Billed to clients", p: "Repeat work from founders and agencies.", cta: "See the work →", href: "/work/" },
-  { v: String(projects.length), h: "Products shipped", p: "Sites, platforms and apps, all live.", cta: "Case studies →", href: "/work/" },
+  { v: "1500+", h: "Websites delivered", p: "Plus custom platforms, web apps and SaaS.", cta: "Case studies →", href: "/work/" },
   { v: avgRating, h: "Google rating", p: "Every review public, every name real.", cta: "Read reviews →", href: "/client-stories/" },
   { v: String(REGIONS_SERVED), h: "Markets served", p: "USA, UK, Canada and the UAE.", cta: "About us →", href: "/about/" },
 ];

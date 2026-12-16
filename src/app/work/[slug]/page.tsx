@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="rv" style={{ fontSize: 19, maxWidth: 640, marginTop: 24, color: "#c6d2e6" }}>{project.summary}</p>
           <dl className="rv mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className="cut p-5 sm:p-6" style={{ background: "rgba(134,165,207,0.12)", ["--cut" as string]: "16px" }}>
+              <div key={f.label} className="case-fact cut p-5 sm:p-6">
                 <dt className="text-sm" style={{ color: "#9fb2d0" }}>{f.label}</dt>
                 <dd className="mt-1.5 text-lg font-semibold text-white">{f.value}</dd>
               </div>
@@ -139,7 +139,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             )}
             <figcaption className="mx-auto mt-5 max-w-[1100px] text-sm text-body">
-              {project.name}: {project.shots ? "desktop and phone, hover to scroll both." : project.imageFull ? "the full page, scroll inside the frame." : project.liveUrl ? "live homepage." : "archived homepage, as delivered."}{" "}
+              {project.name}: {project.shots ? "desktop and phone. Hover, or scroll past on a phone, to see the full pages." : project.imageFull ? "the full page, scroll inside the frame." : project.liveUrl ? "live homepage." : "archived homepage, as delivered."}{" "}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}

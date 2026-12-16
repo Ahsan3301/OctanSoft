@@ -22,7 +22,9 @@ export function Parallax() {
     const frame = () => {
       raf = 0;
       const vh = window.innerHeight;
+      const narrow = window.innerWidth < 900;
       for (const el of speedEls) {
+        if (narrow) { if (el.style.translate) el.style.translate = ""; continue; }
         const r = el.getBoundingClientRect();
         if (r.bottom < -vh || r.top > 2 * vh) continue;
         const d = r.top + r.height / 2 - vh / 2;

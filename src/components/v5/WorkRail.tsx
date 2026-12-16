@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Devices } from "@/components/v5/Devices";
-import { projects, showcase } from "@/content/work";
+import { caseStudies, projects, showcase } from "@/content/work";
 
 /**
  * Selected work as a rail: the section pins while vertical scroll moves the
@@ -53,16 +53,24 @@ export function WorkRail() {
     <section ref={outer} className="rail" id="work">
       <div className="rail-pin">
         <div className="wrap rail-head">
-          <h2>Built by us. Live right now.</h2>
+          <h2>Custom platforms first. All of it live.</h2>
           <Link className="tlink" href="/work/">All projects</Link>
         </div>
         <div ref={track} className="rail-track">
           {items.map((p, i) => (
-            <Link key={p.slug} href={`/work/${p.slug}/`} className="rail-item">
+            <Link
+              key={p.slug}
+              href={caseStudies.some((c) => c.project === p.slug) ? `/work/${p.slug}/` : p.liveUrl ?? "/work/"}
+              {...(caseStudies.some((c) => c.project === p.slug) ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              className={`rail-item${p.custom ? " is-custom" : ""}`}
+            >
               <Devices slug={p.slug} priority={i === 0} />
               <span className="rail-cap">
-                <b>{p.name}</b>
-                <span>{p.sector}</span>
+                <span className="rail-name">
+                  {p.custom && <i className="rail-tag">Custom build</i>}
+                  <b>{p.name}</b>
+                </span>
+                <span>{p.custom ? p.category : p.sector}</span>
               </span>
             </Link>
           ))}

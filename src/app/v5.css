@@ -431,3 +431,58 @@ a:hover .dv .dv-view img, .dv:hover .dv-view img, .dv.dv-auto .dv-view img { tra
 .case-stage { padding: clamp(64px, 8vw, 110px) 0; background: radial-gradient(70% 60% at 50% 20%, rgba(47, 123, 255, 0.22), transparent 70%), var(--ink); }
 .case-stage figcaption { color: #9fb3d4 !important; }
 .dv.dv-solo { padding: 0 0 2% 0; }
+
+/* Hero facts: the client's headline numbers */
+.v5 .h5-facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(207, 227, 255, 0.14); max-width: 560px; }
+.v5 .h5-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.v5 .h5-facts dt { font-size: 13px; color: #8ea3c6; }
+.v5 .h5-facts dd { margin: 0; color: #fff; font-family: var(--display); font-size: 17px; letter-spacing: -0.01em; }
+.v5 .h5-facts div:first-child dd { font-size: 34px; letter-spacing: -0.03em; line-height: 1; }
+
+/* Work rail: custom builds lead, larger, tagged */
+.v5 .rail-item.is-custom { width: clamp(340px, 46vw, 720px); }
+.v5 .rail-name { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.v5 .rail-tag { font-style: normal; font-size: 12px; font-weight: 600; color: var(--glow); padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(110, 231, 255, 0.35); background: rgba(110, 231, 255, 0.08); }
+.v5 .rail-item.is-custom .rail-cap b { font-family: var(--display); font-size: 22px; letter-spacing: -0.02em; }
+@media (max-width: 1023px) { .v5 .rail-item.is-custom { width: min(88vw, 520px); } }
+
+/* ===== v5.5 refinements ===== */
+/* Video cards: a deeper scrim hides the caption baked into some posters, so ours reads cleanly */
+.v5 .vid::after { inset: 38% 0 0 !important; background: linear-gradient(rgba(0, 9, 31, 0), rgba(0, 9, 31, 0.86) 45%, rgba(0, 9, 31, 0.98)) !important; }
+.v5 .vid .who b { font-family: var(--display); font-size: 18px; letter-spacing: -0.01em; }
+.v5 .vid .who span { color: #c9d6ec !important; font-size: 13.5px; line-height: 1.4; display: block; margin-top: 2px; }
+.v5 .voices h2 { padding-top: 4px; }
+@media (max-width: 899px) {
+  .v5 .vgrid { gap: 14px !important; }
+  .v5 .voices .review { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .v5 .vgrid { grid-template-columns: 1fr 1fr !important; }
+  .v5 .vgrid .review { grid-column: 1 / -1; }
+  .v5 .vid .who { left: 12px; right: 12px; bottom: 12px; }
+  .v5 .vid .who b { font-size: 15px; }
+  .v5 .vid .who span { font-size: 12px; }
+  .v5 .vid .pl { width: 38px; height: 38px; top: 10px; left: 10px; }
+}
+
+/* Sectors: inactive names readable, not ghosted */
+.v5 .ind-name { color: #5d6b85; }
+.v5 .ind-list button:hover .ind-name { color: var(--navy); }
+
+/* Globe on phones and tablets: full width, centred, copy below */
+@media (max-width: 1023px) {
+  .v5 .reach-globe { width: min(100%, 640px) !important; margin: 24px auto 0 !important; aspect-ratio: 1 / 1 !important; }
+  .v5 .reach-globe::after { background: linear-gradient(to top, var(--ink), transparent 18%) !important; }
+}
+
+/* Hero facts on phones */
+@media (max-width: 600px) {
+  .v5 .h5-facts { gap: 12px 24px; margin-top: 26px; }
+  .v5 .h5-facts div:first-child dd { font-size: 28px; }
+  .v5 .h5-facts dd { font-size: 15px; }
+}
+.v5 .proc-stages > li { opacity: 0.62; }
+@media (max-width: 899px) { .v5 .proc-stages > li { opacity: 1; min-height: 0; padding-bottom: 28px; } }
+/* Comparison: rival columns readable; OctanSoft still leads */
+.v5 .cmp-row .cmp-c:not(.cmp-us) { color: #b3c2dc !important; }
+.v5 .cmp-cols .cmp-c:not(.cmp-us) { color: #dbe5f5 !important; }

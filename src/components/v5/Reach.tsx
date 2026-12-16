@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { projects } from "@/content/work";
 
 /**
  * The globe returns: Lahore and the markets we ship to, with arcs drawn out
@@ -20,7 +19,7 @@ const places = [
 ];
 
 const facts = [
-  { v: String(projects.filter((p) => p.liveUrl).length), l: "Products shipped and live" },
+  { v: "1500+", l: "Websites delivered" },
   { v: "4", l: "Markets: USA, UK, Canada, UAE" },
   { v: "5.0", l: "Google rating, every review public" },
 ];
@@ -149,7 +148,7 @@ export function Reach() {
 
       <div className="wrap reach-grid">
         <div className="reach-copy">
-          <h2>Built in Lahore. Live in four markets.</h2>
+          <h2>One team. Clients in four markets.</h2>
           <p>
             Our day overlaps fully with the UK and the UAE, and with the start of the day in the USA and Canada. Calls happen in
             your hours; the build carries on in ours.

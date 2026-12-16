@@ -38,8 +38,8 @@ export function Hero() {
           </p>
           <h1>Websites and software that ship.</h1>
           <p className="h5-lead">
-            A Lahore studio building WordPress sites, web apps and SaaS for brands in the USA, UK, Canada and the UAE,
-            and the quiet build team behind agencies. One fixed price, agreed in writing before we start.
+            A small professional team building custom platforms, web apps and websites for brands in the USA, UK,
+            Canada and the UAE. One fixed price, agreed in writing before we start.
           </p>
           <div className="h5-ctas">
             <Link className="btn btn-grad" href="/contact/">
@@ -49,6 +49,10 @@ export function Hero() {
               See the work
             </Link>
           </div>
+          <dl className="h5-facts">
+            <div><dt>Websites delivered</dt><dd>1500+</dd></div>
+            <div><dt>Custom platforms live</dt><dd>DJ Hub, Gobi Overland, Casameza</dd></div>
+          </dl>
         </div>
 
         <div className="h5-stage" aria-label="Client sites we built">
