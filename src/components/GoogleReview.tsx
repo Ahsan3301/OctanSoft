@@ -114,20 +114,26 @@ export function GoogleReviewsWall({ reviews }: { reviews: ClientStory[] }) {
           <a className="gg-btn" href={googleProfile.url} target="_blank" rel="noopener noreferrer">Write a review</a>
         </div>
       </div>
-      <div className="gg-grid">
-        {order.map((s) => (
-          <article key={s.slug} id={s.slug} className="gg-card">
+      <div className="gg-rows">
+        {[order.filter((_, i) => i % 2 === 0), order.filter((_, i) => i % 2 === 1)].map((row, r) => (
+          <div key={r} className={`gg-row${r ? " rev" : ""}`}>
+            <div className="gg-track">
+              {[0, 1, 2, 3].map((k) => row.map((s) => (
+          <article key={`${k}-${s.slug}`} id={k === 0 ? s.slug : undefined} className="gg-card" aria-hidden={k > 0 ? true : undefined}>
             <header className="gg-head">
               <ReviewAvatar name={s.name} size={40} />
               <div className="gg-who">
                 <b>{s.name}</b>
-                {(s.role || s.country) && <span>{[s.role, s.country].filter(Boolean).join(", ")}</span>}
+                <span>{[s.role, s.country].filter(Boolean).join(", ") || "Google review"}</span>
               </div>
               <GoogleMark size={18} />
             </header>
             <p className="gg-meta"><StarRow />{s.date && <span>{s.date}</span>}</p>
-            <ReviewText text={s.quote} />
+            <ReviewText text={s.quote} name={s.name} />
           </article>
+              )))}
+            </div>
+          </div>
         ))}
       </div>
     </div>

@@ -342,8 +342,6 @@ main p { text-wrap: pretty; }
 .gg-btn:hover { background: #f6fafe; }
 .gg-btn-p { background: #1a73e8; color: #fff; border-color: #1a73e8; }
 .gg-btn-p:hover { background: #1765cc; box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3); }
-.gg-grid { columns: 3 300px; column-gap: 16px; margin-top: 18px; }
-.gg-card { break-inside: avoid; margin-bottom: 16px; padding: 20px 22px; background: #fff; border: 1px solid #dadce0; border-radius: 12px; transition: box-shadow 0.2s; }
 .gg-card:hover { box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2), 0 4px 8px 3px rgba(60, 64, 67, 0.1); }
 .gg-head { display: flex; align-items: center; gap: 12px; }
 .gg-who { display: grid; flex: 1; min-width: 0; }
@@ -351,11 +349,41 @@ main p { text-wrap: pretty; }
 .gg-who span { font-size: 12.5px; color: #70757a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gg-meta { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12.5px; color: #70757a; }
 .gg-text p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: #3c4043; white-space: pre-line; }
-.gg-text p.is-clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .gg-more { margin-top: 4px; padding: 0; border: 0; background: none; color: #1a73e8; font: 500 14px var(--font-sans); cursor: pointer; }
 .gg-more:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   .gg-biz { padding: 18px; }
   .gg-biz-r, .gg-btn { width: 100%; justify-content: center; }
-  .gg-grid { columns: 1; }
+  }
+
+/* Reviews in motion: two rows drifting in opposite directions, equal cards, pause on hover */
+.gg-rows { display: grid; gap: 16px; margin-top: 22px; margin-inline: calc(50% - 50vw); padding: 6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.gg-row { overflow: hidden; }
+.gg-track { display: flex; gap: 16px; width: max-content; animation: gg-drift 60s linear infinite; padding: 4px 0 8px; }
+.gg-row.rev .gg-track { animation-direction: reverse; animation-duration: 70s; }
+.gg-row:hover .gg-track, .gg-row:focus-within .gg-track { animation-play-state: paused; }
+@keyframes gg-drift { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+.gg-card { flex: none; width: 380px; height: 248px; display: flex; flex-direction: column; padding: 20px 22px; background: #fff; border: 1px solid #dadce0; border-radius: 14px; box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08); transition: box-shadow 0.2s, transform 0.2s; }
+.gg-card:hover { box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2), 0 6px 12px 4px rgba(60, 64, 67, 0.1); transform: translateY(-2px); }
+.gg-text { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.gg-text p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+.gg-more { margin-top: auto; align-self: flex-start; }
+.gg-dlg { max-width: min(600px, 92vw); border: 0; border-radius: 20px; padding: 0; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); }
+.gg-dlg::backdrop { background: rgba(0, 9, 31, 0.55); backdrop-filter: blur(3px); }
+.gg-dlg-in { padding: 28px; font-family: var(--font-sans); }
+.gg-dlg-name { font-size: 18px; font-weight: 600; color: #202124; }
+.gg-dlg-stars { color: #fbbc04; letter-spacing: 2px; margin-top: 4px; }
+.gg-dlg-text { margin: 14px 0 22px; font-size: 15.5px; line-height: 1.65; color: #3c4043; white-space: pre-line; }
+@media (max-width: 640px) {
+  .gg-card { width: 300px; height: 260px; padding: 18px; }
+  .gg-track { animation-duration: 45s; }
+  .gg-row.rev .gg-track { animation-duration: 52s; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .gg-row { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gg-track { animation: none; padding-inline: 20px; }
+  .gg-card[aria-hidden] { display: none; }
+  .gg-card { scroll-snap-align: start; }
+}
+.gr-sec { overflow-x: clip; }
