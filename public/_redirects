@@ -1,7 +1,6 @@
 # WordPress -> Next.js redirect map (301). Slugs verified 2026-12-12
 # against Rank Math sitemaps + WP admin View links.
 
-/team/                         /about/                              301
 /portfolio/                    /work/                               301
 /website-development/          /services/website-development/       301
 /branding/                     /services/branding-identity/         301
