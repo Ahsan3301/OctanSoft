@@ -5,14 +5,14 @@ import { Reveal } from "@/components/home/Reveal";
 import { V4Cta, V4Head, V4Hero } from "@/components/v4/work-parts";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata, videoSchema } from "@/lib/seo";
-import { clientStories, featuredStorySlug } from "@/content/testimonials";
+import { clientStories, featuredStorySlug, googleProfile } from "@/content/testimonials";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
   title: "Client Stories & Video Testimonials | OctanSoft",
   description:
-    "Hear it from the people who paid us. Client stories with named founders, plus named five-star Google reviews shown in full.",
+    "Hear it from the people who paid us. Client stories with named founders, plus named Google reviews shown in full.",
   path: "/client-stories/",
 });
 
@@ -72,8 +72,8 @@ export default function ClientStoriesPage() {
         <p className="rv mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" style={{ color: "#c6d2e6" }}>
           <span style={{ ["--tw-text-opacity" as string]: 1 }}><Stars /></span>
           <span>
-            <span className="font-semibold text-white">{googleReviews.length} five-star</span> named Google reviews,
-            quoted exactly as written
+            Rated <span className="font-semibold text-white">{googleProfile.rating} on Google</span> from {googleProfile.count} reviews,
+            the written ones quoted exactly
           </span>
         </p>
       </V4Hero>

@@ -1,19 +1,18 @@
 import Link from "next/link";
 import { CountUp } from "./CountUp";
-import { clientStories } from "@/content/testimonials";
+import { googleProfile } from "@/content/testimonials";
 
 // TODO(client): confirm and keep in step with the books.
 const REVENUE = "$250K+";
 // TODO(client): swap for a real country count. Regions: US, UK, Europe, Gulf.
 const REGIONS_SERVED = 4;
 
-const googleReviews = clientStories.filter((s) => !s.video);
-const avgRating = (googleReviews.reduce((sum, s) => sum + s.rating, 0) / googleReviews.length).toFixed(1);
+const avgRating = googleProfile.rating;
 
 const stats = [
   { v: REVENUE, grad: true, h: "Billed to clients", p: "Repeat work from founders and agencies.", cta: "See the work →", href: "/work/" },
   { v: "1500+", h: "Websites delivered", p: "Plus custom platforms, web apps and SaaS.", cta: "Case studies →", href: "/work/" },
-  { v: avgRating, h: "Google rating", p: "Every review public, every name real.", cta: "Read reviews →", href: "/client-stories/" },
+  { v: avgRating, h: "Google rating", p: `From ${googleProfile.count} public reviews, every name real.`, cta: "Read reviews →", href: "/client-stories/" },
   { v: String(REGIONS_SERVED), h: "Markets served", p: "USA, UK, Canada and the UAE.", cta: "About us →", href: "/about/" },
 ];
 

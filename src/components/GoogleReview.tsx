@@ -1,4 +1,6 @@
 import type { ClientStory } from "@/content/testimonials";
+import { googleProfile } from "@/content/testimonials";
+import { ReviewText } from "./ReviewText";
 
 const avatarTones = ["#00174D", "#1A4FB0", "#3F2BB5", "#0B2D7A", "#46566D"];
 
@@ -41,14 +43,23 @@ export function GoogleMark({ size = 18 }: { size?: number }) {
   );
 }
 
-function StarRow() {
+function StarRow({ partial = 5 }: { partial?: number }) {
   return (
-    <span className="inline-flex gap-0.5 text-[#FBBC04]" role="img" aria-label="Rated 5 out of 5">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
-          <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
-        </svg>
-      ))}
+    <span className="inline-flex gap-0.5" role="img" aria-label={`Rated ${partial} out of 5`}>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const fill = Math.max(0, Math.min(1, partial - i));
+        return (
+          <svg key={i} viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+            <defs>
+              <linearGradient id={`st${i}-${Math.round(fill * 100)}`}>
+                <stop offset={`${fill * 100}%`} stopColor="#FBBC04" />
+                <stop offset={`${fill * 100}%`} stopColor="#DADCE0" />
+              </linearGradient>
+            </defs>
+            <path fill={`url(#st${i}-${Math.round(fill * 100)})`} d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
+          </svg>
+        );
+      })}
     </span>
   );
 }
@@ -78,51 +89,46 @@ export function GoogleReview({ story }: { story: ClientStory }) {
 }
 
 /**
- * The Google reviews wall (client stories page).
- * Left: the rating summary, pinned on desktop. Right: the longest review as a feature,
- * then the rest. Every review is shown in full; short ones get larger type so they hold their space.
+ * Google reviews, laid out the way Google shows them: the business summary card with the
+ * real rating and a link to the profile, then review cards with avatar, date, stars and the
+ * full text (long ones fold behind "More", as on Google).
  */
 export function GoogleReviewsWall({ reviews }: { reviews: ClientStory[] }) {
-  const sorted = [...reviews].sort((a, b) => b.quote.length - a.quote.length);
-  const [lead, ...rest] = sorted;
-  if (!lead) return null;
-  const meta = (s: ClientStory) => [s.role, s.company ?? s.country].filter(Boolean).join(", ");
-  const Who = ({ s }: { s: ClientStory }) => (
-    <footer className="gr-who">
-      <ReviewAvatar name={s.name} size={40} />
-      <span className="gr-id">
-        <b>{s.name}</b>
-        {meta(s) && <span>{meta(s)}</span>}
-      </span>
-      <span className="gr-src"><GoogleMark size={16} /> Google</span>
-    </footer>
-  );
+  const order = [...reviews].sort((a, b) => b.quote.length - a.quote.length);
   return (
-    <div className="gr-wall">
-      <aside className="gr-sum">
-        <GoogleMark size={30} />
-        <p className="gr-score">5.0</p>
-        <StarRow />
-        <p className="gr-count">{reviews.length} reviews on Google. Every one five stars.</p>
-        <p className="gr-note">Shown in full, exactly as written, including the short ones.</p>
-        <a className="gr-ask" href="#verify">How to check them yourself <span aria-hidden="true">↓</span></a>
-      </aside>
-      <div className="gr-list">
-        <article id={lead.slug} className="gr-card gr-lead">
-          <StarRow />
-          <p className="gr-pull">“{lead.pullQuote}”</p>
-          <blockquote>{lead.quote}</blockquote>
-          <Who s={lead} />
-        </article>
-        <div className="gr-grid">
-          {rest.map((s) => (
-            <article key={s.slug} id={s.slug} className={`gr-card${s.quote.length < 140 ? " gr-short" : ""}`}>
-              <StarRow />
-              <blockquote>“{s.quote}”</blockquote>
-              <Who s={s} />
-            </article>
-          ))}
+    <div className="gg">
+      <div className="gg-biz">
+        <div className="gg-biz-l">
+          <GoogleMark size={34} />
+          <div>
+            <p className="gg-biz-name">OctanSoft</p>
+            <p className="gg-biz-rate">
+              <b>{googleProfile.rating}</b>
+              <StarRow partial={Number(googleProfile.rating)} />
+              <span>{googleProfile.count} Google reviews</span>
+            </p>
+          </div>
         </div>
+        <div className="gg-biz-r">
+          <a className="gg-btn gg-btn-p" href={googleProfile.url} target="_blank" rel="noopener noreferrer">See all reviews on Google</a>
+          <a className="gg-btn" href={googleProfile.url} target="_blank" rel="noopener noreferrer">Write a review</a>
+        </div>
+      </div>
+      <div className="gg-grid">
+        {order.map((s) => (
+          <article key={s.slug} id={s.slug} className="gg-card">
+            <header className="gg-head">
+              <ReviewAvatar name={s.name} size={40} />
+              <div className="gg-who">
+                <b>{s.name}</b>
+                {(s.role || s.country) && <span>{[s.role, s.country].filter(Boolean).join(", ")}</span>}
+              </div>
+              <GoogleMark size={18} />
+            </header>
+            <p className="gg-meta"><StarRow />{s.date && <span>{s.date}</span>}</p>
+            <ReviewText text={s.quote} />
+          </article>
+        ))}
       </div>
     </div>
   );

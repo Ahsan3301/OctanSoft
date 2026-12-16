@@ -39,6 +39,8 @@ export type ClientStory = {
   quote: string;
   pullQuote: string;
   source: string;
+  /** Month the Google review was posted, as shown on the profile (approximate for older ones). */
+  date?: string;
   caseStudy?: string;
   video?: {
     src: string;
@@ -145,10 +147,11 @@ export const clientStories: ClientStory[] = [
     service: "white-label-development",
     rating: 5,
     quote:
-      "A truly outstanding agency! We are an online marketing and digitalisation agency based in Germany and approached Octansoft to create a new website for us. Communication was straightforward, transparent, and proactive. From the initial draft through the domain transfer, they supported us every step of the way",
+      "A truly outstanding agency! We are an online marketing and digitalisation agency based in Germany and approached Octansoft to create a new website for us. Communication was straightforward, incredibly transparent and proactive!\n\nFrom the initial draft right through to the transfer to our domain, they were by our side and helped us with every aspect whenever we encountered any issues.\n\nThe follow-up support after the site went live was also excellent; whenever we had problems or subsequent requests, they were fair and transparent.\n\nDefinitely worth getting in touch with if you want a high-performance website.\n\n5 stars from Leipzig, Germany",
     pullQuote:
-      "Communication was straightforward, transparent, and proactive. They supported us every step of the way.",
+      "Communication was straightforward, incredibly transparent and proactive!",
     source: "Google review (5-star, Local Guide), Germany",
+    date: "Apr 2026",
   },
   {
     slug: "lemar",
@@ -159,6 +162,7 @@ export const clientStories: ClientStory[] = [
       "The team are exceptional! Rebranded my website weeks before the deadline. Communication was 10/10, they always updated me on what they were doing and even solved server issues that we were having difficulty with! Highly recommend the team",
     pullQuote: "Rebranded my website weeks before the deadline. Communication was 10/10.",
     source: "Google review (5-star)",
+    date: "Jul 2026",
   },
   {
     slug: "dj-tee",
@@ -166,10 +170,11 @@ export const clientStories: ClientStory[] = [
     service: "custom-web-apps",
     rating: 5,
     quote:
-      "I've had a really positive experience working with OCTANSOFT on building my platform. From the start, both Fuad and Huzaifah have been professional, responsive, and committed to bringing my vision to life. Highly recommend OCTANSOFT to anyone looking for a reliable development team",
+      "I’ve had a really positive experience working with OCTANSOFT on building my platform. From the start, both Fuad and Huzaifah have been professional, responsive, and committed to bringing my vision to life. They’ve taken the time to understand the project properly, communicate updates clearly, and continue pushing things forward with care and attention to detail.\n\nBuilding something from scratch always comes with moving parts & isn’t easy but I genuinely appreciate the effort, patience, and work ethic they’ve shown throughout. Excited to keep working with the team and see the final product come to life. Highly recommend OCTANSOFT to anyone looking for a reliable development team 🌟",
     pullQuote:
       "Both Fuad and Huzaifah have been professional, responsive, and committed to bringing my vision to life.",
     source: "Google review (5-star)",
+    date: "Apr 2026",
   },
   {
     slug: "waleed-amir",
@@ -177,9 +182,10 @@ export const clientStories: ClientStory[] = [
     service: "website-development",
     rating: 5,
     quote:
-      "Excellent service, very professional team, made my vision come true for my website. Will definitely use their services again",
+      "Excellent service, very professional team, made my vision come true for my website. Will definitely use their services again 💫",
     pullQuote: "Made my vision come true for my website.",
     source: "Google review (5-star)",
+    date: "2024",
   },
   {
     slug: "ahmed-asim",
@@ -190,6 +196,7 @@ export const clientStories: ClientStory[] = [
       "Highly recommended, really a professional work and a professional team. They are expert in their work. Will definitely use their services again",
     pullQuote: "Really professional work and a professional team.",
     source: "Google review (5-star)",
+    date: "2024",
   },
   {
     slug: "hamza-javaid",
@@ -199,7 +206,35 @@ export const clientStories: ClientStory[] = [
     quote: "Excellent work experience with your thanks for providing our website on time",
     pullQuote: "Providing our website on time.",
     source: "Google review (5-star)",
+    date: "2024",
+  },
+  {
+    slug: "salman-ashraf",
+    name: "Salman Ashraf",
+    service: "website-development",
+    rating: 5,
+    quote: "Excellent service form octansoft. Highly recommended ❣️",
+    pullQuote: "Excellent service. Highly recommended.",
+    source: "Google review (5-star)",
+    date: "2024",
+  },
+  {
+    slug: "hassan-gill",
+    name: "Hassan Gill",
+    service: "website-development",
+    rating: 5,
+    quote: "Highly Recommended pure professionals",
+    pullQuote: "Pure professionals.",
+    source: "Google review (5-star)",
+    date: "2024",
   },
 ];
+
+/** The Google Business Profile, as it stands (checked 16 Dec 2026). Update when new reviews come in. */
+export const googleProfile = {
+  rating: "4.6",
+  count: 9,
+  url: "https://share.google/CgIKwnIjFtw7yyC5B",
+};
 
 export const featuredStorySlug = "tyrell";

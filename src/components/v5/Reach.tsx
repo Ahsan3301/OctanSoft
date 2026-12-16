@@ -21,7 +21,7 @@ const places = [
 const facts = [
   { v: "1500+", l: "Websites delivered" },
   { v: "4", l: "Markets: USA, UK, Canada, UAE" },
-  { v: "5.0", l: "Google rating, every review public" },
+  { v: "4.6", l: "Google rating from 9 public reviews" },
 ];
 
 function time(tz: string, d: Date) {

@@ -34,7 +34,7 @@ export function Hero() {
         <div className="h5-copy">
           <p className="h5-proof">
             <span className="h5-stars" aria-hidden="true">★★★★★</span>
-            Rated 5.0 by every client on Google
+            Rated 4.6 on Google from 9 reviews
           </p>
           <h1>Websites and software that ship.</h1>
           <p className="h5-lead">
