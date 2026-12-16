@@ -225,7 +225,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <b>{s.name}</b>
                 <span>{s.outcome}</span>
                 <span>
-                  From {s.priceFrom} <span aria-hidden="true">→</span>
+                  {s.priceFrom.startsWith("$") ? `From ${s.priceFrom}` : s.priceFrom} <span aria-hidden="true">→</span>
                 </span>
               </Link>
             ))}

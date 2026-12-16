@@ -56,7 +56,7 @@ const talk = [
   "Weekly demo: working software, not status theatre",
   "Written changelog after every demo",
   "Same-day notice if anything slips, with the new date",
-  "Lahore hours overlap Europe and the Gulf, and mornings with the US east coast",
+  "Our hours overlap the UK and the UAE, and mornings in the USA and Canada",
 ];
 
 export default function ProcessPage() {

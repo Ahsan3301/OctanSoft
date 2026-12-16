@@ -14,10 +14,11 @@ import { useEffect, useRef, useState } from "react";
  * - A live clock shows the time in Lahore and whether the studio is online.
  */
 const items = [
-  { id: "work", label: "Work", page: "/work/" },
-  { id: "services", label: "Services", page: "/services/" },
-  { id: "process", label: "Process", page: "/process/" },
+  { id: "home", label: "Home", page: "/" },
   { id: "reach", label: "About", page: "/about/" },
+  { id: "services", label: "Services", page: "/services/" },
+  { id: "work", label: "Work", page: "/work/" },
+  { id: "process", label: "Process", page: "/process/" },
   { id: "stories", label: "Stories", page: "/client-stories/" },
   { id: "pricing", label: "Pricing", page: "/pricing/" },
   { id: "insights", label: "Insights", page: "/insights/" },
@@ -65,7 +66,7 @@ export function Dock() {
     return () => clearInterval(id);
   }, []);
 
-  const current = items.find((i) => path.startsWith(i.page))?.id ?? null;
+  const current = items.find((i) => (i.page === "/" ? path === "/" : path.startsWith(i.page)))?.id ?? null;
 
   // Marker under the current item, measured against the horizon line.
   useEffect(() => {

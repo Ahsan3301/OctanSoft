@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Horizon } from "@/components/v5/Horizon";
 import { Reach } from "@/components/v5/Reach";
 import Link from "next/link";
@@ -13,7 +12,7 @@ import { site } from "@/content/site";
 export const metadata = pageMetadata({
   title: "About OctanSoft | Software & Design Studio in Lahore",
   description:
-    "OctanSoft is a Lahore software and design studio shipping websites, web apps and SaaS for clients in the US, UK, Europe and the Gulf. Fixed prices, weekly demos, honest answers.",
+    "OctanSoft is a Lahore software and design studio shipping websites, web apps and SaaS for clients in the USA, UK, Canada and the UAE. Fixed prices, weekly demos, honest answers.",
   path: "/about/",
 });
 
@@ -44,7 +43,7 @@ const principles = [
 
 const facts = [
   { value: "Live", label: "Client sites, open to inspection" },
-  { value: String(googleReviews.length), label: "Five-star Google reviews" },
+  { value: "1500+", label: "Websites delivered" },
   { value: "24h", label: "Reply promise" },
   { value: "30 days", label: "Fix window after launch" },
 ];
@@ -67,15 +66,15 @@ export default function AboutPage() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-hero hz-host" data-hz="about">
         <Horizon id="about" />
-        <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.2fr_1fr]">
+        <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr]">
           <div className="min-w-0">
             <p className="rise kicker">About OctanSoft</p>
             <h1 className="font-display rise rise-1 mt-5 text-h1 font-semibold tracking-[-0.03em] text-white">
-              A small Lahore studio that <span className="g">answers the phone.</span>
+              A small professional team that <span className="g">answers the phone.</span>
             </h1>
             <p className="rise rise-2 mt-6 max-w-xl text-lead leading-relaxed text-[#c6d2e6]">
-              We build websites, custom web apps and SaaS for clients in the US, UK, Europe and the
-              Gulf. You talk to the people doing the work, and the price is fixed before we start.
+              We build websites, custom web apps and SaaS for clients in the USA, UK, Canada and the
+              UAE. You talk to the people doing the work, and the price is fixed before we start.
             </p>
             <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
               <Link href="/contact/" className="btn btn-grad cut">
@@ -85,17 +84,6 @@ export default function AboutPage() {
                 See the work
               </Link>
             </div>
-          </div>
-          <div className="rise rise-2 cut bg-card-2 p-2 [--cut:28px]">
-            <Image
-              src="/images/brand/team-office.webp"
-              alt="The OctanSoft studio in Lahore"
-              width={1400}
-              height={583}
-              priority
-              sizes="(max-width: 1024px) 100vw, 560px"
-              className="cut aspect-[16/10] w-full object-cover [--cut:22px]"
-            />
           </div>
         </div>
       </section>
@@ -107,7 +95,7 @@ export default function AboutPage() {
             light
             index="How we run"
             title="Same routine on every project."
-            lead="Pakistan time overlaps a full working day with Europe and the Gulf, and the morning with the US east coast. Questions get answered the same day."
+            lead="Our hours overlap a full working day with the UK and the UAE, and the morning in the USA and Canada. Questions get answered the same day."
           />
           <div className="reveal space-y-5 text-lead leading-relaxed text-[#5d5c68]">
             <p>
@@ -179,6 +167,7 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
+            <Link href="/team/" className="tlink mt-8 inline-block">Meet the team <span aria-hidden="true">→</span></Link>
           </div>
           <figure className="reveal cut m-0 bg-navy p-7 [--cut:30px] sm:p-10">
             <blockquote className="font-display text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-[1.25] tracking-[-0.02em] text-white">

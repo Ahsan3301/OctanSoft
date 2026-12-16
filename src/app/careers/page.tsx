@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 export const metadata = pageMetadata({
   title: "Careers | OctanSoft",
   description:
-    "Work at OctanSoft, a Lahore software and design studio shipping for clients in the US, UK, Europe and the Gulf. Current openings and how to apply speculatively.",
+    "Work at OctanSoft, a Lahore software and design studio shipping for clients in the USA, UK, Canada and the UAE. Current openings and how to apply speculatively.",
   path: "/careers/",
 });
 
@@ -40,7 +40,7 @@ const howWeWork = [
   "Weekly client demos: you present your own work",
   "Fixed-price scopes, so projects end instead of drifting",
   "Staging links and written changelogs as daily habits",
-  "Client hours across Europe, the Gulf and US mornings",
+  "Client hours across the UK, the UAE and North American mornings",
 ];
 
 export default function CareersPage() {
@@ -68,8 +68,8 @@ export default function CareersPage() {
             Build work clients <span className="g">actually use.</span>
           </h1>
           <p className="rise rise-2 mt-6 max-w-2xl text-lead leading-relaxed text-[#c6d2e6]">
-            We are a small Lahore studio shipping websites, web apps and SaaS for clients in the US,
-            UK, Europe and the Gulf. Design and build sit in one team, and clients talk to the
+            We are a small professional team shipping websites, web apps and SaaS for clients in the
+            USA, UK, Canada and the UAE. Design and build sit in one team, and clients talk to the
             people doing the work.
           </p>
           <div className="rise rise-3 mt-9 flex flex-wrap gap-3">

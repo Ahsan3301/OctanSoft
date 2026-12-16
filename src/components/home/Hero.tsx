@@ -38,7 +38,7 @@ export function Hero() {
           </p>
           <h1>Websites and software that ship.</h1>
           <p className="h5-lead">
-            A Lahore studio building WordPress sites, web apps and SaaS for brands in the US, UK, Europe and the Gulf,
+            A Lahore studio building WordPress sites, web apps and SaaS for brands in the USA, UK, Canada and the UAE,
             and the quiet build team behind agencies. One fixed price, agreed in writing before we start.
           </p>
           <div className="h5-ctas">

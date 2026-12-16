@@ -11,8 +11,8 @@ type Status =
   | { kind: "error"; message: string };
 
 const budgets = [
-  "Under $2,400",
-  "$2,400 – $7,500",
+  "$500 – $2,500",
+  "$2,500 – $7,500",
   "$7,500 – $20,000",
   "Over $20,000",
   "Monthly retainer",

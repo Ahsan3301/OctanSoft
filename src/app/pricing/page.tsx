@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 export const metadata = pageMetadata({
   title: "Pricing | OctanSoft",
   description:
-    "OctanSoft pricing starts at $2,400 for a marketing site, $7,500 for a product build and $3,200/month for white-label delivery. Fixed price in writing after scoping.",
+    "OctanSoft pricing starts at $500 for a basic website and $7,500 for a product build; white-label is priced on a call for delivery. Fixed price in writing after scoping.",
   path: "/pricing/",
 });
 
@@ -75,8 +75,8 @@ export default function PricingPage() {
         <div className="wrap">
           <PricingCards />
           <p className="ip-note-sm rv">
-            Starting points assume the scope described. A six-page site with standard integrations
-            lands at the Launch figure. Custom product work is scoped per build. Either way, the
+            Starting points assume the scope described. A basic site starts at $500; more pages,
+            integrations and custom design move the number up, in writing, before work starts. Custom product work is scoped per build. Either way, the
             price you sign is the price you pay for that scope.
           </p>
         </div>

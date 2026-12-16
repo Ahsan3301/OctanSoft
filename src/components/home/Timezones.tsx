@@ -12,7 +12,7 @@ const rows = [
   { k: "Team behind it", free: "One person", us: "Designers, developers and QA", big: "A full team" },
   { k: "Code and hosting", free: "Often in their accounts", us: "Yours from the first commit", big: "Varies by contract" },
   { k: "After launch", free: "Best effort", us: "30-day fix window included", big: "Paid retainer" },
-  { k: "Typical site budget", free: "$800 to $2,000", us: "From $2,400", big: "$15,000 and up" },
+  { k: "Typical site budget", free: "$800 to $2,000", us: "From $500", big: "$15,000 and up" },
 ];
 
 export function Timezones() {

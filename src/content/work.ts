@@ -24,6 +24,8 @@ export type Project = {
   featured?: boolean;
   /** Full-length desktop and mobile captures for the device mockups. */
   shots?: { d: string; m?: string };
+  /** Large custom builds (platforms, booking, dashboards): led with across the site. */
+  custom?: boolean;
 };
 
 export const projects: Project[] = [
@@ -220,6 +222,28 @@ export const projects: Project[] = [
       "\"The museum of possibilities\": ready-made film and photo sets with character, bookable by creators, plus production design and memberships.",
     featured: true,
   },
+  {
+    slug: "atlas-fireplace",
+    name: "Atlas Fireplaces",
+    sector: "Home services, Michigan",
+    category: "Business website",
+    service: "website-development",
+    liveUrl: "https://atlasfireplace.com/",
+    image: "/images/work/atlas-fireplace.webp",
+    summary:
+      "Gas fireplace repair, installation and maintenance for homeowners across Macomb and Oakland Counties, with service booking from the first screen.",
+  },
+  {
+    slug: "lpb-chauffeurs",
+    name: "LPB Chauffeurs",
+    sector: "Luxury chauffeur service, London",
+    category: "Business website",
+    service: "website-development",
+    liveUrl: "https://lpbchauffeurs.com/",
+    image: "/images/work/lpb-chauffeurs.webp",
+    summary:
+      "A luxury chauffeur service in London: airport transfers, weddings and corporate travel, with call and WhatsApp booking one tap away.",
+  },
 ];
 
 /** Phone capture blocked by a bot check on the client site. */
@@ -229,8 +253,12 @@ const desktopOnly = ["pvs-consult"];
 const captured = [
   "djhub-network", "plethora-farms", "casameza", "pvs-consult", "gobi-overland", "odeeo", "osobniasistent",
   "one-click-bookkeeping", "arlington-auto-care", "eaglesight-foundations", "allexir-365-health",
-  "summerland-pools", "camille-cares",
+  "summerland-pools", "camille-cares", "atlas-fireplace", "lpb-chauffeurs",
 ];
+
+/** The big custom builds. */
+const customBuilds = ["djhub-network", "gobi-overland", "casameza", "pvs-consult", "plethora-farms"];
+for (const p of projects) if (customBuilds.includes(p.slug)) p.custom = true;
 for (const p of projects) {
   if (captured.includes(p.slug))
     p.shots = { d: `/images/v5/dev/${p.slug}-d.webp`, m: desktopOnly.includes(p.slug) ? undefined : `/images/v5/dev/${p.slug}-m.webp` };
@@ -238,8 +266,9 @@ for (const p of projects) {
 
 /** The showcase: the most distinctive builds, in display order. */
 export const showcase = [
-  "djhub-network", "plethora-farms", "casameza", "pvs-consult", "gobi-overland", "odeeo",
-  "osobniasistent", "one-click-bookkeeping", "arlington-auto-care", "eaglesight-foundations", "allexir-365-health",
+  "djhub-network", "gobi-overland", "casameza", "pvs-consult", "plethora-farms", "odeeo",
+  "lpb-chauffeurs", "atlas-fireplace", "osobniasistent", "one-click-bookkeeping", "arlington-auto-care",
+  "eaglesight-foundations", "allexir-365-health",
 ];
 
 // Lists across the site lead with the showcase order.
@@ -465,11 +494,11 @@ export const industries = [
 export const pricing = {
   plans: [
     {
-      name: "Marketing site",
+      name: "Basic website",
       tier: "Launch",
-      price: "$2,400",
-      unit: "/ project",
-      summary: "For a business that needs a site that sells, not a brochure.",
+      price: "$500+",
+      unit: "/ starting from",
+      summary: "For a business that needs a clean, fast site that brings in enquiries.",
       includes: [
         "Up to 6 pages, designed from scratch",
         "CMS so you can edit copy yourself",
@@ -496,8 +525,8 @@ export const pricing = {
     {
       name: "White label retainer",
       tier: "Partner",
-      price: "$3,200",
-      unit: "/ month",
+      price: "Let's talk",
+      unit: "",
       summary: "For agencies that keep winning builds they cannot staff.",
       includes: [
         "Dedicated developer days each month",
@@ -505,7 +534,7 @@ export const pricing = {
         "NDA signed before anything is shared",
         "Scale up or pause with 30 days' notice",
       ],
-      cta: "Talk partnership",
+      cta: "Book a call to discuss",
     },
   ],
 } as const;

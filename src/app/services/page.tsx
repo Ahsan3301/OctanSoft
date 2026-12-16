@@ -46,8 +46,8 @@ export default function ServicesPage() {
         <div className="wrap">
           <IpHead
             kicker="What we do"
-            title={<>Pick the problem. We will <b className="g">name the price.</b></>}
-            sub="Each service page carries its own case study, a client story and a straight line to pricing."
+            title={<>Pick the problem. <b className="g">We build the fix.</b></>}
+            sub="Each service page carries its own case study and a client story. Prices are on the pricing page."
           />
           <ServiceIndex />
           <p className="ip-note rv">

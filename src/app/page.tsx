@@ -15,7 +15,7 @@ import { Insights } from "@/components/home/Insights";
 export const metadata = pageMetadata({
   title: "OctanSoft | WordPress & SaaS Builds for Brands That Outgrew Templates",
   description:
-    "OctanSoft is a Lahore studio building WordPress sites, custom web apps and SaaS for brands in the US, UK, Europe and the Gulf, and the white-label build team for agencies. Fixed price in writing.",
+    "OctanSoft is a Lahore studio building WordPress sites, custom web apps and SaaS for brands in the USA, UK, Canada and the UAE, and the white-label build team for agencies. Fixed price in writing.",
   path: "/",
 });
 

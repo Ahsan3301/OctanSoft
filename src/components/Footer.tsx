@@ -14,6 +14,7 @@ const companyLinks = [
   ["Work", "/work/"],
   ["Client stories", "/client-stories/"],
   ["Pricing", "/pricing/"],
+  ["Team", "/team/"],
   ["Careers", "/careers/"],
 ] as const;
 
@@ -26,7 +27,7 @@ export function Footer() {
           <div>
             <Logo />
             <p style={{ marginTop: 18, maxWidth: 300 }}>
-              Websites, web apps and SaaS, built in Lahore for clients in the US, UK, Europe and the Gulf.
+              Websites, web apps and SaaS, built in Lahore for clients in the USA, UK, Canada and the UAE.
             </p>
           </div>
           <div>

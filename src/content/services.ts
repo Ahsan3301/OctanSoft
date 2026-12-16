@@ -28,7 +28,7 @@ export const services: Service[] = [
   {
     slug: "website-development",
     name: "Website development",
-    priceFrom: "$2,400",
+    priceFrom: "$500+",
     timeline: "3–5 weeks",
     image: "/images/work/arlington-auto-care.webp",
     outcome: "A site that sends enquiries, not a brochure that sits there.",
@@ -125,7 +125,7 @@ export const services: Service[] = [
   {
     slug: "white-label-development",
     name: "White label development",
-    priceFrom: "$3,200/mo",
+    priceFrom: "Book a call",
     timeline: "Starts in days",
     image: "/images/work/ironclad-cases.webp",
     outcome: "Your agency's silent build team, under your brand.",

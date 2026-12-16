@@ -20,6 +20,8 @@ const map = {
   "plethora-farms": "plethorafarms",
   "pvs-consult": "pvsconsult",
   casameza: "casamezamtl",
+  "atlas-fireplace": "atlasfireplace",
+  "lpb-chauffeurs": "lpbchauffeurs",
 };
 const src = "captures/";
 const out = "public/images/v5/dev/";

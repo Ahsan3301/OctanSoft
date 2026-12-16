@@ -25,7 +25,7 @@ const articleFaqs = [
   },
   {
     q: "How much does each option really cost over three years?",
-    a: "A template site typically costs a few hundred dollars to launch, then template and plugin subscriptions, plus a rebuild when you outgrow it. A custom marketing site starts around $2,400 with us and then costs hosting and small updates. The template is cheaper in year one. The custom build usually wins by year three if the site drives real enquiries.",
+    a: "A template site typically costs a few hundred dollars to launch, then template and plugin subscriptions, plus a rebuild when you outgrow it. A basic site starts at $500 with us, a fully custom one costs more, and then costs hosting and small updates. The template is cheaper in year one. The custom build usually wins by year three if the site drives real enquiries.",
   },
 ];
 
@@ -37,7 +37,7 @@ const rows: [string, string, string][] = [
   ["Security", "Smaller attack surface, fewer moving parts", "Every plugin is another door to patch"],
   ["Maintenance", "Fewer updates; edits through a CMS walkthrough", "Theme and plugin updates, compatibility risk"],
   ["Conversion fit", "Funnels shaped to your exact sales process", "Generic funnels you bend toward your process"],
-  ["Upfront cost", "Higher: from $2,400 with us", "Lower: template plus your time"],
+  ["Upfront cost", "From $500 with us, more for custom design", "Lower: template plus your time"],
   ["Time to launch", "About four weeks", "Days to a few weeks"],
 ];
 
@@ -190,7 +190,7 @@ export default function ArticlePage() {
           plugins, your time fighting layout limits, and usually a rebuild
           when the business outgrows the theme. Custom costs: the build, then
           hosting and small updates, with a CMS your team edits after a
-          walkthrough. Our marketing sites start at $2,400. If your site
+          walkthrough. Our basic sites start at $500. If your site
           brings in even a handful of customers a month, that figure disappears
           into revenue quickly. If it brings none, no build quality will save
           it, and the cheaper experiment was correct.

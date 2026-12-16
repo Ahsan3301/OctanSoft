@@ -10,7 +10,7 @@ export const site = {
   url: "https://octansoft.com",
   tagline: "Websites, web apps and SaaS that actually ship",
   description:
-    "OctanSoft designs and builds websites, custom web apps and SaaS products from Lahore for clients in the US, UK, Europe and the Gulf. Fixed price in writing, staging link from day one, code you own from the first commit.",
+    "OctanSoft designs and builds websites, custom web apps and SaaS products from Lahore for clients in the USA, UK, Canada and the UAE. Fixed price in writing, staging link from day one, code you own from the first commit.",
   locale: "en_US",
   city: "Lahore, Pakistan",
   // CONFIRM: WP address text is garbled; sigma draft said Gulberg III.

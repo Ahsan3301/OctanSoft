@@ -20,10 +20,12 @@ export function Logo({ tone = "ink" }: { tone?: "ink" | "cream" }) {
 }
 
 const links = [
+  { label: "About", href: "/about/" },
   { label: "Services", href: "/services/" },
   { label: "Work", href: "/work/" },
-  { label: "How we work", href: "/process/" },
-  { label: "For agencies", href: "/services/white-label-development/" },
+  { label: "Process", href: "/process/" },
+  { label: "Stories", href: "/client-stories/" },
+  { label: "Pricing", href: "/pricing/" },
   { label: "Insights", href: "/insights/" },
 ] as const;
 
@@ -65,7 +67,7 @@ export function Header() {
         <div className="wrap site-nav">
           <Logo />
           <nav className="site-links" aria-label="Primary">
-            {links.map((item) => (
+            {[{ label: "Home", href: "/" }, ...links].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -106,8 +108,8 @@ export function Header() {
                   </svg>
                 </button>
               </div>
-              {[...links, { label: "Client stories", href: "/client-stories/" }, { label: "Pricing", href: "/pricing/" }, { label: "About", href: "/about/" }].map((item) => {
-                const active = pathname.startsWith(item.href);
+              {[{ label: "Home", href: "/" }, ...links].map((item) => {
+                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}

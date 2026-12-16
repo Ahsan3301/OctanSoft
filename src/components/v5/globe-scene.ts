@@ -120,8 +120,9 @@ export function createGlobe(opts: {
   });
 
   // Base orientation: face the midpoint between London and Lahore, tilted a little.
-  const baseLon = 38;
-  const baseLat = 28;
+  // Face the North Atlantic, tilted north, so North America, the UK, the UAE and Lahore all sit on the visible side.
+  const baseLon = 0;
+  const baseLat = 38;
   const baseY = -THREE.MathUtils.degToRad(baseLon + 90);
   const baseX = THREE.MathUtils.degToRad(baseLat);
 

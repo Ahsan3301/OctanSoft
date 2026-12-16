@@ -15,7 +15,7 @@ const stats = [
   { v: REVENUE, grad: true, h: "Billed to clients", p: "Repeat work from founders and agencies.", cta: "See the work →", href: "/work/" },
   { v: String(projects.length), h: "Products shipped", p: "Sites, platforms and apps, all live.", cta: "Case studies →", href: "/work/" },
   { v: avgRating, h: "Google rating", p: "Every review public, every name real.", cta: "Read reviews →", href: "/client-stories/" },
-  { v: String(REGIONS_SERVED), h: "Markets served", p: "US, UK, Europe and the Gulf.", cta: "About us →", href: "/about/" },
+  { v: String(REGIONS_SERVED), h: "Markets served", p: "USA, UK, Canada and the UAE.", cta: "About us →", href: "/about/" },
 ];
 
 export function Numbers() {

@@ -13,15 +13,15 @@ import { projects } from "@/content/work";
  */
 const hub = { name: "Lahore", tz: "Asia/Karachi", x: 61.03, y: 71.14, lat: 31.55, lon: 74.34 };
 const places = [
-  { name: "Gulf", city: "Dubai", tz: "Asia/Dubai", lat: 25.2, lon: 55.27, x: 51.24, y: 77.79 },
-  { name: "Europe", city: "Prague", tz: "Europe/Prague", lat: 50.08, lon: 14.44, x: 37.25, y: 55.29 },
+  { name: "UAE", city: "Dubai", tz: "Asia/Dubai", lat: 25.2, lon: 55.27, x: 51.24, y: 77.79 },
+  { name: "Canada", city: "Toronto", tz: "America/Toronto", lat: 43.65, lon: -79.38, x: 25, y: 57, edge: true, flip: true },
   { name: "UK", city: "London", tz: "Europe/London", lat: 51.5, lon: -0.13, x: 34.27, y: 53.83, flip: true },
-  { name: "US", city: "New York", tz: "America/New_York", lat: 40.7, lon: -74.0, x: 26, y: 62, edge: true, flip: true },
+  { name: "USA", city: "New York", tz: "America/New_York", lat: 40.7, lon: -74.0, x: 26, y: 62, edge: true, flip: true },
 ];
 
 const facts = [
   { v: String(projects.filter((p) => p.liveUrl).length), l: "Products shipped and live" },
-  { v: "4", l: "Markets, from Texas to Dubai" },
+  { v: "4", l: "Markets: USA, UK, Canada, UAE" },
   { v: "5.0", l: "Google rating, every review public" },
 ];
 
@@ -151,7 +151,7 @@ export function Reach() {
         <div className="reach-copy">
           <h2>Built in Lahore. Live in four markets.</h2>
           <p>
-            Lahore overlaps a full working day with the Gulf and Europe and the start of the US day. Calls happen in
+            Our day overlaps fully with the UK and the UAE, and with the start of the day in the USA and Canada. Calls happen in
             your hours; the build carries on in ours.
           </p>
           <dl className="reach-facts">

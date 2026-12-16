@@ -83,11 +83,6 @@ export default function ContactPage() {
                   </li>
                 ))}
                 <li>
-                  <p className={label}>Studio</p>
-                  <p className="text-lg font-semibold text-white">{site.address}</p>
-                  <p className="text-sm text-muted">Hours overlap Europe, the Gulf and US mornings.</p>
-                </li>
-                <li>
                   <p className={label}>Elsewhere</p>
                   <p className="flex flex-wrap gap-x-5 gap-y-1">
                     {site.socials.map((s) => (
