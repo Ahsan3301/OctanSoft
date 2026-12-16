@@ -4,6 +4,7 @@ import { Parallax } from "@/components/v5/Parallax";
 import { Dock } from "@/components/v5/Dock";
 import "./globals.css";
 import "./v5.css";
+import "./v5-inner.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
