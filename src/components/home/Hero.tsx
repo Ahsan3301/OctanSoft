@@ -32,10 +32,6 @@ export function Hero() {
 
       <div className="wrap h5-grid">
         <div className="h5-copy">
-          <p className="h5-proof">
-            <span className="h5-stars" aria-hidden="true">★★★★★</span>
-            Rated 4.6 on Google from 9 reviews
-          </p>
           <h1>Websites and software that ship.</h1>
           <p className="h5-lead">
             A small professional team building custom platforms, web apps and websites for brands in the USA, UK,
