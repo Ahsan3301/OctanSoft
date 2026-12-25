@@ -103,7 +103,7 @@ export const services: Service[] = [
     name: "Branding & identity",
     priceFrom: "Fixed quote",
     timeline: "2–4 weeks",
-    image: "/images/work/forkis.webp",
+    image: "/images/work/osobniasistent.webp",
     outcome: "An identity system your next designer can pick up without guessing.",
     description:
       "Logo, type, colour and the rules that hold them together, delivered as a system: guidelines, asset library and templates. Built to survive contact with real marketing, not just a launch-day mockup.",

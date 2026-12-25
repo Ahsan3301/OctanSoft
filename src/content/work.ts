@@ -246,14 +246,14 @@ export const projects: Project[] = [
   },
 ];
 
-/** Phone capture blocked by a bot check on the client site. */
-const desktopOnly = ["pvs-consult"];
+/** Site is offline, so only its desktop still survives. */
+const desktopOnly = ["forkis"];
 
 /** Projects with full desktop + mobile captures (scripts/optimize-shots.mjs). */
 const captured = [
   "djhub-network", "plethora-farms", "casameza", "pvs-consult", "gobi-overland", "odeeo", "osobniasistent",
   "one-click-bookkeeping", "arlington-auto-care", "eaglesight-foundations", "allexir-365-health",
-  "summerland-pools", "camille-cares", "atlas-fireplace", "lpb-chauffeurs",
+  "summerland-pools", "camille-cares", "atlas-fireplace", "lpb-chauffeurs", "ironclad-cases", "callvix", "forkis",
 ];
 
 /** The big custom builds. */

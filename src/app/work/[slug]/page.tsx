@@ -139,7 +139,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             )}
             <figcaption className="mx-auto mt-5 max-w-[1100px] text-sm text-body">
-              {project.name}: {project.shots ? "desktop and phone. Hover, or scroll past on a phone, to see the full pages." : project.imageFull ? "the full page, scroll inside the frame." : project.liveUrl ? "live homepage." : "archived homepage, as delivered."}{" "}
+              {project.name}: {!project.liveUrl ? "archived homepage, as delivered." : project.shots ? "desktop and phone. Hover, or scroll past on a phone, to see the full pages." : project.imageFull ? "the full page, scroll inside the frame." : project.liveUrl ? "live homepage." : "archived homepage, as delivered."}{" "}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}

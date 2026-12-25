@@ -41,7 +41,7 @@ export function Devices({ slug, priority = false, size = "md" }: { slug: string;
   }, []);
 
   if (!p?.shots) return null;
-  const domain = p.liveUrl?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") ?? "";
+  const domain = p.liveUrl?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") ?? `${slug}.com`;
 
   return (
     <div ref={ref} className={`dv dv-${size}${p.shots.m ? "" : " dv-solo"}`}>
