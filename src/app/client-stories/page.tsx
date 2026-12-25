@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { GoogleReviewsWall } from "@/components/GoogleReview";
-import { FilmFacade, Stars } from "@/components/FilmFacade";
+import { FilmFacade } from "@/components/FilmFacade";
 import { Reveal } from "@/components/home/Reveal";
 import { V4Cta, V4Head, V4Hero } from "@/components/v4/work-parts";
 import { JsonLd } from "@/components/JsonLd";
@@ -68,15 +68,7 @@ export default function ClientStoriesPage() {
         kicker="Client stories"
         title={<>Hear it from the people <span className="g">who paid us.</span></>}
         lead="Two kinds of proof, kept apart because they come from different places: stories clients recorded for us, and written Google reviews. Each one is labelled for what it is."
-      >
-        <p className="rv mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" style={{ color: "#c6d2e6" }}>
-          <span style={{ ["--tw-text-opacity" as string]: 1 }}><Stars /></span>
-          <span>
-            Rated <span className="font-semibold text-white">{googleProfile.rating} on Google</span> from {googleProfile.count} reviews,
-            the written ones quoted exactly
-          </span>
-        </p>
-      </V4Hero>
+      />
 
       <section className="cv-auto cv-stories dark" style={{ background: "var(--deep)", padding: "120px 0" }}>
         <div className="wrap">
@@ -114,9 +106,10 @@ export default function ClientStoriesPage() {
             <div className="rv cut bg-pale p-6 sm:p-10" style={{ ["--cut" as string]: "30px" }}>
               <h2 style={{ fontSize: "clamp(26px,2.8vw,34px)" }}>Want to check these reviews <b>yourself?</b></h2>
               <p className="mt-4 leading-relaxed text-body">
-                These reviews live on Google under our business profile. Search OctanSoft on Google Maps, or
-                ask us and we will point you to the exact reviews and, with permission, introduce you to a
-                past client for a reference call.
+                Every review above sits on our{" "}
+                <a className="tlink" href={googleProfile.url} target="_blank" rel="noopener noreferrer">Google Business Profile</a>.
+                If you want more, ask us and, with permission, we will introduce you to a past client for a
+                reference call.
               </p>
               <Link href="/contact/" className="btn btn-navy cut mt-6">
                 Ask us for references <span className="arr">→</span>
@@ -140,7 +133,8 @@ export default function ClientStoriesPage() {
       </section>
 
       <V4Cta
-        title={<>Your story could be<br />the next one here.</>}
+        variant="card"
+        title={"Your story could be the next one here."}
         lead="Tell us what you are building. We reply within one working day, and we will happily connect you with a past client before you commit to anything."
       />
       </div>

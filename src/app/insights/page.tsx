@@ -80,7 +80,8 @@ export default function InsightsPage() {
         </div>
       </section>
       <V4Cta
-        title={<>Tell us what you<br />are building.</>}
+        variant="card"
+        title={"Tell us what you are building."}
         lead="A few lines is enough. We reply within one working day with next steps, or an honest no if we are not the right fit."
       />
       </div>

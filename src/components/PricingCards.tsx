@@ -53,7 +53,7 @@ export function PricingCards() {
                   <li key={inc}>{inc}</li>
                 ))}
               </ul>
-              <Link href="/contact/" className={`btn cut ${featured ? "btn-grad" : "btn-navy"}`}>
+              <Link href="/contact/" className={`btn cut ${featured ? "btn-grad" : "btn-signal"}`}>
                 {plan.cta} <span className="arr">→</span>
               </Link>
             </article>

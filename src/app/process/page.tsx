@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IpCta, IpHead, IpHero, V4Page } from "@/components/v4/svc-parts";
+import { StageTrack } from "@/components/v5/StageTrack";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { process } from "@/content/services";
@@ -92,11 +93,11 @@ export default function ProcessPage() {
 
       <section className="ip-sec ip-deep dark" style={{ paddingTop: 100 }}>
         <div className="wrap">
-          <ol style={{ listStyle: "none" }}>
+          <StageTrack>
             {process.map((p, i) => (
               <li key={p.stage} className="ip-stage cut rv">
                 <div>
-                  <span className="num g">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="num">{i + 1}</span>
                   <h2>{p.stage}</h2>
                   <p className="when">{p.when}</p>
                 </div>
@@ -111,7 +112,7 @@ export default function ProcessPage() {
                 </div>
               </li>
             ))}
-          </ol>
+          </StageTrack>
         </div>
       </section>
 
@@ -171,6 +172,7 @@ export default function ProcessPage() {
 
       <IpCta
         guarantees={false}
+        variant="card"
         title="Start with stage one."
         lead="A scoping call and a written scope cost you nothing. You leave knowing the price, the timeline and whether we are the right team."
       />

@@ -24,7 +24,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap">
         <div className="fcols">
-          <div>
+          <div className="f-brand">
             <Logo />
             <p style={{ marginTop: 18, maxWidth: 300 }}>
               Websites, web apps and SaaS, built in Lahore for clients in the USA, UK, Canada and the UAE.
@@ -42,7 +42,7 @@ export function Footer() {
               <Link key={href} href={href}>{label}</Link>
             ))}
           </div>
-          <div>
+          <div className="f-talk">
             <h4>Talk to us</h4>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             {site.phones.map((p) => (

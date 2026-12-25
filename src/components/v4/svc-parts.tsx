@@ -84,7 +84,7 @@ export function IpFaq({ faqs }: { faqs: readonly { q: string; a: string }[] }) {
   );
 }
 
-/** Gradient CTA block, same family as the homepage CTA. */
-export function IpCta({ title, lead, guarantees = true }: { title: string; lead: string; guarantees?: boolean }) {
-  return <Dawn title={title} lead={lead} guarantees={guarantees} />;
+/** Closing band for the service, pricing and process pages. */
+export function IpCta({ title, lead, guarantees = true, variant = "steps" }: { title: string; lead: string; guarantees?: boolean; variant?: "steps" | "card" }) {
+  return <Dawn title={title} lead={lead} guarantees={guarantees} variant={variant} />;
 }

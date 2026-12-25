@@ -1,25 +1,30 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { caseStudies, projects } from "@/content/work";
 import { SiteFrame } from "@/components/v4/SiteFrame";
 
-const caseSlugs = new Set(caseStudies.map((c) => c.slug));
+// Custom builds and case studies have their own sections above, so this grid holds the rest.
+const caseSlugs = new Set(caseStudies.map((c) => c.project));
+const rest = projects.filter((p) => !p.custom && !caseSlugs.has(p.slug));
 
-/** Category filter over the full project grid. */
+const groups: Record<string, string[]> = {
+  "Home services": ["eaglesight-foundations", "atlas-fireplace"],
+  "Business services": ["one-click-bookkeeping", "callvix", "lpb-chauffeurs", "osobniasistent"],
+  "Health and care": ["camille-cares", "allexir-365-health"],
+  Media: ["odeeo"],
+};
+const filters = ["All", ...Object.keys(groups)];
+
+/** Sector filter over the projects without a case study. */
 export function WorkFilter() {
-  const sectors = useMemo(
-    () => ["All work", ...Array.from(new Set(projects.map((p) => p.category)))],
-    []
-  );
-  const [active, setActive] = useState("All work");
-  const shown = active === "All work" ? projects : projects.filter((p) => p.category === active);
+  const [active, setActive] = useState("All");
+  const shown = active === "All" ? rest : rest.filter((p) => groups[active].includes(p.slug));
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by type">
-        {sectors.map((s) => (
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by sector">
+        {filters.map((s) => (
           <button
             key={s}
             type="button"
@@ -35,21 +40,20 @@ export function WorkFilter() {
         ))}
       </div>
       <p className="mt-5 text-sm text-body" aria-live="polite">
-        Showing {shown.length} of {projects.length} projects
+        Showing {shown.length} of {rest.length} projects
       </p>
-      <div className="mt-8 grid gap-8 sm:grid-cols-2">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => {
-          const hasCase = caseSlugs.has(p.slug);
-          const href = hasCase ? `/work/${p.slug}/` : p.liveUrl;
+          const href = p.liveUrl;
           const body = (
             <>
               <SiteFrame slug={p.slug} tone="light" />
               <span className="mt-5 block px-1">
                 <span className="block text-sm font-semibold text-body">{p.sector}</span>
-                <span className="mt-1.5 block text-[26px] font-medium text-graphite">{p.name}</span>
+                <span className="mt-1.5 block text-[23px] font-medium text-graphite">{p.name}</span>
                 <span className="mt-2 block max-w-xl leading-relaxed text-body">{p.summary}</span>
                 <span className="tlink mt-4">
-                  {href ? (hasCase ? "Read the case study" : "Visit live site") : "Archived project"}
+                  {href ? "Visit live site" : "Archived project"}
                   {href && <span aria-hidden="true"> →</span>}
                 </span>
               </span>
@@ -62,9 +66,9 @@ export function WorkFilter() {
               className="group cut bg-white p-4 transition-transform duration-300 hover:-translate-y-1 sm:p-5"
             >
               {href ? (
-                <Link href={href} {...(hasCase ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="block">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="block">
                   {body}
-                </Link>
+                </a>
               ) : (
                 <div>{body}</div>
               )}

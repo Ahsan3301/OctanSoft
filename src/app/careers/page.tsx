@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/careers/",
 });
 
-const sectionPad = "mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-[120px]";
+const sectionPad = "wrap py-16 sm:py-[120px]";
 const applyHref = `mailto:${site.email}?subject=${encodeURIComponent("Speculative application — OctanSoft")}`;
 
 const lookFor = [
@@ -62,7 +62,7 @@ export default function CareersPage() {
       <section className="relative overflow-hidden bg-hero hz-host" data-hz="careers">
         <Horizon id="careers" />
         <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-20" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="relative wrap py-16 sm:py-24">
           <p className="rise kicker">Careers</p>
           <h1 className="font-display rise rise-1 mt-5 max-w-5xl text-h1 font-semibold tracking-[-0.03em] text-white">
             Build work clients <span className="g">actually use.</span>
@@ -154,6 +154,7 @@ export default function CareersPage() {
       </section>
 
       <Dawn
+        variant="card"
         title="No listing, still interested?"
         lead="Send live work links and two sentences on your hardest shipped fix. We read every serious application and reply either way."
       />

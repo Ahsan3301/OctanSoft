@@ -64,30 +64,6 @@ function StarRow({ partial = 5 }: { partial?: number }) {
   );
 }
 
-/** A written Google review: reviewer first, as Google shows it, then the text. */
-export function GoogleReview({ story }: { story: ClientStory }) {
-  const meta = [story.role, story.country].filter(Boolean).join(" · ");
-  return (
-    <article
-      id={story.slug}
-      className="rv mb-6 flex break-inside-avoid scroll-mt-28 flex-col rounded-2xl border border-[#dfe5ee] bg-white p-6 shadow-[0_1px_2px_rgba(0,23,77,0.04)] sm:p-7"
-    >
-      <header className="flex items-center gap-3">
-        <ReviewAvatar name={story.name} />
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[16px] font-semibold leading-tight text-[#27272b]">{story.name}</h3>
-          {meta && <p className="mt-0.5 truncate text-[13px] text-[#5d5c68]">{meta}</p>}
-        </div>
-        <GoogleMark />
-      </header>
-      <div className="mt-4">
-        <StarRow />
-      </div>
-      <blockquote className="mt-3 text-[16px] leading-[1.6] text-[#27272b]">{story.quote}</blockquote>
-    </article>
-  );
-}
-
 /**
  * Google reviews, laid out the way Google shows them: the business summary card with the
  * real rating and a link to the profile, then review cards with avatar, date, stars and the

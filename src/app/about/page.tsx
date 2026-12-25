@@ -1,11 +1,11 @@
 import { Horizon } from "@/components/v5/Horizon";
 import { Reach } from "@/components/v5/Reach";
 import Link from "next/link";
+import { SectorCards } from "@/components/v5/SectorCards";
 import { SectionHead } from "@/components/ui";
 import { Dawn } from "@/components/v5/Dawn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import { industries } from "@/content/work";
 import { clientStories } from "@/content/testimonials";
 import { site } from "@/content/site";
 
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   path: "/about/",
 });
 
-const sectionPad = "mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-[120px]";
+const sectionPad = "wrap py-16 sm:py-[120px]";
 const link = "font-semibold text-[#1a4fb0] underline-offset-4 hover:text-navy hover:underline";
 const linkDark = "font-semibold text-blue underline-offset-4 hover:text-cyan hover:underline";
 
@@ -66,7 +66,7 @@ export default function AboutPage() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-hero hz-host" data-hz="about">
         <Horizon id="about" />
-        <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr]">
+        <div className="relative wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1fr]">
           <div className="min-w-0">
             <p className="rise kicker">About OctanSoft</p>
             <h1 className="font-display rise rise-1 mt-5 text-h1 font-semibold tracking-[-0.03em] text-white">
@@ -111,7 +111,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 sm:pb-[120px]">
+        <div className="wrap pb-16 sm:pb-[120px]">
           <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {facts.map((f) => (
               <div key={f.label} className="cut flex flex-col bg-white p-6 [--cut:18px] sm:p-8">
@@ -193,14 +193,7 @@ export default function AboutPage() {
             title="Industries we have actually shipped in."
             lead="Not a list of everything. These are the sectors with live OctanSoft builds behind them."
           />
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {industries.map((i) => (
-              <article key={i.name} className="reveal cut bg-white p-6 [--cut:18px] sm:p-8">
-                <h3 className="font-display text-xl font-semibold text-[#27272b]">{i.name}</h3>
-                <p className="mt-3 leading-relaxed text-[#5d5c68]">{i.detail}</p>
-              </article>
-            ))}
-          </div>
+          <SectorCards layout="rows" />
           <p className="reveal mt-10 max-w-3xl leading-relaxed text-[#5d5c68]">
             Based in {site.address}. Reach us at{" "}
             <a href={`mailto:${site.email}`} className={`${link} inline-block py-2`}>

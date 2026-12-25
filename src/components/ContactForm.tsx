@@ -120,7 +120,7 @@ export function ContactForm() {
           <label htmlFor="cf-email" className={labelClass}>Email</label>
           <input id="cf-email" name="email" type="email" required autoComplete="email" className={`${inputClass} mt-1.5`} placeholder="jane@company.com" />
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor="cf-company" className={labelClass}>Company (optional)</label>
           <input id="cf-company" name="company" autoComplete="organization" className={`${inputClass} mt-1.5`} placeholder="Company Ltd" />
         </div>

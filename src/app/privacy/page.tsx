@@ -52,7 +52,7 @@ export default function PrivacyPage() {
         title="Your data, handled plainly."
         lead="This site exists to win work, not to harvest data. Below is exactly what we collect, why, and what we never do with it."
       />
-      <div className="bg-pale"><div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 sm:px-8 sm:py-[120px] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+      <div className="bg-pale"><div className="wrap grid gap-10 py-16 sm:py-[120px] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav aria-label="On this page">
             <p className="text-sm font-semibold text-[#27272b]">On this page</p>

@@ -487,6 +487,15 @@ export const industries = [
   },
 ] as const;
 
+/** The live site that stands for each sector (white label has none by design). */
+export const industryProof: Record<string, string> = {
+  Automotive: "arlington-auto-care",
+  "Healthcare & care": "camille-cares",
+  "E-commerce & industrial": "ironclad-cases",
+  "Platforms & SaaS": "djhub-network",
+  "Home services": "summerland-pools",
+};
+
 /**
  * Pricing — figures from the client draft, presented as starting points.
  * Client confirmation pending (see confirmation list item 5).

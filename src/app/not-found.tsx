@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <>
       <section className="bg-hero">
-        <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="wrap py-16 sm:py-24">
           <div className="rise max-w-3xl">
             <Kicker>404, page not found</Kicker>
             <h1 className="font-display mt-5 text-h1 font-semibold tracking-[-0.03em] text-white">
@@ -37,7 +37,7 @@ export default function NotFound() {
         </div>
       </section>
       <section className="bg-pale">
-        <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-[120px]">
+        <div className="wrap py-16 sm:py-[120px]">
           <nav aria-label="Recovery links">
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {links.map((l) => (

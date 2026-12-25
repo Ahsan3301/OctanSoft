@@ -2,20 +2,12 @@
 
 import { useState } from "react";
 import { SiteFrame } from "@/components/v4/SiteFrame";
-import { industries } from "@/content/work";
+import { industries, industryProof } from "@/content/work";
 
 /**
  * Industries as an index: hover or focus a sector and the site we built for
  * it appears beside the list. One frame, swapped in place.
  */
-const proof: Record<string, string> = {
-  Automotive: "arlington-auto-care",
-  "Healthcare & care": "allexir-365-health",
-  "E-commerce & industrial": "ironclad-cases",
-  "Platforms & SaaS": "djhub-network",
-  "Home services": "eaglesight-foundations",
-};
-
 export function Industries() {
   const [cur, setCur] = useState(0);
   return (
@@ -43,9 +35,9 @@ export function Industries() {
         </div>
         <div className="ind-show" aria-live="polite">
           {industries.map((x, i) => (
-            <div key={x.name} className={`ind-frame${i === cur ? " is-on" : ""}`} aria-hidden={i !== cur}>
-              {proof[x.name] ? (
-                <SiteFrame slug={proof[x.name]} mode="view" tone="light" />
+            <div key={x.name} className={`ind-frame${i === cur ? " is-on" : i < cur ? " is-past" : ""}`} aria-hidden={i !== cur}>
+              {industryProof[x.name] ? (
+                <SiteFrame slug={industryProof[x.name]} mode="view" tone="light" />
               ) : (
                 <div className="ind-wl">
                   <b>Your name on the front. Our team behind it.</b>

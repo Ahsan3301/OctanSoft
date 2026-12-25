@@ -277,7 +277,8 @@ export default function ArticlePage() {
       </div>
 
       <V4Cta
-        title={<>Not sure which<br />side you are on?</>}
+        variant="steps"
+        title={"Not sure which side you are on?"}
         lead="Book a free scoping call. We will look at your offer, your budget and your traffic, and tell you plainly whether a template or a custom build fits."
       />
       </div>

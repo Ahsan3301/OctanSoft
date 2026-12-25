@@ -14,6 +14,12 @@ const sites = [
   { slug: "plethora-farms", cls: "d3" },
 ];
 
+const platforms = [
+  { slug: "djhub-network", name: "DJ Hub", what: "Booking platform for DJs" },
+  { slug: "gobi-overland", name: "Gobi Overland", what: "Expedition travel platform" },
+  { slug: "casameza", name: "Casameza", what: "Film set booking" },
+];
+
 export function Hero() {
   return (
     <section className="h5 dark">
@@ -45,10 +51,6 @@ export function Hero() {
               See the work
             </Link>
           </div>
-          <dl className="h5-facts">
-            <div><dt>Websites delivered</dt><dd>1500+</dd></div>
-            <div><dt>Custom platforms live</dt><dd>DJ Hub, Gobi Overland, Casameza</dd></div>
-          </dl>
         </div>
 
         <div className="h5-stage" aria-label="Client sites we built">
@@ -58,6 +60,20 @@ export function Hero() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="wrap h5-strip">
+        <p className="h5-count"><b>1500+</b><span>websites delivered</span></p>
+        <ul aria-label="Custom platforms we built">
+          {platforms.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/work/${p.slug}/`}>
+                <b>{p.name}</b>
+                <span>{p.what}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

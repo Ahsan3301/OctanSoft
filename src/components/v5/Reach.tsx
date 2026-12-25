@@ -21,7 +21,7 @@ const places = [
 const facts = [
   { v: "1500+", l: "Websites delivered" },
   { v: "4", l: "Markets: USA, UK, Canada, UAE" },
-  { v: "4.6", l: "Google rating from 9 public reviews" },
+  { v: "24h", l: "Reply promise, any time zone" },
 ];
 
 function time(tz: string, d: Date) {
@@ -83,12 +83,14 @@ export function Reach() {
   }, []);
 
   useEffect(() => {
-    setNow(new Date());
+    // First tick after paint, so the server markup and first client render match
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = setInterval(() => setNow(new Date()), 30000);
     const el = ref.current;
     const io = new IntersectionObserver(([e]) => e.isIntersecting && setOn(true), { threshold: 0.3 });
     if (el) io.observe(el);
     return () => {
+      cancelAnimationFrame(first);
       clearInterval(id);
       io.disconnect();
     };

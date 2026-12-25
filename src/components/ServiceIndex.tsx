@@ -1,3 +1,4 @@
+import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { services } from "@/content/services";
@@ -78,7 +79,7 @@ export function ServiceIndex() {
             </ul>
             <p className="svc-foot">
               <span>{s.timeline}</span>
-              <span className="svc-go">Explore {s.name.toLowerCase()} <span aria-hidden="true">→</span></span>
+              <span className="svc-go">Explore {midSentence(s.name)} <span aria-hidden="true">→</span></span>
             </p>
           </div>
         </Link>

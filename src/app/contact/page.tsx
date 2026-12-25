@@ -52,7 +52,7 @@ export default function ContactPage() {
       <section className="relative overflow-hidden bg-hero hz-host" data-hz="contact">
         <Horizon id="contact" />
         <Image src="/images/bg/edge-alt.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-20" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="relative wrap py-16 sm:py-24">
           <p className="rise kicker">Contact</p>
           <h1 className="font-display rise rise-1 mt-5 max-w-5xl text-h1 font-semibold tracking-[-0.03em] text-white">
             Tell us what you are <span className="g">building.</span>
@@ -64,7 +64,7 @@ export default function ContactPage() {
 
           <div className="rise rise-3 mt-12 grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             <ContactForm />
-            <aside className="cut bg-deep p-6 [--cut:28px] sm:p-9">
+            <aside className="cut bg-deep p-6 [--cut:28px] sm:p-9 lg:sticky lg:top-28">
               <h2 className="font-display text-h3 font-semibold text-white">Direct lines</h2>
               <ul className="mt-6 space-y-5">
                 <li>
@@ -109,7 +109,7 @@ export default function ContactPage() {
 
       {/* WHAT HAPPENS NEXT */}
       <section className="bg-pale">
-        <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-[120px]">
+        <div className="wrap py-16 sm:py-[120px]">
           <p className="reveal kicker">Next</p>
           <h2 className="reveal font-display mt-4 max-w-3xl text-h2 font-semibold tracking-[-0.025em] text-[#27272b]">What happens next.</h2>
           <ol className="mt-12 grid gap-4 md:grid-cols-3">

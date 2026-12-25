@@ -1,11 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { ScrollingShot } from "./ScrollingShot";
-import { site } from "@/content/site";
-import { caseStudies, type Project } from "@/content/work";
-
-const caseSlugs = new Set(caseStudies.map((c) => c.slug));
 
 /** Small section label. */
 export function Kicker({ children }: { children: ReactNode; light?: boolean }) {
@@ -40,43 +33,6 @@ export function SectionHead({
   );
 }
 
-export function CtaBand({
-  title = "Tell us what you are building.",
-  lead = "A few lines is enough. We reply within one working day with next steps, or an honest no if we are not the right fit.",
-}: {
-  title?: string;
-  lead?: string;
-}) {
-  return (
-    <section className="bg-deep py-20 sm:py-[120px]">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="cut relative overflow-hidden bg-[linear-gradient(90deg,#86a5cf_0%,#3d9bff_48%,#6ee7ff_100%)] px-6 py-12 [--cut:44px] sm:px-14 sm:py-16">
-          <div className="relative">
-            <h2 className="font-display max-w-3xl text-display font-semibold tracking-[-0.03em] text-navy">{title}</h2>
-            <p className="mt-5 max-w-2xl text-lead leading-relaxed text-[#0a2a63]">{lead}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/contact/" className="btn btn-navy cut">
-                Book a call <span className="arr">→</span>
-              </Link>
-              <a href={site.whatsapp} target="_blank" rel="noreferrer" className="btn btn-white cut">
-                WhatsApp us instead
-              </a>
-            </div>
-            <ul className="mt-10 grid gap-x-8 gap-y-2 text-sm text-navy sm:grid-cols-2 lg:grid-cols-4">
-              {site.guarantees.map((g) => (
-                <li key={g} className="flex gap-2">
-                  <span aria-hidden="true">+</span>
-                  {g}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function PageHero({
   index,
   title,
@@ -90,7 +46,7 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-line bg-hero">
-      <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+      <div className="wrap py-16 sm:py-24">
         <p className="rise kicker">{index}</p>
         <h1 className="font-display rise rise-1 mt-5 max-w-5xl text-h1 font-semibold tracking-[-0.03em] text-white">{title}</h1>
         {lead && (
@@ -99,55 +55,6 @@ export function PageHero({
         {children}
       </div>
     </section>
-  );
-}
-
-export function WorkCard({ project, priority = false }: { project: Project; priority?: boolean }) {
-  const hasCase = caseSlugs.has(project.slug);
-  const href = hasCase ? `/work/${project.slug}/` : project.liveUrl;
-  const body = (
-    <>
-        {project.imageFull ? (
-          <ScrollingShot
-            src={project.imageFull}
-            alt={`${project.name} website — full-page scrolling preview`}
-            domain={project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : ""}
-            aspect="aspect-[16/10]"
-            priority={priority}
-          />
-        ) : (
-          <span className="work-dim cut relative block aspect-[23/10] overflow-hidden bg-ink-2">
-            <Image
-              src={project.image}
-              alt={`${project.name} website homepage`}
-              width={1280}
-              height={610}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 760px"
-              className="work-img h-full w-full object-contain object-center"
-              priority={priority}
-            />
-          </span>
-        )}
-        <span className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="font-display text-xl font-semibold text-white">{project.name}</span>
-          <span className="data-mono min-w-0 text-slate">{project.sector.toUpperCase()}</span>
-        </span>
-        <span className="mt-1.5 block max-w-xl text-[15px] leading-relaxed text-slate">{project.summary}</span>
-        {!href && (
-          <span className="data-mono mt-2 block text-slate/70">ARCHIVED PROJECT</span>
-        )}
-    </>
-  );
-  return (
-    <article className="group">
-      {href ? (
-        <Link href={href} {...(hasCase ? {} : { target: "_blank", rel: "noreferrer" })} className="block">
-          {body}
-        </Link>
-      ) : (
-        <div>{body}</div>
-      )}
-    </article>
   );
 }
 
@@ -165,42 +72,6 @@ export function FaqList({ faqs }: { faqs: readonly { q: string; a: string }[] })
           <p className="max-w-3xl pb-6 leading-relaxed text-muted">{f.a}</p>
         </details>
       ))}
-    </div>
-  );
-}
-
-export function WordmarkMarquee({ items }: { items: readonly string[] }) {
-  const row = [...items, ...items];
-  return (
-    <div className="marquee overflow-hidden" aria-label="Clients we have shipped for">
-      <div className="marquee-track flex w-max items-center gap-16 pr-16">
-        {row.map((name, i) => (
-          <span
-            key={`${name}-${i}`}
-            className="font-condensed whitespace-nowrap text-xl uppercase tracking-wide text-muted/60"
-            aria-hidden={i >= items.length}
-          >
-            {name}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Credited results ticker for the hero base. */
-export function ProofTicker({ items }: { items: readonly string[] }) {
-  const row = [...items, ...items, ...items, ...items];
-  return (
-    <div className="overflow-hidden border-t border-ink-line" aria-label="Proof points">
-      <div className="ticker-track flex w-max items-center gap-10 py-3 pr-10">
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 whitespace-nowrap text-sm text-muted" aria-hidden={i >= items.length}>
-            {t}
-            <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden="true" />
-          </span>
-        ))}
-      </div>
     </div>
   );
 }

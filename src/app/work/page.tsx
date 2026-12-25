@@ -42,12 +42,11 @@ export default function WorkPage() {
         title={<>Live sites, <span className="g">real businesses.</span></>}
         lead="Our client sites are live right now. Open any of them and judge the work the way their customers do. The case studies tell the full story: the problem, the build decisions, and what shipped. Archived work is labelled as such."
       >
-        <div className="trust rv" style={{ display: "flex", gap: 26, marginTop: 36, fontSize: 14, color: "#9fb2d0", flexWrap: "wrap" }}>
-          <span>{projects.filter((p) => p.custom).length} custom platforms and booking builds</span>
-          <span>{projects.length} projects</span>
-          <span>{caseStudies.length} full case studies</span>
-          <span>Archived work labelled</span>
-        </div>
+        <dl className="hero-facts rv">
+          <div><dd>{projects.filter((p) => p.custom).length}</dd><dt>custom platforms and booking builds</dt></div>
+          <div><dd>{caseStudies.length}</dd><dt>full case studies</dt></div>
+          <div><dd>{projects.length}</dd><dt>projects on this page</dt></div>
+        </dl>
       </V4Hero>
 
       <section className="v5 wk-custom" aria-labelledby="wk-custom-h">
@@ -117,9 +116,9 @@ export default function WorkPage() {
       <section className="cv-auto cv-work-grid" style={{ background: "var(--pale)", padding: "120px 0" }}>
         <div className="wrap">
           <V4Head
-            kicker="All projects"
-            title={<>The <b>full shelf.</b></>}
-            lead="Case-study projects open their story here. The rest link straight to the live client site, because the site itself is the proof."
+            kicker="More projects"
+            title={<>Also live, <b>open any of them.</b></>}
+            lead="The rest link straight to the live client site, because the site itself is the proof."
           />
           <div className="mt-12">
             <WorkFilter />
@@ -133,7 +132,8 @@ export default function WorkPage() {
       </section>
 
       <V4Cta
-        title={<>Your business could be<br />the next live site.</>}
+        variant="sites"
+        title={"Your business could be the next live site."}
         lead="Tell us what you are building. We reply within one working day with a written scope and a fixed price, or an honest no."
       />
     </div>

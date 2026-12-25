@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { IpCta, IpHead, IpHero, V4Page } from "@/components/v4/svc-parts";
 import { ServiceIndex } from "@/components/ServiceIndex";
+import { SectorCards } from "@/components/v5/SectorCards";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { process } from "@/content/services";
-import { industries } from "@/content/work";
 import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
@@ -94,14 +94,7 @@ export default function ServicesPage() {
             title={<>Sectors we have actually <b className="g">shipped in.</b></>}
             sub="Not a list of everything. These are the ones where live client sites already prove the work, so we know the regulations, the integrations and the usual traps."
           />
-          <div className="ip-grid ip-g3">
-            {industries.map((ind) => (
-              <article key={ind.name} className="ip-ind cut rv">
-                <h3>{ind.name}</h3>
-                <p>{ind.detail}</p>
-              </article>
-            ))}
-          </div>
+          <SectorCards />
           <div className="ip-actions">
             <Link href="/work/" className="tlink">
               See the live sites behind each sector <span aria-hidden="true">→</span>

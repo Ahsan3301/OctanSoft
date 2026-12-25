@@ -16,16 +16,7 @@ export function Stars({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-export function formatDuration(totalSeconds: number) {
+function formatDuration(totalSeconds: number) {
   const m = Math.floor(totalSeconds / 60);
   const s = Math.round(totalSeconds % 60);
   return `${m}:${String(s).padStart(2, "0")}`;
@@ -454,42 +445,6 @@ export function FilmFacade({
           <span className="block text-[15px] font-semibold leading-snug text-white">{story.name}</span>
           <span className="mt-0.5 block text-sm leading-snug text-steel">
             {storyMeta(story) || "Google review"}
-          </span>
-        </span>
-      </button>
-      <StoryDialog story={story} open={open} onClose={() => setOpen(false)} />
-    </>
-  );
-}
-
-/**
- * Google review card — written proof, kept visually distinct from the
- * client films: white card, source labelled, full text one click away.
- */
-export function ReviewCard({ story }: { story: ClientStory }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="group flex h-full w-full flex-col rounded-[14px] border border-line bg-panel p-6 text-left transition-colors duration-200 hover:border-primary"
-        aria-haspopup="dialog"
-      >
-        <span className="flex items-center justify-between gap-3">
-          <Stars />
-          <span className="inline-flex rounded-md border border-line-2 px-2.5 py-1 text-[11px] font-semibold text-muted">Google review</span>
-        </span>
-        <span className="client-voice mt-4 line-clamp-4 text-lg leading-relaxed text-text">
-          “{story.quote}”
-        </span>
-        <span className="mt-auto pt-5">
-          <span className="block text-lg font-semibold text-text">{story.name}</span>
-          <span className="mt-1 block text-sm text-muted">
-            {[story.role, story.country].filter(Boolean).join(" · ").toUpperCase()}
-          </span>
-          <span className="mt-3 inline-block text-sm font-semibold text-primary group-hover:text-cyan">
-            Read the full review →
           </span>
         </span>
       </button>

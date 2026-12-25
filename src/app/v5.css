@@ -64,8 +64,6 @@
 .v5 .h5-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
 .v5 .h5-copy { max-width: 620px; transform: translate3d(0, calc(var(--p, 0) * 80px), 0); opacity: calc(1 - var(--p, 0) * 1.2); }
 .v5 .h5 h1 { font-size: clamp(46px, 6vw, 92px); line-height: 0.95; letter-spacing: -0.045em; color: #fff; margin: 18px 0 0; }
-.v5 .h5-proof { display: inline-flex; align-items: center; gap: 10px; color: var(--ice); font-size: 14px; }
-.v5 .h5-stars { color: #fbbc04; letter-spacing: 2px; }
 .v5 .h5-lead { margin-top: 26px; max-width: 520px; color: #b9c8e2; font-size: 18px; line-height: 1.6; }
 .v5 .h5-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .v5 .h5-stage { position: relative; height: 560px; }
@@ -205,7 +203,6 @@
   .v5 .h5-sky, .v5 .h5-planet, .v5 .h5-site, .v5 .h5-copy, .v5 .h5-rim { transform: none !important; opacity: 1 !important; animation: none !important; }
   .v5 .reach-globe path { stroke-dashoffset: 0; transition: none; }
   .v5 .pin { opacity: 1; transition: none; }
-  .dock, .dock-pill { transition: none; }
 }
 .v5 .pin.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 6px), -50%); }
 @media (max-width: 1023px) { .v5 .reach-globe { width: 100%; } }
@@ -432,12 +429,26 @@ a:hover .dv .dv-view img, .dv:hover .dv-view img, .dv.dv-auto .dv-view img { tra
 .case-stage figcaption { color: #9fb3d4 !important; }
 .dv.dv-solo { padding: 0 0 2% 0; }
 
-/* Hero facts: the client's headline numbers */
-.v5 .h5-facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(207, 227, 255, 0.14); max-width: 560px; }
-.v5 .h5-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.v5 .h5-facts dt { font-size: 13px; color: #8ea3c6; }
-.v5 .h5-facts dd { margin: 0; color: #fff; font-family: var(--display); font-size: 17px; letter-spacing: -0.01em; }
-.v5 .h5-facts div:first-child dd { font-size: 34px; letter-spacing: -0.03em; line-height: 1; }
+/* Hero strip: 1500+ and the custom platforms, along the foot of the hero */
+.v5 .h5 { flex-direction: column; justify-content: center; gap: clamp(28px, 4vh, 52px); padding: 104px 0 36px; }
+.v5 .h5 > .wrap { width: 100%; }
+.v5 .h5-strip { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(28px, 4vw, 64px); }
+.v5 .h5-count { display: flex; align-items: center; gap: 14px; color: #dbe6f8; font-size: 15px; line-height: 1.25; }
+.v5 .h5-count b { font-family: var(--display); font-size: clamp(48px, 5vw, 72px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: #fff; }
+.v5 .h5-count span { max-width: 9ch; }
+.v5 .h5-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; overflow: hidden; background: rgba(0, 9, 31, 0.6); border: 1px solid rgba(207, 227, 255, 0.16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.v5 .h5-strip li + li { border-left: 1px solid rgba(207, 227, 255, 0.12); }
+.v5 .h5-strip a { display: grid; gap: 3px; padding: 18px 22px; color: #fff; text-decoration: none; transition: background-color 0.25s; }
+.v5 .h5-strip a:hover { background: rgba(47, 123, 255, 0.24); }
+.v5 .h5-strip a:focus-visible { outline: 2px solid var(--glow); outline-offset: -3px; border-radius: 18px; }
+.v5 .h5-strip a b { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.v5 .h5-strip a span { font-size: 13.5px; color: #b9c8e2; }
+@media (max-width: 1023px) { .v5 .h5-strip { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 600px) {
+  .v5 .h5-strip ul { grid-template-columns: 1fr; }
+  .v5 .h5-strip li + li { border-left: 0; border-top: 1px solid rgba(207, 227, 255, 0.12); }
+  .v5 .h5-strip a { padding: 14px 18px; }
+}
 
 /* Work rail: custom builds lead, larger, tagged */
 .v5 .rail-item.is-custom { width: clamp(340px, 46vw, 720px); }
@@ -475,14 +486,56 @@ a:hover .dv .dv-view img, .dv:hover .dv-view img, .dv.dv-auto .dv-view img { tra
   .v5 .reach-globe::after { background: linear-gradient(to top, var(--ink), transparent 18%) !important; }
 }
 
-/* Hero facts on phones */
-@media (max-width: 600px) {
-  .v5 .h5-facts { gap: 12px 24px; margin-top: 26px; }
-  .v5 .h5-facts div:first-child dd { font-size: 28px; }
-  .v5 .h5-facts dd { font-size: 15px; }
-}
 .v5 .proc-stages > li { opacity: 0.62; }
 @media (max-width: 899px) { .v5 .proc-stages > li { opacity: 1; min-height: 0; padding-bottom: 28px; } }
 /* Comparison: rival columns readable; OctanSoft still leads */
 .v5 .cmp-row .cmp-c:not(.cmp-us) { color: #b3c2dc !important; }
 .v5 .cmp-cols .cmp-c:not(.cmp-us) { color: #dbe5f5 !important; }
+
+/* ===== v5.6 refinements ===== */
+/* Work rail: heading on the page grid, progress line and counter */
+.v5 .rail-pin > .wrap { width: 100%; }
+.v5 .rail-meter { display: flex; align-items: center; gap: 20px; margin-top: 30px; color: #8ea3c6; font-size: 14px; font-variant-numeric: tabular-nums; }
+.v5 .rail-count { white-space: nowrap; }
+.v5 .rail-count b { color: #fff; font-weight: 600; }
+.v5 .rail-line { position: relative; flex: 1; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(207, 227, 255, 0.14); }
+.v5 .rail-line i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(calc(0.125 + var(--rail, 0) * 0.875)); background: linear-gradient(90deg, var(--signal), var(--glow)); }
+
+/* Sectors: the preview glides up from the direction of travel */
+.v5 .ind-show { overflow: visible; }
+.v5 .ind-frame { transform: translate3d(0, 56px, 0) scale(0.96); transition: opacity 0.4s, transform 0.7s var(--out); pointer-events: none; }
+.v5 .ind-frame.is-past { transform: translate3d(0, -56px, 0) scale(0.96); }
+.v5 .ind-frame.is-on { transform: none; pointer-events: auto; }
+.v5 .ind-list button { position: relative; }
+.v5 .ind-list button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--out); }
+.v5 .ind-list button.is-on::after { transform: scaleX(1); }
+.v5 .ind-list button.is-on .ind-name { transform: none; }
+.v5 .ind-list button.is-on .ind-detail { padding-left: 0; }
+@media (prefers-reduced-motion: reduce) { .v5 .ind-frame, .v5 .ind-frame.is-past { transform: none; transition: none; } }
+
+/* Stories on phones: the third film goes wide so no card is left alone */
+@media (max-width: 600px) {
+  .v5 .vgrid .vslot:nth-child(3) { grid-column: 1 / -1; }
+  .v5 .vgrid .vslot:nth-child(3) .vid { aspect-ratio: 4 / 3; }
+}
+
+/* Footer: two link columns on phones instead of one long list */
+@media (max-width: 600px) {
+  .site-footer { padding-top: 48px; }
+  .site-footer .fcols { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .site-footer .f-brand, .site-footer .f-talk { grid-column: 1 / -1; }
+  .site-footer .f-talk { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .site-footer .f-talk h4 { grid-column: 1 / -1; margin-bottom: 8px; }
+  .site-footer .fbot { margin-top: 32px; }
+}
+/* Work rail fits laptop heights: cards size to the space left under the heading */
+@media (min-width: 1024px) {
+  .v5 .rail-pin { padding: 88px 0 28px; }
+  .v5 .rail-track { margin-top: 32px; }
+  .v5 .rail-item:nth-child(even) { margin-top: 22px; }
+  .v5 .rail-item.is-custom { width: clamp(340px, min(46vw, (100svh - 440px) * 1.42), 720px); }
+  .v5 .rail-item { width: clamp(320px, min(40vw, (100svh - 440px) * 1.3), 640px); }
+  .v5 .rail-name { flex-direction: row; align-items: center; gap: 12px; }
+  .v5 .rail-meter { margin-top: 20px; }
+}
+.v5 .ins .post .tlink { justify-self: start; }

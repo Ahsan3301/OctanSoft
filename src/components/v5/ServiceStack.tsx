@@ -1,3 +1,4 @@
+import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { SiteFrame } from "@/components/v4/SiteFrame";
 import { services } from "@/content/services";
@@ -55,7 +56,7 @@ export function ServiceStack() {
                   {c.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
                 <div className="scard-foot">
-                  <Link className="btn btn-grad" href={c.href}>See {c.name.toLowerCase().startsWith("white") ? "white label" : c.name.toLowerCase()} <span className="arr">→</span></Link>
+                  <Link className="btn btn-grad" href={c.href}>See {c.name.toLowerCase().startsWith("white") ? "white label" : midSentence(c.name)} <span className="arr">→</span></Link>
                   {c.price && <span className="scard-price">{c.price.startsWith("$") ? <>From <b>{c.price}</b></> : <b>{c.price}</b>}</span>}
                 </div>
               </div>

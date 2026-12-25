@@ -1,6 +1,6 @@
 import { Dawn } from "@/components/v5/Dawn";
 import { Horizon } from "@/components/v5/Horizon";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 /** v4 navy hero band for the work / stories / insights routes. Render inside `.v4`. */
 export function V4Hero({
@@ -17,13 +17,13 @@ export function V4Hero({
   return (
     <section className="hero dark hz-host" data-hz="v4">
       <Horizon id="v4" />
-      <div className="wrap" style={{ maxWidth: 980 }}>
+      <div className="wrap">
         {kicker && (
           <p className="kicker rv" style={{ color: "var(--cyan)" }}>
             {kicker}
           </p>
         )}
-        <h1 className="rv" style={{ fontSize: "clamp(40px, 5.4vw, 72px)", fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.04, marginTop: 20 }}>
+        <h1 className="rv" style={{ fontSize: "clamp(40px, 5.4vw, 72px)", fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.04, marginTop: 20, maxWidth: 920 }}>
           {title}
         </h1>
         {lead && (
@@ -58,7 +58,7 @@ export function V4Head({
   );
 }
 
-/** Gradient CTA card, same as the homepage close. */
-export function V4Cta({ title, lead }: { title: ReactNode; lead: string }) {
-  return <Dawn title={title} lead={lead} />;
+/** Closing band; `variant` picks one of the endings in Dawn. */
+export function V4Cta(props: ComponentProps<typeof Dawn>) {
+  return <Dawn {...props} />;
 }

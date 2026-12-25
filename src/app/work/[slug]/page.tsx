@@ -295,7 +295,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
 
       <V4Cta
-        title={<>Your project,<br />told this straight.</>}
+        variant="steps"
+        title={"Your project, told this straight."}
         lead="Tell us what you are building. We reply within one working day with a written scope and a fixed price, or an honest no."
       />
       </div>

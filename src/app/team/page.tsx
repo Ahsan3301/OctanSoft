@@ -15,6 +15,21 @@ export const metadata = pageMetadata({
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
 
+/* Placeholder portraits: different hair, shoulders and lean so the row reads as people, not a repeat */
+const hair = [
+  "M69 96c-4-34 12-52 32-52s35 17 30 50c-6-16-16-24-30-24s-26 8-32 26z",
+  "M66 128c-8-52 4-86 34-86s42 34 34 86c-6-10-7-26-8-42-14-2-24-8-30-16-5 10-14 16-22 18 0 16-2 30-8 40z",
+  "M70 88c2-26 14-38 30-38s28 12 30 38c-8-10-18-14-30-14s-22 4-30 14z",
+  "M68 98c-6-32 8-48 24-50-4-14 20-16 17-1 18 3 30 20 23 51-5-16-16-26-32-26s-27 10-32 26z",
+  "M70 84c4-30 44-46 60-22 6 8 4 20 0 32-3-12-8-18-14-20-14 4-32 2-46 10z",
+];
+const bodies = [
+  "M26 252c4-56 34-92 74-92s70 36 74 92z",
+  "M34 252c0-50 26-86 66-86s66 36 66 86z",
+  "M16 252c6-44 30-80 62-88h44c32 8 56 44 62 88z",
+];
+const tilt = ["", "translate(6 4) rotate(-2 100 200)", "translate(-5 8)", "translate(4 0) rotate(2.5 100 200)"];
+
 export default function TeamPage() {
   return (
     <>
@@ -27,7 +42,7 @@ export default function TeamPage() {
 
       <section className="relative overflow-hidden bg-hero hz-host" data-hz="team">
         <Horizon id="team" />
-        <div className="relative mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="relative wrap py-16 sm:py-24">
           <p className="rise kicker">Team</p>
           <h1 className="font-display rise rise-1 mt-5 max-w-4xl text-h1 font-semibold tracking-[-0.03em] text-white">
             The people who build your project.
@@ -76,11 +91,22 @@ export default function TeamPage() {
                           </linearGradient>
                         </defs>
                         <rect width="200" height="250" fill={`url(#rim${i})`} />
-                        <circle cx="100" cy="92" r="38" fill={`url(#body${i})`} stroke="#6ee7ff" strokeOpacity="0.35" />
-                        <path d="M26 250c4-52 36-86 74-86s70 34 74 86z" fill={`url(#body${i})`} stroke="#6ee7ff" strokeOpacity="0.35" />
+                        <g transform={tilt[i % tilt.length]} fill={`url(#body${i})`} stroke="#6ee7ff" strokeOpacity="0.4">
+                          <path d={bodies[i % bodies.length]} />
+                          <rect x="88" y="120" width="24" height="42" rx="10" stroke="none" />
+                          <ellipse cx="100" cy="98" rx="30" ry="36" />
+                          <path d={hair[i % hair.length]} fill="#2f7bff" fillOpacity="0.5" />
+                        </g>
                       </svg>
                     )}
-                    {i === 0 && !m.photo && <span className="tm-mono" aria-hidden="true">{initials(m.name)}</span>}
+                    {i === 0 && !m.photo && (
+                      <>
+                        <span className="tm-mono" aria-hidden="true">{initials(m.name)}</span>
+                        <blockquote className="tm-quote">
+                          “We quote one price, show you staging in week one and hand over everything we build. That&apos;s the whole pitch.”
+                        </blockquote>
+                      </>
+                    )}
                     <span className="tm-chip">{m.role}</span>
                   </div>
                   <div className="tm-cap">
@@ -117,7 +143,7 @@ export default function TeamPage() {
         </section>
       </div>
 
-      <Dawn title="Meet the team on a call." lead="Tell us what you are building. The people who would build it reply within one working day." />
+      <Dawn variant="card" title="Meet the team on a call." lead="Tell us what you are building. The people who would build it reply within one working day." />
     </>
   );
 }
