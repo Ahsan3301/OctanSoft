@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { onScrollFrame } from "@/lib/scroll-frame";
 
 /**
  * The globe returns: Lahore and the markets we ship to, with arcs drawn out
@@ -50,8 +51,9 @@ export function Reach() {
     let handle: { setScroll: (p: number) => void; dispose: () => void } | null = null;
     let dead = false;
     const onScroll = () => {
+      if (!handle) return;
       const r = section.getBoundingClientRect();
-      handle?.setScroll((window.innerHeight - r.top) / (window.innerHeight + r.height) - 0.5);
+      handle.setScroll((window.innerHeight - r.top) / (window.innerHeight + r.height) - 0.5);
     };
     const io = new IntersectionObserver(
       ([e]) => {
@@ -73,11 +75,11 @@ export function Reach() {
       { rootMargin: "600px 0px" },
     );
     io.observe(section);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stop = onScrollFrame(onScroll);
     return () => {
       dead = true;
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      stop();
       handle?.dispose();
     };
   }, []);

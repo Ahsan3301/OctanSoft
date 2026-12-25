@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onScrollFrame } from "@/lib/scroll-frame";
 
 /** Mounts the three.js planet into the hero on capable desktops; the image planet stays as fallback. */
 export function HeroPlanet() {
@@ -27,12 +28,12 @@ export function HeroPlanet() {
     // Let the hero's first paint and entrance finish before pulling in three.js.
     const idle = typeof window.requestIdleCallback === "function";
     const id = idle ? window.requestIdleCallback(() => void start(), { timeout: 1500 }) : window.setTimeout(() => void start(), 600);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stop = onScrollFrame(onScroll);
     hero.addEventListener("pointermove", onMove);
     return () => {
       dead = true;
       if (idle) window.cancelIdleCallback(id); else window.clearTimeout(id);
-      window.removeEventListener("scroll", onScroll);
+      stop();
       hero.removeEventListener("pointermove", onMove);
       h?.dispose();
     };

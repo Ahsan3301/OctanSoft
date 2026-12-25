@@ -2,6 +2,72 @@
 
 import { useEffect, useRef } from "react";
 import { projects } from "@/content/work";
+import posters from "@/content/posters.json";
+
+/** Top slice of a full-length capture (scripts/make-posters.mjs), or the capture itself if it has none. */
+export function poster(full: string): { src: string; width?: number; height?: number } {
+  const size = (posters as unknown as Record<string, [number, number]>)[full];
+  return size ? { src: full.replace(/\.webp$/, "-top.webp"), width: size[0], height: size[1] } : { src: full };
+}
+
+/** True once the image on screen is the whole capture, not just its top slice. */
+export function isFull(img: HTMLImageElement, full: string) {
+  const top = poster(full).height;
+  return !top || img.naturalHeight > top;
+}
+
+/** Runs `load` once the pointer has rested on `host`, so cards that merely scroll past under it load nothing. */
+export function onRest(host: Element, load: () => void) {
+  let t = 0;
+  const enter = () => {
+    const y = window.scrollY;
+    window.clearTimeout(t);
+    // Still scrolling: look again shortly.
+    t = window.setTimeout(() => (window.scrollY === y ? load() : enter()), 160);
+  };
+  const leave = () => window.clearTimeout(t);
+  host.addEventListener("pointerenter", enter);
+  host.addEventListener("pointerleave", leave);
+  if (host.matches(":hover")) enter();
+  return () => {
+    leave();
+    host.removeEventListener("pointerenter", enter);
+    host.removeEventListener("pointerleave", leave);
+  };
+}
+
+/** Swaps an <img> between its top slice and the full capture; the full is decoded before it is shown. */
+export function scrollImage(img: HTMLImageElement, full: string) {
+  const top = poster(full).src;
+  let loader: HTMLImageElement | null = null;
+  return {
+    load() {
+      if (loader || top === full || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const next = (loader = new Image());
+      next.src = full;
+      next.decode().then(
+        () => {
+          if (loader === next) img.src = full;
+        },
+        () => {
+          if (loader === next) loader = null;
+        },
+      );
+    },
+    unload() {
+      loader = null;
+      if (img.getAttribute("src") === top) return;
+      // Off screen: jump back to the top without animating, so the short slice is never scrolled past.
+      img.style.transition = "none";
+      img.src = top;
+      void img.offsetHeight;
+      requestAnimationFrame(() => (img.style.transition = ""));
+    },
+    cancel() {
+      loader = null;
+    },
+  };
+}
 
 /**
  * A project shown on two devices: a desktop browser window with the phone
@@ -17,28 +83,53 @@ export function Devices({ slug, priority = false, size = "md" }: { slug: string;
     const root = ref.current;
     if (!root) return;
     const views = [...root.querySelectorAll<HTMLElement>(".dv-view")];
+    const imgs = [...root.querySelectorAll("img")];
+    const shots = projects.find((x) => x.slug === slug)?.shots;
+    const fulls = [shots?.d, shots?.m].filter((s): s is string => !!s);
+    const swaps = imgs.map((img, i) => scrollImage(img, fulls[i]));
     const measure = () => {
-      views.forEach((v) => {
+      views.forEach((v, i) => {
         const img = v.querySelector("img");
         if (!img) return;
-        const dist = img.offsetHeight - v.offsetHeight;
+        const dist = isFull(img, fulls[i]) ? img.offsetHeight - v.offsetHeight : 0;
         v.style.setProperty("--dist", `${-Math.max(0, dist)}px`);
         v.style.setProperty("--dur", `${Math.min(18, Math.max(5, dist / 360)).toFixed(2)}s`);
       });
     };
-    const imgs = [...root.querySelectorAll("img")];
-    imgs.forEach((i) => (i.complete ? measure() : i.addEventListener("load", measure)));
+    imgs.forEach((i) => i.addEventListener("load", measure));
+    measure();
     const ro = new ResizeObserver(measure);
     ro.observe(root);
     const touch = !window.matchMedia("(hover: hover)").matches;
-    const io = new IntersectionObserver(([e]) => root.classList.toggle("dv-auto", touch && e.isIntersecting), { threshold: 0.5 });
+    const load = () => swaps.forEach((s) => s.load());
+    const io = new IntersectionObserver(
+      ([e]) => {
+        root.classList.toggle("dv-auto", touch && e.isIntersecting);
+        if (touch && e.isIntersecting) load();
+      },
+      { threshold: 0.5 },
+    );
     io.observe(root);
+    // Touch: drop back to the top slices once the card is completely off screen.
+    const gone = new IntersectionObserver(([e]) => {
+      if (touch && !e.isIntersecting) {
+        swaps.forEach((s) => s.unload());
+        measure();
+      }
+    });
+    gone.observe(root);
+    // Hover: the CSS scrolls on hovering the card or the link around it.
+    const host: Element = root.closest("a") ?? root;
+    const stopRest = touch ? undefined : onRest(host, load);
     return () => {
       imgs.forEach((i) => i.removeEventListener("load", measure));
       ro.disconnect();
       io.disconnect();
+      gone.disconnect();
+      stopRest?.();
+      swaps.forEach((s) => s.cancel());
     };
-  }, []);
+  }, [slug]);
 
   if (!p?.shots) return null;
   const domain = p.liveUrl?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") ?? `${slug}.com`;
@@ -52,14 +143,14 @@ export function Devices({ slug, priority = false, size = "md" }: { slug: string;
         </div>
         <div className="dv-view">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.shots.d} alt={`${p.name} website on desktop`} loading={priority ? "eager" : "lazy"} decoding="async" />
+          <img {...poster(p.shots.d)} alt={`${p.name} website on desktop`} loading={priority ? "eager" : "lazy"} decoding="async" />
         </div>
       </div>
       {p.shots.m && (
       <div className="dv-phone">
         <div className="dv-view">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.shots.m} alt={`${p.name} website on mobile`} loading={priority ? "eager" : "lazy"} decoding="async" />
+          <img {...poster(p.shots.m)} alt={`${p.name} website on mobile`} loading={priority ? "eager" : "lazy"} decoding="async" />
         </div>
       </div>
       )}

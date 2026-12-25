@@ -156,7 +156,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
 
       {/* CHALLENGE / APPROACH / OUTCOME */}
-      <section style={{ background: "#fff", padding: "120px 0" }}>
+      <section style={{ background: "#fff", padding: "var(--sec) 0" }}>
         <div className="wrap grid gap-16 lg:grid-cols-[1fr_340px] lg:gap-20">
           <div className="min-w-0">
             <div>
@@ -271,7 +271,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
 
       {/* NEXT */}
-      <section style={{ background: "var(--pale)", padding: "120px 0" }}>
+      <section style={{ background: "var(--pale)", padding: "var(--sec) 0" }}>
         <div className="wrap">
           <V4Head kicker="Keep reading" title={<>Next <b>case study.</b></>} />
           <Link

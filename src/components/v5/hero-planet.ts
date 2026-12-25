@@ -5,6 +5,7 @@
  * turns as the hero scrolls away. Client only, loaded on demand.
  */
 import * as THREE from "three";
+import { whenStill } from "@/lib/scroll-frame";
 
 export type HeroPlanet = { setScroll: (p: number) => void; setPointer: (x: number, y: number) => void; dispose: () => void };
 
@@ -12,6 +13,7 @@ export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLEl
   const { canvas, host } = opts;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.debug.checkShaderErrors = false; // the check blocks the page while shaders compile
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -22,7 +24,21 @@ export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLEl
   planet.position.set(0, -R - 1.35, 0);
   scene.add(planet);
 
-  const tex = new THREE.TextureLoader().load(opts.texture, () => opts.onReady());
+  // Decode off the main thread so the texture never freezes a scroll.
+  const tex = new THREE.Texture();
+  tex.flipY = false; // the bitmap is flipped while decoding
+  let gone = false, ready = false;
+  fetch(opts.texture)
+    .then((r) => r.blob())
+    .then((b) => createImageBitmap(b, { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }))
+    .then(async (bmp) => {
+      await whenStill();
+      if (gone) return bmp.close();
+      tex.image = bmp;
+      tex.needsUpdate = true;
+      opts.onReady();
+    })
+    .catch(() => {}); // the still image stays in place
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
@@ -70,6 +86,7 @@ export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLEl
   // Start with the Middle East / South Asia under the camera, tilted so Europe sits on the limb.
   earth.rotation.set(THREE.MathUtils.degToRad(-62), THREE.MathUtils.degToRad(-150), 0);
 
+  let drawn = 0, still = "";
   let scroll = 0, px = 0, py = 0, cx = 0, cy = 0;
   const resize = () => {
     const w = host.clientWidth, h = host.clientHeight;
@@ -82,13 +99,14 @@ export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLEl
   resize();
 
   let visible = true, raf = 0;
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (ready && visible && !raf) raf = requestAnimationFrame(tick); });
   io.observe(host);
 
   const clock = new THREE.Clock();
   const tick = () => {
     raf = 0;
     if (!visible) return;
+    raf = requestAnimationFrame(tick);
     const t = clock.getElapsedTime();
     cx += (px - cx) * 0.05;
     cy += (py - cy) * 0.05;
@@ -98,15 +116,25 @@ export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLEl
     planet.position.y = -R - 1.35 + rise;
     atmo.position.y = planet.position.y;
     earth.rotation.y = THREE.MathUtils.degToRad(-150) + t * 0.006 + scroll * 0.18;
+    // Scroll and pointer movement draw every frame. The planet's own turn is a
+    // third of a pixel per frame, so on its own it needs only half of them.
+    const pose = `${scroll.toFixed(4)} ${cx.toFixed(3)} ${cy.toFixed(3)}`;
+    if (pose === still && t - drawn < 0.03) return;
+    still = pose;
+    drawn = t;
     renderer.render(scene, camera);
-    raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
+  // Shaders compile in the background; drawing starts when they are done.
+  void renderer.compileAsync(scene, camera).then(() => {
+    ready = true;
+    if (!gone && !raf) raf = requestAnimationFrame(tick);
+  });
 
   return {
     setScroll: (p) => { scroll = p; },
     setPointer: (x, y) => { px = x; py = y; },
     dispose: () => {
+      gone = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

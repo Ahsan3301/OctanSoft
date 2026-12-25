@@ -5,6 +5,7 @@
  * arc. Labels are HTML, positioned by projecting each city every frame.
  */
 import * as THREE from "three";
+import { whenStill } from "@/lib/scroll-frame";
 
 export type City = { key: string; lat: number; lon: number; hub?: boolean };
 
@@ -32,6 +33,7 @@ export function createGlobe(opts: {
   const { canvas, host, cities, labels } = opts;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.debug.checkShaderErrors = false; // the check blocks the page while shaders compile
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -43,7 +45,21 @@ export function createGlobe(opts: {
   scene.add(world);
 
   // Earth
-  const tex = new THREE.TextureLoader().load(opts.texture, () => opts.onReady());
+  // Decode off the main thread so the texture never freezes a scroll.
+  const tex = new THREE.Texture();
+  tex.flipY = false; // the bitmap is flipped while decoding
+  let gone = false, ready = false;
+  fetch(opts.texture)
+    .then((r) => r.blob())
+    .then((b) => createImageBitmap(b, { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }))
+    .then(async (bmp) => {
+      await whenStill();
+      if (gone) return bmp.close();
+      tex.image = bmp;
+      tex.needsUpdate = true;
+      opts.onReady();
+    })
+    .catch(() => {}); // the still image stays in place
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const earthMat = new THREE.ShaderMaterial({
@@ -140,8 +156,10 @@ export function createGlobe(opts: {
   host.addEventListener("pointerup", onUp);
   host.addEventListener("pointercancel", onUp);
 
+  let w = 1, h = 1;
   const resize = () => {
-    const w = host.clientWidth, h = host.clientHeight;
+    w = host.clientWidth;
+    h = host.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -151,12 +169,14 @@ export function createGlobe(opts: {
   resize();
 
   let visible = true;
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (ready && visible && !raf) raf = requestAnimationFrame(tick); });
   io.observe(host);
 
   const clock = new THREE.Clock();
   const tmp = new THREE.Vector3();
-  const camDir = new THREE.Vector3();
+  const at = cities.map((c) => ({ key: c.key, v: toVec(c.lat, c.lon, R * 1.01) }));
+  const eye = camera.position.clone().normalize();
+  const dir = new THREE.Vector3();
   let raf = 0;
   let started = -1;
 
@@ -188,13 +208,11 @@ export function createGlobe(opts: {
     });
 
     // Labels: project and hide on the far side
-    camera.getWorldDirection(camDir);
-    const w = host.clientWidth, h = host.clientHeight;
-    cities.forEach((c) => {
+    at.forEach((c) => {
       const el = labels.get(c.key);
       if (!el) return;
-      tmp.copy(toVec(c.lat, c.lon, R * 1.01)).applyMatrix4(world.matrixWorld);
-      const facing = tmp.clone().normalize().dot(camera.position.clone().normalize());
+      tmp.copy(c.v).applyMatrix4(world.matrixWorld);
+      const facing = dir.copy(tmp).normalize().dot(eye);
       tmp.project(camera);
       el.style.transform = `translate3d(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px, 0)`;
       el.style.opacity = facing > 0.12 ? String(Math.min(1, (facing - 0.12) * 6) * (age > 1 ? 1 : age)) : "0";
@@ -203,11 +221,16 @@ export function createGlobe(opts: {
     renderer.render(scene, camera);
     raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
+  // Shaders compile in the background; drawing starts when they are done.
+  void renderer.compileAsync(scene, camera).then(() => {
+    ready = true;
+    if (!gone && !raf) raf = requestAnimationFrame(tick);
+  });
 
   return {
     setScroll: (p) => { scroll = p; },
     dispose: () => {
+      gone = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

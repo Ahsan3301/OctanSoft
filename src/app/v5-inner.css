@@ -544,3 +544,27 @@ main .hz-host .btn-white:not(.btn-grad):hover { background: rgba(0, 23, 77, 0.8)
   .v5 .reach-pins li:nth-child(4) span { margin-top: -64px; }
   .v5 .reach-pins li:nth-child(5) span { margin-top: 26px; }
 }
+
+/* ==========================================================================
+   One alignment system for every page: same left edge, same section spacing,
+   same heading sizes, same hero offset. Change these values, not the sections.
+   ========================================================================== */
+:root { --sec: clamp(64px, 7.2vw, 104px); --h1: clamp(40px, 5.2vw, 72px); --h2: clamp(32px, 4vw, 56px); }
+main :is(.v5 .proc, .v5 .ind, .v5 .ins, .v5 .hm-faq, .v5 .sstack, .v4 .cmp, .v4 .ip-sec, .wk-custom, .cv-work-rows, .cv-work-grid, .cv-stories, .tm-sec, .gr-sec) { padding-top: var(--sec) !important; padding-bottom: var(--sec) !important; }
+main .v5 .voices { padding-bottom: var(--sec); }
+main .py-sec { padding-top: var(--sec); padding-bottom: var(--sec); }
+main :is(.v5 .rail-head, .v5 .proc, .v5 .ind, .v5 .reach-copy, .v5 .cmp, .v5 .voices, .v5 .hm-faq, .v5 .ins, .v4 .ip-sec, .wk-custom, .cv-work-rows, .cv-work-grid, .cv-stories, .tm-sec, .gr-sec) h2,
+main h2:is(.sstack-h, .v5 .sstack-h, .text-h2) { font-size: var(--h2); line-height: 1.05; letter-spacing: -0.035em; }
+main h2, main h2 b { font-weight: 600 !important; }
+main .btn.cut { border-radius: 999px !important; }
+main .case-stage { padding: var(--sec) 0; }
+main .hz-host h1 { font-size: var(--h1) !important; line-height: 1.04 !important; }
+main .hz-host.bg-hero { padding: 0; }
+main .hz-host.bg-hero > .wrap, main .hz-host:is(.hero, .ip-hero) { padding-top: 56px; padding-bottom: 72px; }
+@media (min-width: 1024px) { main .hz-host.bg-hero > .wrap, main .hz-host:is(.hero, .ip-hero) { padding-top: 140px; padding-bottom: 104px; } }
+/* Work rail: every card the same width and on the same line */
+.v5 .rail .rail-item, .v5 .rail .rail-item.is-custom { width: clamp(340px, min(46vw, (100svh - 440px) * 1.42), 720px); }
+@media (max-width: 1023px) { .v5 .rail .rail-item, .v5 .rail .rail-item.is-custom { width: min(86vw, 520px); } }
+main .v4 .ip-stage h2 { font-size: clamp(30px, 3.2vw, 42px) !important; }
+.v4.v5 .voices .ctas { justify-content: flex-start; }
+.hbar.is-solid .hbar-clock em { display: none; }

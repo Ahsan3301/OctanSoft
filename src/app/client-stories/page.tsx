@@ -70,7 +70,7 @@ export default function ClientStoriesPage() {
         lead="Two kinds of proof, kept apart because they come from different places: stories clients recorded for us, and written Google reviews. Each one is labelled for what it is."
       />
 
-      <section className="cv-auto cv-stories dark" style={{ background: "var(--deep)", padding: "120px 0" }}>
+      <section className="cv-auto cv-stories dark" style={{ background: "var(--deep)", padding: "var(--sec) 0" }}>
         <div className="wrap">
           <V4Head
             dark
@@ -100,7 +100,7 @@ export default function ClientStoriesPage() {
         </div>
       </section>
 
-      <section id="verify" className="scroll-mt-28" style={{ background: "#fff", padding: "120px 0" }}>
+      <section id="verify" className="scroll-mt-28" style={{ background: "#fff", padding: "var(--sec) 0" }}>
         <div className="wrap">
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rv cut bg-pale p-6 sm:p-10" style={{ ["--cut" as string]: "30px" }}>

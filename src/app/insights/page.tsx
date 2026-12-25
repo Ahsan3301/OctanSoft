@@ -43,7 +43,7 @@ export default function InsightsPage() {
         title={<>Guides from <span className="g">live client work.</span></>}
         lead="Short, specific answers to the decisions that decide whether a website sells. No listicles written for search engines. If we have not shipped it, we do not write about it."
       />
-      <section style={{ background: "var(--pale)", padding: "120px 0" }}>
+      <section style={{ background: "var(--pale)", padding: "var(--sec) 0" }}>
         <div className="wrap">
         <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {articles.map((a) => (

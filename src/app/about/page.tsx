@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   path: "/about/",
 });
 
-const sectionPad = "wrap py-16 sm:py-[120px]";
+const sectionPad = "wrap py-sec";
 const link = "font-semibold text-[#1a4fb0] underline-offset-4 hover:text-navy hover:underline";
 const linkDark = "font-semibold text-blue underline-offset-4 hover:text-cyan hover:underline";
 

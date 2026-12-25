@@ -109,7 +109,7 @@ export default function ContactPage() {
 
       {/* WHAT HAPPENS NEXT */}
       <section className="bg-pale">
-        <div className="wrap py-16 sm:py-[120px]">
+        <div className="wrap py-sec">
           <p className="reveal kicker">Next</p>
           <h2 className="reveal font-display mt-4 max-w-3xl text-h2 font-semibold tracking-[-0.025em] text-[#27272b]">What happens next.</h2>
           <ol className="mt-12 grid gap-4 md:grid-cols-3">

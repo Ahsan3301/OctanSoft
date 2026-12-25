@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/careers/",
 });
 
-const sectionPad = "wrap py-16 sm:py-[120px]";
+const sectionPad = "wrap py-sec";
 const applyHref = `mailto:${site.email}?subject=${encodeURIComponent("Speculative application — OctanSoft")}`;
 
 const lookFor = [

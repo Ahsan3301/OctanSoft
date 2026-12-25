@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { onScrollFrame } from "@/lib/scroll-frame";
 import { Devices } from "@/components/v5/Devices";
 import { caseStudies, projects, showcase } from "@/content/work";
 
@@ -23,40 +24,39 @@ export function WorkRail() {
     const o = outer.current, t = track.current;
     if (!o || !t) return;
     const mq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
-    let raf = 0;
+    let dist = 0, shown = 0;
     // Progress line and "n of 8", driven by the pinned scroll or by swiping
     const show = (p: number) => {
       meter.current?.style.setProperty("--rail", p.toFixed(3));
-      if (count.current) count.current.textContent = String(Math.round(p * (t.children.length - 1)) + 1);
+      const n = Math.round(p * (t.children.length - 1)) + 1;
+      if (count.current && n !== shown) count.current.textContent = String((shown = n));
     };
     const swipe = () => { if (!mq.matches) show(t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth)); };
     const size = () => {
       if (!mq.matches) { o.style.height = ""; t.style.transform = ""; return; }
-      const dist = t.scrollWidth - window.innerWidth + 80;
+      dist = t.scrollWidth - window.innerWidth + 80;
       o.style.height = `${window.innerHeight + Math.max(0, dist)}px`;
-      o.dataset.dist = String(dist);
-      move();
     };
     const move = () => {
-      raf = 0;
       if (!mq.matches) return;
-      const dist = Number(o.dataset.dist || 0);
-      const p = Math.min(1, Math.max(0, -o.getBoundingClientRect().top / (o.offsetHeight - window.innerHeight)));
-      t.style.transform = `translate3d(${-p * dist}px,0,0)`;
-      show(p);
+      const r = o.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -vh || r.top > 2 * vh) return;
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      return () => {
+        t.style.transform = `translate3d(${-p * dist}px,0,0)`;
+        show(p);
+      };
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(move); };
     size();
+    const stop = onScrollFrame(move);
     t.addEventListener("scroll", swipe, { passive: true });
-    window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", size);
     mq.addEventListener("change", size);
     return () => {
       t.removeEventListener("scroll", swipe);
-      window.removeEventListener("scroll", on);
+      stop();
       window.removeEventListener("resize", size);
       mq.removeEventListener("change", size);
-      cancelAnimationFrame(raf);
     };
   }, []);
 

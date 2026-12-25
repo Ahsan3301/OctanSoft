@@ -9,7 +9,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { CursorRing } from "@/components/motion/CursorRing";
 import { BackToTop } from "@/components/BackToTop";
 import { MobileTabBar } from "@/components/MobileTabBar";
@@ -67,7 +66,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema] }} />
         <MotionProvider>
-          <SmoothScroll />
           <CursorRing />
           <BackToTop />
           <MobileTabBar />

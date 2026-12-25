@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { onScrollFrame } from "@/lib/scroll-frame";
 
 /** Adds .in to every .rv element as it scrolls into view (v4 reveal). */
 export function Reveal() {
@@ -39,24 +40,16 @@ export function Reveal() {
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
     // Fallback: anything already scrolled into or past view gets shown.
-    let raf = 0;
     const sweep = () => {
-      raf = 0;
       const limit = window.innerHeight * 0.94;
-      document.querySelectorAll<HTMLElement>(".rv:not(.in)").forEach((el) => {
-        if (el.getBoundingClientRect().top < limit) show(el);
-      });
+      const seen = [...document.querySelectorAll<HTMLElement>(".rv:not(.in)")].filter((el) => el.getBoundingClientRect().top < limit);
+      if (seen.length) return () => seen.forEach(show);
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(sweep);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    sweep();
+    const stop = onScrollFrame(sweep);
     return () => {
       io.disconnect();
       mo.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      stop();
     };
   }, []);
   return null;

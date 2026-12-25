@@ -19,18 +19,18 @@ export function Voices() {
   return (
     <section className="voices dark" id="stories">
       <div className="wrap">
-        <div className="center rv">
+        <div className="rv">
           <span className="kicker">Client stories</span>
           <h2 style={{ marginTop: 16 }}>Founders, <b className="g">on camera.</b></h2>
         </div>
         <div className="vgrid">
-          {films.map((s, i) => (
-            <div key={s.slug} className="vslot" data-speed={[0.04, -0.03, 0.06][i % 3]}>
+          {films.map((s) => (
+            <div key={s.slug} className="vslot">
               <VoiceCard story={s} line={founderLine[s.slug]} />
             </div>
           ))}
           {review && (
-            <div className="review cut rv" data-speed="-0.05">
+            <div className="review cut rv">
               <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
               <q>{review.quote}</q>
               <div className="by">

@@ -53,7 +53,7 @@ export default function TermsPage() {
         title="The rules for this website."
         lead="Plain terms for browsing this site and starting a conversation with us. Project work itself is governed by the written scope we agree with each client."
       />
-      <div className="bg-pale"><div className="wrap grid gap-10 py-16 sm:py-[120px] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+      <div className="bg-pale"><div className="wrap grid gap-10 py-sec lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav aria-label="On this page">
             <p className="text-sm font-semibold text-[#27272b]">On this page</p>

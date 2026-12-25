@@ -37,7 +37,7 @@ export default function NotFound() {
         </div>
       </section>
       <section className="bg-pale">
-        <div className="wrap py-16 sm:py-[120px]">
+        <div className="wrap py-sec">
           <nav aria-label="Recovery links">
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {links.map((l) => (

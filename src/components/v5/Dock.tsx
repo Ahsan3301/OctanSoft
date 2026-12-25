@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { onScrollFrame } from "@/lib/scroll-frame";
 
 /**
  * v5 top navigation: "the horizon bar" (desktop).
@@ -36,27 +37,25 @@ export function Dock() {
   const [clock, setClock] = useState<{ t: string; on: boolean } | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
   const [mark, setMark] = useState<number | null>(null);
 
   // Scroll: condense and reading progress.
   useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
+    return onScrollFrame(() => {
       const y = window.scrollY;
-      setSolid(y > 80);
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      barRef.current?.style.setProperty("--prog", String(max > 0 ? Math.min(1, y / max) : 0));
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    tick();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-      cancelAnimationFrame(raf);
-    };
+      const p = max > 0 ? Math.min(1, y / max) : 0;
+      const w = lineRef.current?.clientWidth ?? 0;
+      return () => {
+        setSolid(y > 80);
+        // Written straight to the two moving parts, so the rest of the bar is left alone.
+        if (fillRef.current) fillRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+        if (dotRef.current) dotRef.current.style.transform = `translate3d(${(p * w).toFixed(1)}px, 0, 0)`;
+      };
+    });
   }, []);
 
   useEffect(() => {
@@ -78,8 +77,12 @@ export function Dock() {
       setMark(eb.left - lb.left + eb.width / 2);
     };
     measure();
-    const t = setTimeout(measure, 650); // after the condense transition
-    return () => clearTimeout(t);
+    // Follows the condense transition and the web font arriving.
+    const ro = new ResizeObserver(measure);
+    if (navRef.current) ro.observe(navRef.current);
+    if (lineRef.current) ro.observe(lineRef.current);
+    const t = setTimeout(measure, 650);
+    return () => { ro.disconnect(); clearTimeout(t); };
   }, [current, solid]);
 
   return (
@@ -111,9 +114,9 @@ export function Dock() {
           </span>
           <Link className="hbar-cta" href="/contact/">Book a call</Link>
         </div>
-        <span className="hbar-line" aria-hidden="true">
-          <span className="hbar-fill" />
-          <span className="hbar-dot" />
+        <span ref={lineRef} className="hbar-line" aria-hidden="true">
+          <span ref={fillRef} className="hbar-fill" />
+          <span ref={dotRef} className="hbar-dot" />
           {mark !== null && <span className="hbar-mark" style={{ transform: `translateX(${mark}px)` }} />}
         </span>
       </div>

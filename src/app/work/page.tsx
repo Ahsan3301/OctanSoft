@@ -77,7 +77,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="cv-auto cv-work-rows" style={{ background: "#fff", padding: "120px 0" }}>
+      <section className="cv-auto cv-work-rows" style={{ background: "#fff", padding: "var(--sec) 0" }}>
         <div className="wrap">
           <V4Head
             kicker="More case studies"
@@ -113,7 +113,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="cv-auto cv-work-grid" style={{ background: "var(--pale)", padding: "120px 0" }}>
+      <section className="cv-auto cv-work-grid" style={{ background: "var(--pale)", padding: "var(--sec) 0" }}>
         <div className="wrap">
           <V4Head
             kicker="More projects"
