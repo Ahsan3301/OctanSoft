@@ -32,7 +32,7 @@ export function createGlobe(opts: {
 }): GlobeHandle {
   const { canvas, host, cities, labels } = opts;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.debug.checkShaderErrors = false; // the check blocks the page while shaders compile
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -53,7 +53,7 @@ export function createGlobe(opts: {
     .then((r) => r.blob())
     .then((b) => createImageBitmap(b, { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }))
     .then(async (bmp) => {
-      await whenStill();
+      await whenStill(8000);
       if (gone) return bmp.close();
       tex.image = bmp;
       tex.needsUpdate = true;

@@ -42,18 +42,19 @@ export function Dock() {
   const dotRef = useRef<HTMLSpanElement>(null);
   const [mark, setMark] = useState<number | null>(null);
 
-  // Scroll: condense and reading progress.
+  // Scroll: condense and reading progress. With scroll timelines the browser moves the progress itself (v5.css).
   useEffect(() => {
+    const native = CSS.supports("animation-timeline: scroll()");
     return onScrollFrame(() => {
       const y = window.scrollY;
+      if (native) return () => setSolid(y > 80);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, y / max) : 0;
-      const w = lineRef.current?.clientWidth ?? 0;
       return () => {
         setSolid(y > 80);
         // Written straight to the two moving parts, so the rest of the bar is left alone.
         if (fillRef.current) fillRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-        if (dotRef.current) dotRef.current.style.transform = `translate3d(${(p * w).toFixed(1)}px, 0, 0)`;
+        if (dotRef.current) dotRef.current.style.transform = `translateX(${(p * 100).toFixed(2)}%)`;
       };
     });
   }, []);
@@ -77,13 +78,13 @@ export function Dock() {
       setMark(eb.left - lb.left + eb.width / 2);
     };
     measure();
-    // Follows the condense transition and the web font arriving.
+    // Follows window resizes and the web font arriving.
     const ro = new ResizeObserver(measure);
-    if (navRef.current) ro.observe(navRef.current);
+    // The logo, menu and clock widths decide where the menu sits.
+    barRef.current?.querySelectorAll(".hbar-logo, .hbar-nav, .hbar-right").forEach((el) => ro.observe(el));
     if (lineRef.current) ro.observe(lineRef.current);
-    const t = setTimeout(measure, 650);
-    return () => { ro.disconnect(); clearTimeout(t); };
-  }, [current, solid]);
+    return () => ro.disconnect();
+  }, [current]);
 
   return (
     <header ref={barRef} className={`hbar${solid ? " is-solid" : ""}`}>

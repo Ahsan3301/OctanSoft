@@ -28,12 +28,17 @@
 .hbar { display: none; }
 @media (min-width: 1024px) {
   .site-top, .site-header { display: none !important; }
-  .hbar { display: block; position: fixed; z-index: 70; top: 0; left: 0; right: 0; padding: 0; transition: padding 0.5s var(--out); }
-  .hbar-in { position: relative; display: flex; align-items: center; gap: 28px; height: 76px; max-width: 100%; margin: 0 auto; padding: 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); border: 1px solid transparent; border-radius: 0;
-    transition: max-width 0.6s var(--out), padding 0.6s var(--out), height 0.5s var(--out), border-radius 0.5s var(--out), background-color 0.4s, border-color 0.4s, box-shadow 0.4s; }
-  .hbar.is-solid { padding-top: 12px; }
-  .hbar.is-solid .hbar-in { max-width: calc(var(--max) - 2 * var(--pad)); padding: 0 12px 0 22px; height: 60px; border-radius: 20px; background: rgba(0, 9, 31, 0.74); border-color: rgba(207, 227, 255, 0.12);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 24px 60px -30px rgba(0, 9, 31, 0.9); }
+  /* Nothing here changes size while you scroll: the capsule is its own layer that fades in, and the logo,
+     menu and button slide into it with transforms. So the browser never redraws the bar during a scroll. */
+  .hbar { --edge: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); display: block; position: fixed; z-index: 70; top: 0; left: 0; right: 0; }
+  .hbar-in { position: relative; display: flex; align-items: center; gap: 28px; height: 76px; padding: 0 var(--edge); }
+  .hbar-in::before { content: ""; position: absolute; inset: 12px var(--edge) 4px; border-radius: 20px; background: rgba(0, 9, 31, 0.93); border: 1px solid rgba(207, 227, 255, 0.12); box-shadow: 0 24px 60px -30px rgba(0, 9, 31, 0.9);
+    opacity: 0; transform: scale(1.04, 1.1); transition: opacity 0.35s, transform 0.6s var(--out); will-change: transform, opacity; }
+  .hbar-in > :is(.hbar-logo, .hbar-nav, .hbar-right) { position: relative; transition: transform 0.6s var(--out); will-change: transform; }
+  .hbar.is-solid .hbar-in::before { opacity: 1; transform: none; }
+  .hbar.is-solid .hbar-logo { transform: translate(16px, 4px); }
+  .hbar.is-solid .hbar-nav { transform: translateY(4px); }
+  .hbar.is-solid .hbar-right { transform: translate(-12px, 4px); }
   .hbar-logo { display: flex; align-items: center; gap: 10px; color: #fff; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
   .hbar-nav { display: flex; gap: 2px; margin: 0 auto; }
   .hbar-nav a { position: relative; padding: 8px 14px; color: #b9c8e2; font-size: 14.5px; font-weight: 500; text-decoration: none; transition: color 0.2s; }
@@ -51,18 +56,23 @@
   .hbar-cta:hover { background: var(--ice); }
   .hbar-cta:active { transform: scale(0.97); }
   /* The horizon line: progress fill, a travelling light, and the current-item marker. */
-  .hbar-line { position: absolute; left: 20px; right: 20px; bottom: -1px; height: 1px; background: rgba(207, 227, 255, 0.1); pointer-events: none; transition: left 0.6s var(--out), right 0.6s var(--out); }
-  .hbar-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, rgba(47, 123, 255, 0), var(--signal) 60%, var(--glow)); }
-  .hbar-dot { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px var(--glow); }
+  .hbar-line { position: absolute; left: calc(var(--edge) + 20px); right: calc(var(--edge) + 20px); bottom: 4px; height: 1px; background: rgba(207, 227, 255, 0.1); pointer-events: none; }
+  .hbar-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, rgba(47, 123, 255, 0), var(--signal) 60%, var(--glow)); will-change: transform; }
+  .hbar-dot { position: absolute; inset: 0; will-change: transform; } /* as wide as the line, so it travels by percentage */
+  .hbar-dot::after { content: ""; position: absolute; top: -2px; left: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px var(--glow); }
   .hbar-mark { position: absolute; left: -14px; top: -1px; width: 28px; height: 3px; border-radius: 3px; background: var(--glow); box-shadow: 0 0 12px var(--glow); transition: transform 0.5s var(--out); }
+  @supports (animation-timeline: scroll()) {
+    .hbar-fill { animation: sc-fill 1s linear both; animation-timeline: scroll(root); }
+    .hbar-dot { animation: sc-dot 1s linear both; animation-timeline: scroll(root); }
+  }
   main { padding-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hbar, .hbar-in, .hbar-mark, .hbar-line { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hbar-in::before, .hbar-in > *, .hbar-mark { transition: none !important; } }
 
 /* ---------- Hero: horizon parallax ---------- */
 .v5 .h5 { position: relative; overflow: hidden; min-height: min(100svh, 980px); display: flex; align-items: center; padding: 120px 0 140px; background: var(--ink); isolation: isolate; }
 .v5 .h5-sky, .v5 .h5-planet { position: absolute; inset: -22% 0 0 0; background: url(/images/v5/horizon.webp) center / cover no-repeat; z-index: -3; will-change: transform; }
-.v5 .h5-sky { transform: translate3d(0, calc(var(--p, 0) * 60px), 0) scale(1.05); filter: saturate(1.1); }
+.v5 .h5-sky { transform: translate3d(0, calc(var(--p, 0) * 60px), 0) scale(1.05); }
 .v5 .h5-planet { z-index: -2; -webkit-mask: linear-gradient(to bottom, transparent 63%, #000 72%); mask: linear-gradient(to bottom, transparent 63%, #000 72%);
   transform: translate3d(0, calc(var(--p, 0) * -140px), 0) scale(1.12); }
 .v5 .h5-rim { display: none; position: absolute; z-index: -1; left: -10%; right: -10%; top: 62%; height: 40%; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
@@ -87,7 +97,7 @@
   .v5 .h5-site .sf { animation: h5-site 1.2s var(--out) both; }
   .v5 .h5-site.d1 .sf { animation-delay: 0.3s; } .v5 .h5-site.d2 .sf { animation-delay: 0.45s; } .v5 .h5-site.d3 .sf { animation-delay: 0.6s; }
 }
-@keyframes h5-sky { from { opacity: 0; transform: scale(1.15); } }
+@keyframes h5-sky { from { opacity: 0; scale: 1.1; } }
 @keyframes h5-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes h5-site { from { opacity: 0; transform: translateY(40px); } }
 
@@ -169,7 +179,7 @@
 .v5 .reach.is-on .pin { opacity: 1; }
 .v5 .pin i { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(110, 231, 255, 0.25), 0 0 14px var(--glow); flex: none; }
 .v5 .pin.hub i { width: 16px; height: 16px; background: var(--glow); }
-.v5 .pin span { display: grid; padding: 6px 10px; border-radius: 10px; background: rgba(0, 9, 31, 0.72); border: 1px solid rgba(207, 227, 255, 0.14); backdrop-filter: blur(6px); line-height: 1.25; }
+.v5 .pin span { display: grid; padding: 6px 10px; border-radius: 10px; background: rgba(0, 9, 31, 0.88); border: 1px solid rgba(207, 227, 255, 0.14); line-height: 1.25; }
 .v5 .pin b { font-size: 13px; color: #fff; font-weight: 600; }
 .v5 .pin em { font-style: normal; font-size: 12px; color: var(--ice); font-variant-numeric: tabular-nums; }
 @keyframes pin-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
@@ -275,7 +285,7 @@
 .v5 .h5-site.d1 { translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 6px); }
 .v5 .h5-site.d2 { translate: calc(var(--mx, 0) * 22px) calc(var(--my, 0) * 12px); }
 .v5 .h5-site.d3 { translate: calc(var(--mx, 0) * 34px) calc(var(--my, 0) * 18px); }
-.v5 .h5-copy { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); opacity: calc(1 - var(--p, 0) * 0.9); }
+.v5 .h5-copy { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); opacity: calc(1.135 - var(--p, 0) * 0.9); }
 
 /* Services: stacked cards that cover one another */
 .v5 .sstack { background: var(--ink); color: #fff; padding: clamp(88px, 11vw, 150px) 0 clamp(60px, 8vw, 110px); }
@@ -283,7 +293,9 @@
 .v5 .sstack-list { display: grid; gap: 28px; }
 .v5 .scard { position: sticky; top: calc(108px + var(--i) * 18px); display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 64px); align-items: center;
   padding: clamp(28px, 4vw, 56px); border-radius: 28px; overflow: hidden; transform-origin: 50% 0;
-  transform: scale(calc(1 - var(--cover, 0) * 0.06)); filter: brightness(calc(1 - var(--cover, 0) * 0.45)); will-change: transform; }
+  transform: scale(calc(1 - var(--cover, 0) * 0.06)); will-change: transform; }
+/* The covered card dims under a shade; a filter would redraw the whole card on every frame. */
+.v5 .scard::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #000; opacity: calc(var(--cover, 0) * 0.45); pointer-events: none; will-change: opacity; }
 .v5 .scard.s1 { background: radial-gradient(120% 140% at 100% 0%, #123a8f 0%, #00174d 55%, #000f33 100%); box-shadow: inset 0 0 0 1px rgba(207, 227, 255, 0.1); }
 .v5 .scard.s2 { background: radial-gradient(120% 140% at 0% 100%, #6ee7ff 0%, #2f7bff 38%, #0b3fb8 100%); }
 .v5 .scard.s3 { background: radial-gradient(120% 140% at 100% 100%, #ffffff 0%, #e6f0ff 50%, #cfe3ff 100%); color: var(--navy); }
@@ -301,7 +313,8 @@
 .v5 .scard.s2 .scard-shot { rotate: -2deg; }
 .v5 .scard-shot .sf { box-shadow: 0 40px 80px -30px rgba(0, 9, 31, 0.75); }
 @media (max-width: 900px) {
-  .v5 .scard { position: relative; top: auto; grid-template-columns: 1fr; transform: none; filter: none; }
+  .v5 .scard { position: relative; top: auto; grid-template-columns: 1fr; transform: none; }
+  .v5 .scard::after { display: none; }
   .v5 .scard-shot { rotate: 0deg !important; }
 }
 
@@ -396,7 +409,7 @@
 .v5 .reach-labels { position: absolute; inset: -8% -4%; list-style: none; margin: 0; padding: 0; pointer-events: none; display: none; }
 .v5 .reach-globe.is-3d .reach-labels { display: block; }
 .v5 .reach-labels li { position: absolute; left: 0; top: 0; will-change: transform, opacity; opacity: 0; }
-.v5 .reach-labels span { position: absolute; left: 12px; top: -18px; display: grid; padding: 6px 10px; border-radius: 10px; white-space: nowrap; background: rgba(0, 9, 31, 0.72); border: 1px solid rgba(207, 227, 255, 0.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.v5 .reach-labels span { position: absolute; left: 12px; top: -18px; display: grid; padding: 6px 10px; border-radius: 10px; white-space: nowrap; background: rgba(0, 9, 31, 0.88); border: 1px solid rgba(207, 227, 255, 0.14); }
 .v5 .reach-labels b { font-size: 13px; color: #fff; font-weight: 600; }
 .v5 .reach-labels em { font-style: normal; font-size: 12px; color: #9fb3d4; font-variant-numeric: tabular-nums; }
 .v5 .reach-labels li.hub span { border-color: rgba(110, 231, 255, 0.5); box-shadow: 0 0 24px rgba(110, 231, 255, 0.25); }
@@ -407,8 +420,8 @@
 /* ---------- Hero: three.js planet ---------- */
 .v5 .h5-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; opacity: 0; transition: opacity 1.6s var(--out); }
 .v5 .h5.has-3d .h5-gl { opacity: 1; }
-.v5 .h5.has-3d .h5-planet { opacity: 0; transition: opacity 1.6s var(--out); }
-.v5 .h5.has-3d .h5-sky { -webkit-mask: linear-gradient(to bottom, #000 55%, transparent 80%); mask: linear-gradient(to bottom, #000 55%, transparent 80%); }
+.v5 .h5.has-3d .h5-planet { opacity: 0; visibility: hidden; transition: opacity 1.6s var(--out), visibility 0s 1.6s; }
+.v5 .h5.has-3d .h5-sky { background: linear-gradient(to bottom, transparent 55%, var(--ink) 80%), url(/images/v5/horizon.webp) center / cover no-repeat; }
 
 /* ---------- Device mockups: desktop browser + phone ---------- */
 .dv { position: relative; padding: 0 8% 7% 0; container-type: inline-size; }
@@ -443,7 +456,7 @@ a:hover .dv .dv-view img, .dv:hover .dv-view img, .dv.dv-auto .dv-view img { tra
 .v5 .h5-count { display: flex; align-items: center; gap: 14px; color: #dbe6f8; font-size: 15px; line-height: 1.25; }
 .v5 .h5-count b { font-family: var(--display); font-size: clamp(48px, 5vw, 72px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: #fff; }
 .v5 .h5-count span { max-width: 9ch; }
-.v5 .h5-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; overflow: hidden; background: rgba(0, 9, 31, 0.6); border: 1px solid rgba(207, 227, 255, 0.16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.v5 .h5-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; overflow: hidden; background: rgba(0, 9, 31, 0.8); border: 1px solid rgba(207, 227, 255, 0.16); }
 .v5 .h5-strip li + li { border-left: 1px solid rgba(207, 227, 255, 0.12); }
 .v5 .h5-strip a { display: grid; gap: 3px; padding: 18px 22px; color: #fff; text-decoration: none; transition: background-color 0.25s; }
 .v5 .h5-strip a:hover { background: rgba(47, 123, 255, 0.24); }
@@ -552,3 +565,51 @@ a:hover .dv .dv-view img, .dv:hover .dv-view img, .dv.dv-auto .dv-view img { tra
   .v5 :is(.h5-orbit, .end-fan > div) { will-change: transform; }
   .v5 .reach-globe { will-change: translate; }
 }
+
+/* Scroll motion the browser runs itself (no script), so it stays locked to the page even when the page is busy.
+   Same values as the --p rules above, which remain for browsers without scroll timelines. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .v5 .h5-planet { animation: sc-planet 1s linear both; }
+    .v5 .h5-copy { animation: sc-copy 1s linear both; }
+    .v5 .h5-site.d1 { animation: sc-d1 1s linear both; }
+    .v5 .h5-site.d2 { animation: sc-d2 1s linear both; }
+    .v5 .h5-site.d3 { animation: sc-d3 1s linear both; }
+    .v5 .h5-stars-a { animation: sc-stars-a 1s linear both; }
+    .v5 .h5-orbit { animation: sc-orbit 1s linear both; }
+    .hz-host > .hz-sky { animation: sc-hz-sky 1s linear both; }
+    .hz-host > .hz-planet { animation: sc-hz-planet 1s linear both; }
+    .v5 :is(.h5-planet, .h5-copy, .h5-site.d1, .h5-site.d2, .h5-site.d3, .h5-stars-a, .h5-orbit), .hz-host > :is(.hz-sky, .hz-planet) {
+      animation-timeline: scroll(root); animation-range: 0 85vh; }
+    .v5 .h5-sky { animation: h5-sky 2.4s var(--out) both, sc-sky 1s linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 85vh; }
+    .v5 .h5-stars-b { animation: twinkle 6s ease-in-out infinite alternate, sc-stars-b 1s linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 85vh; }
+  }
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .v5 .rail { view-timeline: --work-rail block; }
+    .v5 .rail-track { animation: sc-rail 1s linear both; animation-timeline: --work-rail; animation-range: contain 0% contain 100%; }
+    .v5 .rail-line i { animation: sc-rail-line 1s linear both; animation-timeline: --work-rail; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes sc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sc-dot { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes sc-sky { from { transform: translate3d(0, 9px, 0) scale(1.05); } to { transform: translate3d(0, 60px, 0) scale(1.05); } }
+@keyframes sc-planet { from { transform: translate3d(0, -21px, 0) scale(1.12); } to { transform: translate3d(0, -140px, 0) scale(1.12); } }
+@keyframes sc-copy { from { transform: translate3d(0, 13.5px, 0); opacity: 1; } to { transform: translate3d(0, 90px, 0); opacity: 0.235; } }
+@keyframes sc-d1 { from { transform: translate3d(0, -9px, 0); } to { transform: translate3d(0, -60px, 0); } }
+@keyframes sc-d2 { from { transform: translate3d(0, -27px, 0); } to { transform: translate3d(0, -180px, 0); } }
+@keyframes sc-d3 { from { transform: translate3d(0, -45px, 0); } to { transform: translate3d(0, -300px, 0); } }
+@keyframes sc-stars-a { from { transform: translate3d(0, 4.5px, 0); } to { transform: translate3d(0, 30px, 0); } }
+@keyframes sc-stars-b { from { transform: translate3d(0, -6px, 0); } to { transform: translate3d(0, -40px, 0); } }
+@keyframes sc-orbit { from { transform: translate3d(0, -21px, 0); } to { transform: translate3d(0, -140px, 0); } }
+@keyframes sc-hz-sky { from { transform: translate3d(0, 7.5px, 0); } to { transform: translate3d(0, 50px, 0); } }
+@keyframes sc-hz-planet { from { transform: translate3d(0, -16.5px, 0) scale(1.06); } to { transform: translate3d(0, -110px, 0) scale(1.06); } }
+@keyframes sc-rail { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--rail-dist, 0px), 0, 0); } }
+@keyframes sc-rail-line { from { transform: scaleX(0.125); } to { transform: scaleX(1); } }
+
+/* On the dark sections the wide mockup shadow is the same colour as the background: only its cost was noticeable. */
+.v5 .rail .dv-desk, .wk-custom .dv-desk { box-shadow: 0 0 0 1px rgba(207, 227, 255, 0.12); }
+.v5 .rail .dv-phone, .wk-custom .dv-phone { box-shadow: 0 14px 28px -8px rgba(0, 9, 31, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+
+/* Endless animations rest while they are off screen (set by Parallax). */
+.gg-row.is-away .gg-track, .reach.is-away .pin.hub i::after, .marquee-track.is-away, .hm-marquee.is-away { animation-play-state: paused !important; }
+.v5 .h5.is-away .h5-stars-b { animation-play-state: paused, running; }

@@ -56,6 +56,11 @@ export function Parallax() {
     const orbitIo = new IntersectionObserver(([e]) => (e.isIntersecting ? orbit?.unpauseAnimations() : orbit?.pauseAnimations()));
     if (orbit) orbitIo.observe(orbit);
 
+    // Endless CSS animations rest while their section is off screen.
+    const loops = [...document.querySelectorAll<HTMLElement>(".h5, .gg-row, .reach, .marquee-track, .hm-marquee")];
+    const loopIo = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)), { rootMargin: "120px 0px" });
+    loops.forEach((el) => loopIo.observe(el));
+
     // Pointer depth on the hero
     const hero = document.querySelector<HTMLElement>(".h5");
     const heroLayers = hero ? layersOf(hero) : [];
@@ -79,6 +84,7 @@ export function Parallax() {
       stop();
       nearIo.disconnect();
       orbitIo.disconnect();
+      loopIo.disconnect();
       hero?.removeEventListener("pointermove", move);
       cancelAnimationFrame(praf);
     };

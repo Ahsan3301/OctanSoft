@@ -25,8 +25,6 @@ main :is(section.bg-pale, section.bg-white, .ip-pale, .ip-white) :is(.bg-white, 
   background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(0, 23, 77, 0.08) !important;
   box-shadow: inset 0 1px 0 #fff, 0 30px 60px -42px rgba(0, 23, 77, 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   transition: transform 0.45s var(--out), box-shadow 0.45s var(--out), border-color 0.3s;
 }
 .v4 :is(.ip-white) :is(.ip-ind, .ip-orow) { background: rgba(243, 246, 251, 0.85) !important; }
@@ -274,7 +272,7 @@ main :is(section.bg-pale, section.bg-white, .ip-pale, .ip-white) :is(.bg-navy, .
 }
 
 /* Case-study hero facts: solid glass so they read over the photo */
-.case-fact { background: rgba(0, 9, 31, 0.62) !important; border: 1px solid rgba(207, 227, 255, 0.14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.case-fact { background: rgba(0, 9, 31, 0.82) !important; border: 1px solid rgba(207, 227, 255, 0.14); }
 
 @media (max-width: 600px) {
   .tm-photo img { aspect-ratio: 4 / 3; border-radius: 20px; }
@@ -288,7 +286,7 @@ main p { text-wrap: pretty; }
 /* ===== final QA pass ===== */
 /* Hero checklists and ghost buttons: readable over the planet glow */
 .v4 :is(.hero, .ip-hero) .trust, .v4 .trust { color: #e1eaf8 !important; text-shadow: 0 1px 12px rgba(0, 9, 31, 0.9); }
-.v4 :is(.hero, .ip-hero, .hz-host) .btn-white:not(.btn-grad) { background: rgba(0, 9, 31, 0.55) !important; color: #fff !important; border: 1px solid rgba(207, 227, 255, 0.45) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.v4 :is(.hero, .ip-hero, .hz-host) .btn-white:not(.btn-grad) { background: rgba(0, 9, 31, 0.72) !important; color: #fff !important; border: 1px solid rgba(207, 227, 255, 0.45) !important; }
 .v4 :is(.hero, .ip-hero, .hz-host) .btn-white:not(.btn-grad):hover { background: rgba(0, 23, 77, 0.8) !important; }
 .v4 .hero .trust { margin-bottom: 8px; }
 @media (max-width: 1023px) { .v4 .hero { padding-bottom: 56px; } }
@@ -403,7 +401,7 @@ main p { text-wrap: pretty; }
 .tm-p.is-lead .tm-focus { display: none; }
 /* ===== v5.6 refinements ===== */
 /* Work hero facts: glass strip that stays readable over the horizon */
-.v4 .hero-facts { display: inline-flex; margin-top: 40px; border-radius: 18px; background: rgba(0, 9, 31, 0.72); border: 1px solid rgba(207, 227, 255, 0.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.v4 .hero-facts { display: inline-flex; margin-top: 40px; border-radius: 18px; background: rgba(0, 9, 31, 0.88); border: 1px solid rgba(207, 227, 255, 0.16); }
 .hero-facts div { display: flex; align-items: center; gap: 14px; padding: 16px 26px; }
 .hero-facts div + div { border-left: 1px solid rgba(207, 227, 255, 0.14); }
 .hero-facts dd { margin: 0; font-family: var(--display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: #fff; }
@@ -567,4 +565,3 @@ main .hz-host.bg-hero > .wrap, main .hz-host:is(.hero, .ip-hero) { padding-top: 
 @media (max-width: 1023px) { .v5 .rail .rail-item, .v5 .rail .rail-item.is-custom { width: min(86vw, 520px); } }
 main .v4 .ip-stage h2 { font-size: clamp(30px, 3.2vw, 42px) !important; }
 .v4.v5 .voices .ctas { justify-content: flex-start; }
-.hbar.is-solid .hbar-clock em { display: none; }

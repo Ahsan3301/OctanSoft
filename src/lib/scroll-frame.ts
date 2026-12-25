@@ -44,9 +44,11 @@ export function onScrollFrame(measure: Measure) {
 export function whenStill(max = 1500) {
   return new Promise<void>((done) => {
     const end = performance.now() + max;
-    let y = window.scrollY;
+    let y = window.scrollY, same = 0;
     const check = () => {
-      if (window.scrollY === y || performance.now() > end) return done();
+      // Three equal readings in a row: one alone can just be a slow frame in the middle of a scroll.
+      same = window.scrollY === y ? same + 1 : 0;
+      if (same > 2 || performance.now() > end) return done();
       y = window.scrollY;
       window.setTimeout(check, 140);
     };

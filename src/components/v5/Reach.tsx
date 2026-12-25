@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { onScrollFrame } from "@/lib/scroll-frame";
+import { onScrollFrame, whenStill } from "@/lib/scroll-frame";
 
 /**
  * The globe returns: Lahore and the markets we ship to, with arcs drawn out
@@ -59,7 +59,7 @@ export function Reach() {
       ([e]) => {
         if (!e.isIntersecting || handle) return;
         io.disconnect();
-        import("./globe-scene").then(({ createGlobe }) => {
+        whenStill(8000).then(() => import("./globe-scene")).then(({ createGlobe }) => {
           if (dead) return;
           handle = createGlobe({
             canvas,
@@ -72,7 +72,7 @@ export function Reach() {
           onScroll();
         });
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: "1400px 0px" },
     );
     io.observe(section);
     const stop = onScrollFrame(onScroll);

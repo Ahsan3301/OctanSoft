@@ -12,7 +12,7 @@ export type HeroPlanet = { setScroll: (p: number) => void; setPointer: (x: numbe
 export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLElement; texture: string; onReady: () => void }): HeroPlanet {
   const { canvas, host } = opts;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.debug.checkShaderErrors = false; // the check blocks the page while shaders compile
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -32,7 +32,7 @@ export function createHeroPlanet(opts: { canvas: HTMLCanvasElement; host: HTMLEl
     .then((r) => r.blob())
     .then((b) => createImageBitmap(b, { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }))
     .then(async (bmp) => {
-      await whenStill();
+      await whenStill(8000);
       if (gone) return bmp.close();
       tex.image = bmp;
       tex.needsUpdate = true;

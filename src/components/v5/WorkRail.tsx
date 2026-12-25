@@ -12,6 +12,8 @@ import { caseStudies, projects, showcase } from "@/content/work";
  * reduced motion it is a plain swipeable row.
  */
 const picks = showcase.slice(0, 8);
+/** Page scroll per pixel the row moves: below 1 the pinned stretch is shorter, so the page never feels stuck. */
+const PACE = 0.6;
 
 export function WorkRail() {
   const outer = useRef<HTMLElement>(null);
@@ -24,18 +26,21 @@ export function WorkRail() {
     const o = outer.current, t = track.current;
     if (!o || !t) return;
     const mq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+    // With scroll timelines the browser moves the row itself (v5.css); otherwise it is moved here.
+    const native = CSS.supports("animation-timeline: view()");
     let dist = 0, shown = 0;
     // Progress line and "n of 8", driven by the pinned scroll or by swiping
     const show = (p: number) => {
-      meter.current?.style.setProperty("--rail", p.toFixed(3));
+      if (!native || !mq.matches) meter.current?.style.setProperty("--rail", p.toFixed(3));
       const n = Math.round(p * (t.children.length - 1)) + 1;
       if (count.current && n !== shown) count.current.textContent = String((shown = n));
     };
     const swipe = () => { if (!mq.matches) show(t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth)); };
     const size = () => {
       if (!mq.matches) { o.style.height = ""; t.style.transform = ""; return; }
-      dist = t.scrollWidth - window.innerWidth + 80;
-      o.style.height = `${window.innerHeight + Math.max(0, dist)}px`;
+      dist = Math.max(0, t.scrollWidth - window.innerWidth + 80);
+      t.style.setProperty("--rail-dist", `${-dist}px`);
+      o.style.height = `${window.innerHeight + dist * PACE}px`;
     };
     const move = () => {
       if (!mq.matches) return;
@@ -43,7 +48,7 @@ export function WorkRail() {
       if (r.bottom < -vh || r.top > 2 * vh) return;
       const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
       return () => {
-        t.style.transform = `translate3d(${-p * dist}px,0,0)`;
+        if (!native) t.style.transform = `translate3d(${-p * dist}px,0,0)`;
         show(p);
       };
     };
