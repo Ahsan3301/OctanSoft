@@ -18,11 +18,11 @@ export const site = {
   email: "contact@octansoft.com",
   // CONFIRM: drafts used hello@octansoft.com. Verify which inbox is monitored.
   phones: [
-    { label: "+92 313 4819147", href: "tel:+923134819147" },
+    { label: "+92 333 4340754", href: "tel:+923334340754" },
     { label: "+1 782-222-2490", href: "tel:+17822222490" },
   ],
   // CONFIRM: WP "Chat on WhatsApp" number was not printed; assumed PK mobile.
-  whatsapp: "https://wa.me/923134819147",
+  whatsapp: "https://wa.me/923334340754",
   socials: [
     { label: "LinkedIn", href: "https://pk.linkedin.com/company/octansoft" },
     { label: "Instagram", href: "https://www.instagram.com/octansoft/" },
