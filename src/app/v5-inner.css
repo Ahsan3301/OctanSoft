@@ -429,7 +429,7 @@ main p { text-wrap: pretty; }
 .sec-cards.is-cards { grid-template-columns: repeat(3, 1fr); }
 .sec-cards.is-rows { grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid rgba(0, 23, 77, 0.12); }
 .sec-shot { position: relative; overflow: hidden; background: linear-gradient(160deg, #0b2d7a, #00091f); }
-.sec-shot img { object-fit: cover; object-position: top left; transition: transform 0.9s var(--out); }
+.sec-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.9s var(--out); }
 .sec-card:hover .sec-shot img { transform: scale(1.05); }
 .sec-wl { position: absolute; inset: 0; display: grid; place-items: center; margin: 14%; border: 1.5px dashed rgba(110, 231, 255, 0.55); border-radius: 14px; color: #fff; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; text-align: center; }
 .sec-copy h3 { font-family: var(--display); font-size: 23px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--navy); }

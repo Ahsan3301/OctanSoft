@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { caseStudies, industries, industryProof, projects } from "@/content/work";
 
@@ -16,7 +15,15 @@ export function SectorCards({ layout = "cards" }: { layout?: "cards" | "rows" })
           <li key={ind.name} className="sec-card">
             <div className="sec-shot">
               {p ? (
-                <Image src={p.image} alt={`${p.name} website`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={p.image}
+                  srcSet={[480, 800].map((w) => `${p.image.replace(".webp", `-${w}.webp`)} ${w}w`).join(", ") + `, ${p.image} 1200w`}
+                  sizes={layout === "rows" ? "(max-width: 640px) 130px, 200px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"}
+                  alt={`${p.name} website`}
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <span className="sec-wl">Your brand here</span>
               )}

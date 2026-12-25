@@ -4,16 +4,33 @@ import { useEffect, useRef } from "react";
 import { projects } from "@/content/work";
 import posters from "@/content/posters.json";
 
-/** Top slice of a full-length capture (scripts/make-posters.mjs), or the capture itself if it has none. */
-export function poster(full: string): { src: string; width?: number; height?: number } {
-  const size = (posters as unknown as Record<string, [number, number]>)[full];
-  return size ? { src: full.replace(/\.webp$/, "-top.webp"), width: size[0], height: size[1] } : { src: full };
+const isPhone = (full: string) => full.endsWith("-m.webp");
+const slice = (full: string) => (posters as unknown as Record<string, [number, number]>)[full];
+
+/** Phone-sized copy written by scripts/make-posters.mjs: 960px for desktop captures, 210px for phone captures. */
+const small = (src: string, full: string) => src.replace(/\.webp$/, isPhone(full) ? "-210.webp" : "-960.webp");
+
+/**
+ * Image attributes for the top slice of a full-length capture (scripts/make-posters.mjs), or for the
+ * capture itself if it has none. The browser takes the smaller copy where that is all the screen can show.
+ */
+export function poster(full: string): { src: string; srcSet?: string; sizes?: string; width?: number; height?: number } {
+  const size = slice(full);
+  if (!size) return { src: full };
+  const src = full.replace(/\.webp$/, "-top.webp");
+  return {
+    src,
+    srcSet: `${small(src, full)} ${isPhone(full) ? 210 : 960}w, ${src} ${size[0]}w`,
+    sizes: isPhone(full) ? "(max-width: 640px) 17vw, (max-width: 1023px) 18vw, 205px" : "(max-width: 640px) 82vw, (max-width: 1023px) 88vw, 1012px",
+    width: size[0],
+    height: size[1],
+  };
 }
 
 /** True once the image on screen is the whole capture, not just its top slice. */
 export function isFull(img: HTMLImageElement, full: string) {
-  const top = poster(full).height;
-  return !top || img.naturalHeight > top;
+  const size = slice(full);
+  return !size || img.naturalHeight / img.naturalWidth > (size[1] / size[0]) * 1.05;
 }
 
 /** Runs `load` once the pointer has rested on `host`, so cards that merely scroll past under it load nothing. */
@@ -38,16 +55,21 @@ export function onRest(host: Element, load: () => void) {
 
 /** Swaps an <img> between its top slice and the full capture; the full is decoded before it is shown. */
 export function scrollImage(img: HTMLImageElement, full: string) {
-  const top = poster(full).src;
+  const { src: top, srcSet = "", sizes = "" } = poster(full);
   let loader: HTMLImageElement | null = null;
   return {
     load() {
       if (loader || top === full || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const next = (loader = new Image());
-      next.src = full;
+      // The small copy only where it covers every pixel the screen can show.
+      const need = img.offsetWidth * window.devicePixelRatio;
+      const pick = isPhone(full) && need > 0 && need <= 210 ? small(full, full) : full;
+      next.src = pick;
       next.decode().then(
         () => {
-          if (loader === next) img.src = full;
+          if (loader !== next) return;
+          img.removeAttribute("srcset");
+          img.src = pick;
         },
         () => {
           if (loader === next) loader = null;
@@ -59,6 +81,8 @@ export function scrollImage(img: HTMLImageElement, full: string) {
       if (img.getAttribute("src") === top) return;
       // Off screen: jump back to the top without animating, so the short slice is never scrolled past.
       img.style.transition = "none";
+      img.sizes = sizes;
+      img.srcset = srcSet;
       img.src = top;
       void img.offsetHeight;
       requestAnimationFrame(() => (img.style.transition = ""));
