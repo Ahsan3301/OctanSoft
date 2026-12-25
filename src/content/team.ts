@@ -1,6 +1,7 @@
 /**
- * Team page data. To add a person: push { name, role, photo?, bio? }.
- * Photos go in public/images/team/<name>.webp, square, at least 600px.
+ * Team page data, in the order the cards appear. The first person gets the
+ * large founder card, `lead: true` gets the second large one.
+ * Photos go in public/images/team/<name>.webp, portrait 4:5, at least 800x1000.
  * Without a photo the card shows initials.
  */
 export type Member = {
@@ -10,30 +11,31 @@ export type Member = {
   focus?: string;
   photo?: string;
   bio?: string;
-  /** Placeholder until the real person, photo and title are supplied. */
-  placeholder?: boolean;
+  linkedin?: string;
+  lead?: boolean;
 };
 
-/*
- * TODO(client): replace each placeholder with the real person:
- *   { name: "Full Name", role: "Their title", focus: "One line", photo: "/images/team/full-name.webp" }
- * and delete `placeholder: true`. Photos: portrait 4:5, at least 800x1000, plain or office background.
- */
 export const members: Member[] = [
   {
     name: "Huzaifah Tajamul",
     role: "Founder",
-    focus: "Client relationships, scoping and the fixed price",
-    bio: "Runs client relationships and scoping. If you book a call, this is usually who you talk to first.",
+    bio: "Started OctanSoft with no investors and grew it into a team of ten. Also co-founded Baldwin and The June Store, so knows what it is like to be the client. If you book a call, this is usually who you talk to first.",
+    linkedin: "https://www.linkedin.com/in/huzaifah2000",
   },
-  { name: "Team member", role: "Project manager", focus: "Scope, dates and the weekly demo", placeholder: true },
-  { name: "Team member", role: "Lead designer", focus: "Brand, UI and design systems", placeholder: true },
-  { name: "Team member", role: "UI/UX designer", focus: "Wireframes, flows and prototypes", placeholder: true },
-  { name: "Team member", role: "Front-end developer", focus: "Fast, accessible pages on every screen", placeholder: true },
-  { name: "Team member", role: "Back-end developer", focus: "Accounts, payments, dashboards, APIs", placeholder: true },
-  { name: "Team member", role: "WordPress developer", focus: "Custom themes, CMS and integrations", placeholder: true },
-  { name: "Team member", role: "QA engineer", focus: "Real-device testing before you see it", placeholder: true },
-  { name: "Team member", role: "SEO specialist", focus: "Schema, Core Web Vitals and analytics", placeholder: true },
+  {
+    name: "Fuad Abdullah",
+    role: "Co-Founder, Senior Custom Developer",
+    bio: "Builds the custom side of OctanSoft: web apps, dashboards and the features no plugin covers.",
+    lead: true,
+  },
+  { name: "Umair Khan", role: "Lead WordPress Developer", focus: "Custom themes, CMS setup and integrations" },
+  { name: "Ahsan", role: "Lead SEO Specialist", focus: "Technical SEO, schema and analytics" },
+  { name: "Darren Jhonson", role: "Custom Architecture Planner", focus: "How a custom build fits together before code starts" },
+  { name: "Mohammad Saad", role: "Odoo ERP Developer", focus: "Odoo modules, workflows and integrations" },
+  { name: "Hira Rashid", role: "Client Relationship Manager", focus: "Keeps clients informed from kickoff to handover" },
+  { name: "Saad Ullah Khan", role: "Junior WordPress Developer", focus: "Page builds, updates and fixes" },
+  { name: "Minal Ahmad", role: "Shopify Developer", focus: "Shopify storefronts, themes and apps" },
+  { name: "Aun Bukhari", role: "GHL & HubSpot Specialist", focus: "CRM setup, pipelines and automation" },
 ];
 
 /** The roles every project draws on. */

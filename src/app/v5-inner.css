@@ -357,7 +357,7 @@ main p { text-wrap: pretty; }
   .gg-card { scroll-snap-align: start; }
 }
 
-/* ---------- Team crew: portrait cards (placeholders until real photos arrive) ---------- */
+/* ---------- Team crew: portrait cards (initials until photos arrive) ---------- */
 .tm-headrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; }
 .tm-headrow p { max-width: 420px; color: #4b5a78; font-size: 16px; line-height: 1.55; }
 .tm-crew { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -368,19 +368,11 @@ main p { text-wrap: pretty; }
 .tm-portrait::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgba(0, 9, 31, 0.55)); pointer-events: none; }
 .tm-portrait img { object-fit: cover; transition: transform 0.8s var(--out); }
 .tm-p:hover .tm-portrait img { transform: scale(1.04); }
-.tm-sil { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.8s var(--out); }
-.tm-p:hover .tm-sil { transform: translateY(-4px) scale(1.02); }
-.tm-p .tm-sil circle, .tm-p .tm-sil path { transition: stroke-opacity 0.4s; }
-.tm-p:hover .tm-sil circle, .tm-p:hover .tm-sil path { stroke-opacity: 0.8; }
-.tm-chip { position: absolute; z-index: 2; left: 14px; bottom: 14px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(0, 9, 31, 0.5); border: 1px solid rgba(207, 227, 255, 0.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .tm-mono { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; padding-bottom: 18%; font-family: var(--display); font-size: clamp(56px, 7vw, 110px); letter-spacing: -0.05em; color: #fff; text-shadow: 0 0 40px rgba(47, 123, 255, 0.8); }
-.tm-p.is-lead .tm-sil { opacity: 0.35; display: none; }
 .tm-cap { padding: 18px 20px 22px; }
 .tm-cap h3 { font-family: var(--display); font-size: 21px; letter-spacing: -0.02em; color: var(--navy); line-height: 1.15; }
-.tm-p.is-ph .tm-cap h3 { color: #7a88a3; font-weight: 500; }
 .tm-cap .tm-role { margin-top: 4px; color: var(--signal); font-size: 14px; font-weight: 600; }
 .tm-focus { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #4b5a78; }
-.tm-p.is-ph .tm-chip { display: none; }
 /* Founder: the large card spanning two rows and two columns */
 .tm-p.is-lead { grid-column: span 2; grid-row: span 2; }
 .tm-p.is-lead .tm-portrait { aspect-ratio: auto; flex: 1; min-height: 340px; background-image: linear-gradient(rgba(110, 231, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 231, 255, 0.07) 1px, transparent 1px), radial-gradient(120% 70% at 50% 110%, rgba(110, 231, 255, 0.28), transparent 55%), linear-gradient(170deg, #0b2d7a, #00174d 55%, #00091f); background-size: 36px 36px, 36px 36px, auto, auto; }
@@ -405,7 +397,7 @@ main p { text-wrap: pretty; }
   .tm-p.is-lead .tm-cap h3 { font-size: 24px; }
   .tm-mono { padding-bottom: 6%; }
 }
-@media (prefers-reduced-motion: reduce) { .tm-p, .tm-sil, .tm-portrait img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-p, .tm-portrait img { transition: none; } }
 /* Founder without a photo: monogram on a fine grid instead of the silhouette */
 .tm-p.is-lead .tm-mono { padding-bottom: 0; font-size: clamp(80px, 12vw, 180px); }
 .tm-p.is-lead .tm-focus { display: none; }
@@ -474,10 +466,30 @@ main p { text-wrap: pretty; }
 
 /* Team: the founder card carries his own words */
 .tm-p.is-lead .tm-mono { place-items: start; padding: 28px 32px; font-size: clamp(64px, 7vw, 104px); }
-.tm-quote { position: absolute; z-index: 1; left: 32px; right: 32px; bottom: 64px; margin: 0; font-family: var(--display); font-size: clamp(24px, 2.5vw, 36px); font-weight: 600; line-height: 1.14; letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
+.tm-quote { position: absolute; z-index: 1; left: 32px; right: 32px; bottom: 32px; margin: 0; font-family: var(--display); font-size: clamp(24px, 2.5vw, 36px); font-weight: 600; line-height: 1.14; letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
 .tm-p:nth-child(3n) .tm-portrait { background: radial-gradient(110% 70% at 20% 0%, rgba(47, 123, 255, 0.5), transparent 60%), linear-gradient(200deg, #123a94, #00174d 55%, #00091f); }
 .tm-p:nth-child(3n + 1):not(.is-lead) .tm-portrait { background: radial-gradient(110% 80% at 90% 20%, rgba(110, 231, 255, 0.35), transparent 60%), linear-gradient(170deg, #0a2a70, #001a55 55%, #00091f); }
-@media (max-width: 640px) { .tm-p.is-lead .tm-portrait { aspect-ratio: 5 / 4; } .tm-p.is-lead .tm-mono { padding: 20px 22px; font-size: 56px; } .tm-quote { left: 22px; right: 22px; bottom: 56px; font-size: 22px; } }
+@media (max-width: 640px) { .tm-p.is-lead .tm-portrait { aspect-ratio: 5 / 4; } .tm-p.is-lead .tm-mono { padding: 20px 22px; font-size: 56px; } .tm-quote { left: 22px; right: 22px; bottom: 22px; font-size: 22px; } }
+
+/* Team: two founders side by side, then the rest in even rows */
+.tm-p:not(.is-lead) .tm-portrait { aspect-ratio: 1; }
+.tm-p:not(.is-lead) .tm-mono { padding-bottom: 0; }
+.tm-li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; color: var(--signal); font-size: 15px; font-weight: 600; }
+.tm-li:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 1024px) {
+  .tm-p.is-lead, .tm-p.is-co { grid-column: span 2; grid-row: auto; }
+  .tm-p.is-lead .tm-portrait, .tm-p.is-co .tm-portrait { aspect-ratio: auto; flex: 1; min-height: 400px; }
+  .tm-p.is-co .tm-mono { font-size: clamp(110px, 13vw, 190px); }
+  .tm-p.is-co .tm-cap { padding: 24px 28px 28px; }
+  .tm-p.is-lead .tm-cap, .tm-p.is-co .tm-cap { min-height: 262px; }
+  .tm-p.is-co .tm-cap h3 { font-size: clamp(28px, 2.6vw, 36px); }
+  .tm-p.is-co .tm-bio { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .tm-p.is-co { grid-column: 1 / -1; }
+  .tm-p.is-co .tm-portrait { aspect-ratio: 16 / 9; }
+  .tm-p.is-co .tm-cap h3 { font-size: 24px; }
+}
 
 /* ---------- Endings: each page family closes its own way ---------- */
 .v5 :is(.end-steps, .end-sites, .end-card) h2 { font-size: clamp(38px, 5vw, 72px); line-height: 1.02; color: #fff; margin: 0; }

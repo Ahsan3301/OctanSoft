@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Horizon } from "@/components/v5/Horizon";
 import { Dawn } from "@/components/v5/Dawn";
+import { SocialIcon } from "@/components/SocialIcon";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { members, roles } from "@/content/team";
@@ -9,26 +10,11 @@ import { members, roles } from "@/content/team";
 export const metadata = pageMetadata({
   title: "Team | OctanSoft",
   description:
-    "Meet the OctanSoft team: a small professional team of designers, developers and project managers building websites, web apps and SaaS for clients in the USA, UK, Canada and the UAE.",
+    "Meet the OctanSoft team: ten people across WordPress, Shopify, Odoo, custom development, CRM and SEO, building websites, web apps and SaaS for clients in the USA, UK, Canada and the UAE.",
   path: "/team/",
 });
 
-const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
-
-/* Placeholder portraits: different hair, shoulders and lean so the row reads as people, not a repeat */
-const hair = [
-  "M69 96c-4-34 12-52 32-52s35 17 30 50c-6-16-16-24-30-24s-26 8-32 26z",
-  "M66 128c-8-52 4-86 34-86s42 34 34 86c-6-10-7-26-8-42-14-2-24-8-30-16-5 10-14 16-22 18 0 16-2 30-8 40z",
-  "M70 88c2-26 14-38 30-38s28 12 30 38c-8-10-18-14-30-14s-22 4-30 14z",
-  "M68 98c-6-32 8-48 24-50-4-14 20-16 17-1 18 3 30 20 23 51-5-16-16-26-32-26s-27 10-32 26z",
-  "M70 84c4-30 44-46 60-22 6 8 4 20 0 32-3-12-8-18-14-20-14 4-32 2-46 10z",
-];
-const bodies = [
-  "M26 252c4-56 34-92 74-92s70 36 74 92z",
-  "M34 252c0-50 26-86 66-86s66 36 66 86z",
-  "M16 252c6-44 30-80 62-88h44c32 8 56 44 62 88z",
-];
-const tilt = ["", "translate(6 4) rotate(-2 100 200)", "translate(-5 8)", "translate(4 0) rotate(2.5 100 200)"];
+const initials = (n: string) => n.split(" ").map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("");
 
 export default function TeamPage() {
   return (
@@ -70,50 +56,33 @@ export default function TeamPage() {
           <div className="wrap">
             <div className="tm-headrow">
               <h2 id="tm-people">Faces you will work with</h2>
-              <p>Designers, developers and project managers under one roof. Every one of them works on client builds.</p>
+              <p>Ten people across WordPress, Shopify, Odoo, custom development, CRM and SEO.</p>
             </div>
             <ul className="tm-crew">
               {members.map((m, i) => (
-                <li key={`${m.role}-${i}`} className={`tm-p${i === 0 ? " is-lead" : ""}${m.placeholder ? " is-ph" : ""}`}>
+                <li key={m.name} className={`tm-p${i === 0 ? " is-lead" : ""}${m.lead ? " is-co" : ""}`}>
                   <div className="tm-portrait">
                     {m.photo ? (
                       <Image src={m.photo} alt={m.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px" />
                     ) : (
-                      <svg className="tm-sil" viewBox="0 0 200 250" aria-hidden="true">
-                        <defs>
-                          <radialGradient id={`rim${i}`} cx="50%" cy="38%" r="60%">
-                            <stop offset="0%" stopColor="#2f7bff" stopOpacity="0.55" />
-                            <stop offset="70%" stopColor="#2f7bff" stopOpacity="0" />
-                          </radialGradient>
-                          <linearGradient id={`body${i}`} x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#1c3a7a" />
-                            <stop offset="100%" stopColor="#0a1a40" />
-                          </linearGradient>
-                        </defs>
-                        <rect width="200" height="250" fill={`url(#rim${i})`} />
-                        <g transform={tilt[i % tilt.length]} fill={`url(#body${i})`} stroke="#6ee7ff" strokeOpacity="0.4">
-                          <path d={bodies[i % bodies.length]} />
-                          <rect x="88" y="120" width="24" height="42" rx="10" stroke="none" />
-                          <ellipse cx="100" cy="98" rx="30" ry="36" />
-                          <path d={hair[i % hair.length]} fill="#2f7bff" fillOpacity="0.5" />
-                        </g>
-                      </svg>
+                      <span className="tm-mono" aria-hidden="true">{initials(m.name)}</span>
                     )}
                     {i === 0 && !m.photo && (
-                      <>
-                        <span className="tm-mono" aria-hidden="true">{initials(m.name)}</span>
-                        <blockquote className="tm-quote">
-                          “We quote one price, show you staging in week one and hand over everything we build. That&apos;s the whole pitch.”
-                        </blockquote>
-                      </>
+                      <blockquote className="tm-quote">
+                        “We quote one price, show you staging in week one and hand over everything we build. That&apos;s the whole pitch.”
+                      </blockquote>
                     )}
-                    <span className="tm-chip">{m.role}</span>
                   </div>
                   <div className="tm-cap">
-                    <h3>{m.placeholder ? "Name coming soon" : m.name}</h3>
+                    <h3>{m.name}</h3>
                     <p className="tm-role">{m.role}</p>
                     {m.focus && <p className="tm-focus">{m.focus}</p>}
-                    {i === 0 && m.bio && <p className="tm-bio">{m.bio}</p>}
+                    {m.bio && <p className="tm-bio">{m.bio}</p>}
+                    {m.linkedin && (
+                      <a className="tm-li" href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`}>
+                        <SocialIcon label="LinkedIn" className="h-4 w-4" /> LinkedIn
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}
