@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Familjen_Grotesk } from "next/font/google";
 import { Parallax } from "@/components/v5/Parallax";
 import { Dock } from "@/components/v5/Dock";
+import { SmoothScroll } from "@/components/v5/SmoothScroll";
 import "./globals.css";
 import "./v5.css";
 import "./v5-inner.css";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <Dock />
         <Parallax />
+          <SmoothScroll />
           <main className="flex-1">{children}</main>
           <Footer />
         </MotionProvider>

@@ -111,6 +111,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <div
                 tabIndex={0}
                 role="region"
+                data-own-scroll
                 aria-label={`Full-page screenshot of ${project.name}, scrollable`}
                 className="cut mx-auto max-h-[80vh] max-w-[1100px] overflow-y-auto bg-white p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
                 style={{ ["--cut" as string]: "28px" }}
