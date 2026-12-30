@@ -41,17 +41,6 @@ export default function TeamPage() {
       </section>
 
       <div className="v5 tm">
-        <figure className="tm-photo wrap">
-          <Image
-            src="/images/brand/team-office.webp"
-            alt="The OctanSoft team at work in the studio"
-            width={1400}
-            height={583}
-            sizes="(max-width: 1240px) 100vw, 1180px"
-            priority
-          />
-        </figure>
-
         <section className="tm-sec" aria-labelledby="tm-people">
           <div className="wrap">
             <div className="tm-headrow">
