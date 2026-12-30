@@ -38,3 +38,12 @@ frontend-design (Anthropic), emil-* animation skills (Emil Kowalski), impeccable
 ## v5 auto-deploy
 `.github/workflows/deploy-v5.yml`: every push to `redesign/v5` builds and deploys to `octansoft-v5` (same URL).
 Needs the repo secret `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit). Until it is set the workflow skips, and manual deploys (above) still work.
+
+## octansoft.com live on Hostinger (2026-12-31)
+- v5 is live at https://octansoft.com, swapped in place. DNS, mailboxes, database and Hostinger backups untouched.
+- Old WordPress files: `/domains/octansoft.com/wordpress-old/` (outside the public folder; nothing deleted). To restore: in the file manager move the new files out of `public_html`, move the WordPress items back, flush the CDN cache.
+- Do not use hPanel "Change domain" on this site: it deletes the site's backups.
+- Rebuild the package: `npm run build`, then `python scripts/build-hostinger.py` -> `hostinger-site.zip`.
+- Temporary copy: https://choice-aqua-mouse-47.hostingersite.com (noindex).
+- Open: https://www.octansoft.com resets at Hostinger's CDN (certificate problem for www; DNS and the origin certificate are fine). Ask Hostinger support to reissue it.
+- Open: contact form answers "not switched on yet" (`api-contact.php`) until SMTP is set up.
